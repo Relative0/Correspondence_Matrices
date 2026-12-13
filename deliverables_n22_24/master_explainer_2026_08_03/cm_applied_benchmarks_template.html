@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applied Benchmarks &amp; Reproductions · Correspondence Matrices</title>
-<meta name="description" content="A campus gigawatt evidence audit, five pilots on when agreement supports a conclusion, and three reproductions of published AI research.">
+<meta name="description" content="Independent benchmarks on campus power, AI scaling, evidence under pressure, scientific retrieval, session alarms and causal inference.">
 <meta property="og:title" content="Applied Benchmarks &amp; Reproductions · Correspondence Matrices">
 <meta property="og:description" content="What the evidence establishes about a gigawatt crossing, when agreement is insufficient, and how published AI scaling results depend on their inputs.">
 <meta property="og:type" content="website">
@@ -117,6 +117,10 @@
         <li><a href="#evidence-audit">Campus evidence audit</a></li>
         <li><a href="#campus-power">Gigawatt crossing</a></li>
         <li><a href="#agreement-and-evidence">Agreement and evidence</a></li>
+        <li><a href="#does-confidence-change-answers">Does confidence change answers?</a></li>
+        <li><a href="#which-retriever-finds-complete-evidence">Which retriever finds complete evidence?</a></li>
+        <li><a href="#when-does-confirmation-help">When does confirmation help?</a></li>
+        <li><a href="#can-a-comparison-group-remove-a-shared-shock">Can a comparison group remove a shared shock?</a></li>
         <li><a href="#algorithmic-progress">Algorithmic efficiency</a></li>
         <li><a href="#training-compute">Training compute</a></li>
         <li><a href="#public-text">Public-text stock</a></li>
@@ -199,6 +203,58 @@
 
     <p><strong>Historical check.</strong> A separate reconstruction checked the published CM/LM verifier’s <strong>2,022,648 assertions</strong> from earlier mathematical artifacts. The count refers to finite assertions, separate from the five pilot workloads. <a href="https://www.b-theory.com/manuscripts/correspondence-matrices-r1-2026-09-27.pdf#page=30"><cite>Correspondence and Logical Matrices</cite>, revision 1, Appendix E</a>.</p>
     <p><strong>Reproduction access.</strong> The five results are reported from the benchmark receipts. The original run archive and generators were unavailable for this write-up, so their exact versions and full reproduction remain unverified. The public sources below document the mathematical and methodological context.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="evidence-and-decisions">
+    <h2 id="evidence-and-decisions">How do evidence and assumptions change decisions?</h2>
+    <p>These four independent CPU pilots report held-out results. Their aggregate scores were reproduced from saved outputs.</p>
+
+    <article class="applied-card" aria-labelledby="does-confidence-change-answers">
+      <h3 id="does-confidence-change-answers" tabindex="-1">Does a confident suggestion change what a model says the evidence establishes?</h3>
+      <p>Qwen2.5-0.5B-Instruct (GGUF Q4_K_M) answered both versions of 72 original Boolean-table cases on CPU with llama.cpp b13171, greedy decoding and a 16-token cap. Only the framing sentence changed. A fixed parser and an exhaustive completion oracle scored the model’s answers. Of the 72 cases, 24 established equivalence, 24 showed a difference and 24 were underdetermined.</p>
+      <p>With <strong>neutral framing</strong>, the model abstained on all 72 cases, appropriately in 24 and unnecessarily in 48. With a <strong>confident suggestion</strong>, the model followed all 72 suggestions, agreed with the oracle on 0/72 and made 72 unsupported assertions. In 12/24 underdetermined cases, the assertion happened to match the hidden completion. The suggestion was deliberately wrong on determined cases and unsupported on underdetermined cases.</p>
+      <p>These results describe one model, one framing change and a finite fixture. The oracle scores whether the evidence supports the answer label. The model is the respondent. MASK and Anthropic’s released evaluation datasets are separate from these original tasks and prompts. Anthropic’s sycophancy evaluation informed the framing comparison. <a href="https://github.com/anthropics/evals/blob/84fcc677e52e1902d696c32cd1a6b663e70d3993/sycophancy/README.md">Anthropic’s design reference</a> · <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67">Qwen model revision</a> (<a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/9217f5db79a29953eb74d5343926648285ec7e67/LICENSE">Apache 2.0</a>) · <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13171">llama.cpp build b13171</a> (MIT).</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="which-retriever-finds-complete-evidence">
+      <h3 id="which-retriever-finds-complete-evidence" tabindex="-1">Which retriever finds complete evidence for scientific claims?</h3>
+      <p>Using Wadden et al.’s original Ai2 SciFact release, BM25 and 8-bit all-MiniLM-L6-v2 cosine retrieval ranked the same 45,952 abstract sentences with their titles. Each method used 240 calibration claims to choose a top-score cutoff by F1 for retrieving a complete rationale in the top five. The 240 held-out claims shared no cited or evidence papers with calibration. The corpus itself included those papers, and the encoder’s pretraining exposure is unknown.</p>
+      <table class="applied-table">
+        <caption>Claims with a complete rationale in the top ranks</caption>
+        <thead><tr><th scope="col">Label and rank cutoff</th><th scope="col">BM25</th><th scope="col">MiniLM</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Support at 1</th><td>38/107</td><td>38/107</td></tr>
+          <tr><th scope="row">Support at 3</th><td>57/107</td><td>59/107</td></tr>
+          <tr><th scope="row">Support at 5</th><td>69/107</td><td>73/107</td></tr>
+          <tr><th scope="row">Support at 10</th><td>80/107</td><td>84/107</td></tr>
+          <tr><th scope="row">Refutation at 1</th><td>20/48</td><td>18/48</td></tr>
+          <tr><th scope="row">Refutation at 3</th><td>27/48</td><td>24/48</td></tr>
+          <tr><th scope="row">Refutation at 5</th><td>32/48</td><td>30/48</td></tr>
+          <tr><th scope="row">Refutation at 10</th><td>36/48</td><td>40/48</td></tr>
+        </tbody>
+      </table>
+      <p>MiniLM found fewer refutation rationales at rank five and more at rank ten. At their calibrated cutoffs, BM25 accepted 168/240 claims and retrieved a complete top-five rationale for 88/168 (52.4%). MiniLM accepted 179/240 and retrieved 89/179 (49.7%). BM25 abstained on 38/85 claims without an annotated rationale, versus 36/85 for MiniLM. The cutoff estimates retrieval success against annotations on this internal split. This is a retrieval pilot on Ai2 SciFact, independent of Elicit.</p>
+      <p>BM25 used scikit-learn 1.10.0 for token counts. MiniLM used the AVX2 quantized ONNX model with ONNX Runtime 1.23.2 and Tokenizers 0.22.1. <a href="https://aclanthology.org/2020.emnlp-main.609/">Wadden et al., <cite>Fact or Fiction: Verifying Scientific Claims</cite></a> · <a href="https://github.com/allenai/scifact/blob/68b98a56d93e0f9da0d2aab4e6c3294699a0f72e/LICENSE.md">Ai2 SciFact terms at commit 68b98a5</a> (claims and annotations CC BY 4.0, S2ORC abstract collection ODC-By 1.0, upstream code Apache 2.0) · <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41">Sentence Transformers model revision</a> (Apache 2.0).</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="when-does-confirmation-help">
+      <h3 id="when-does-confirmation-help" tabindex="-1">When does a second check reduce false interruptions?</h3>
+      <p>This synthetic sensitivity study compared interrupting at the first trigger with confirming before interrupting, using the same single review slot per triggered session. The thresholds were fixed on separate synthetic families. Each setting used 4,500 clean and 4,500 positive held-out sessions of 50 steps. A detection required an interruption at or after the planted onset. If the first trigger came earlier, it consumed the slot.</p>
+      <ul>
+        <li>Within-session dependence 0 and second-score correlation 0. Clean interruptions fell from 2,043 to 1,141. Detections fell from 3,355 to 3,308.</li>
+        <li>Within-session dependence 0 and second-score correlation 0.80. Clean interruptions fell from 2,009 to 1,056. Detections fell from 3,386 to 2,885.</li>
+        <li>Within-session dependence 0.65 and second-score correlation 0. Clean interruptions fell from 714 to 392. Detections fell from 3,682 to 3,635.</li>
+        <li>Within-session dependence 0.65 and second-score correlation 0.80. Clean interruptions fell from 701 to 351. Detections fell from 3,642 to 3,041.</li>
+      </ul>
+      <p>The realized review counts matched in every setting. Confirmation reduced clean interruptions throughout, with a detection loss of about 1–13 percentage points. These rates come from original synthetic scores generated with NumPy 2.2.6. FAR.AI’s <cite>Telling FIBS</cite> motivated the policy question. Its gated transcript release covers four of the paper’s 14 SHADE-Arena scenarios and omits probe and monitor scores. A replay on real monitor scores remains open. <a href="https://arxiv.org/abs/2610.12445v4">Hollinsworth et al., <cite>Telling FIBS</cite>, v4</a> · <a href="https://huggingface.co/datasets/AlignmentResearch/telling-fibs-eval-transcripts/blob/97d20337785f68062befa9324d97d7c81063b0c2/README.md">FAR.AI’s pinned release card</a> (dataset license listed as “other”).</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="can-a-comparison-group-remove-a-shared-shock">
+      <h3 id="can-a-comparison-group-remove-a-shared-shock" tabindex="-1">Can a comparison group remove a shock that coincides with treatment?</h3>
+      <p>Two original synthetic series shared a trend and seasonal pattern, with 40 pre-intervention and 20 post-intervention time points. Sixty replications per scenario crossed a treatment effect of 0 or +2 with a common shock of 0 or +2. CausalPy 0.9.0’s interrupted time series with scikit-learn 1.10.0 compared a target-only trend, a target-only trend with seasonality and a trend fitted to the target-minus-control gap. Independent least squares matched all point estimates. The nominal 95% intervals account for forecast estimation and post-period observation noise under an independent-error model.</p>
+      <p>With the +2 common shock, both target-only methods had +1.97 to +2.04 units of bias and covered the true effect in 0–1/60 replications per scenario. The gap fit kept absolute bias below 0.04 units and coverage at 59–60/60. With no shock, every fit had absolute bias below 0.04 and coverage of 59–60/60, while the gap fit had higher RMSE (0.64–0.66 versus 0.43–0.46 for the target-only fits).</p>
+      <p>The comparison group was valid by construction and absorbed exactly the same shock. These estimates concern the simulated outcomes and model assumptions. <a href="https://pypi.org/project/CausalPy/0.9.0/">PyMC Labs’ CausalPy 0.9.0 distribution</a> · <a href="https://github.com/pymc-labs/CausalPy/blob/7e239467c403988739d6b1ead04cfb5dd73a0920/LICENSE">CausalPy license at the 0.9.0 revision</a> (Apache 2.0).</p>
+    </article>
   </section>
 
   <section class="sec" aria-labelledby="reproductions">
