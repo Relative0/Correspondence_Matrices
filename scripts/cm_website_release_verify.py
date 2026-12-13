@@ -21,6 +21,7 @@ PAGES = {
     'cm_usecases_template.html': 'usecases.html', 'cm_feature_model_template.html': 'feature-model-evidence.html',
     'cm_learning_neural_template.html': 'learning-neural-evidence.html',
     'cm_findings_template.html': 'findings.html',
+    'cm_applied_benchmarks_template.html': 'applied-benchmarks.html',
     'cm_late_scan_status_template.html': 'late-scan-status.html',
     'cm_p_series_study_guide_template.html': 'p-series-study-guide.html',
     'cm_downloads_template.html': 'data-downloads.html', 'cm_latest_results_template.html': 'latest-results.html',

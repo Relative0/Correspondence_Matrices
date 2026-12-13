@@ -107,6 +107,26 @@ class WebsiteNavigationTests(unittest.TestCase):
                 with self.subTest(page=doc.path.name, image=attrs.get("src")):
                     self.assertIn("alt", attrs)
 
+    def test_applied_study_fragments_are_stable_in_static_html(self):
+        page = Document(SITE / "applied-benchmarks.html")
+        home = self.documents[0]
+        self.assertIn('"applied-benchmarks.html"', home.text)
+        self.assertIn("index.html", page.links)
+        for fragment in (
+            "evidence-audit", "campus-power", "agreement-and-evidence", "algorithmic-progress",
+            "training-compute", "public-text", "sources",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertEqual(page.ids.count(fragment), 1)
+                self.assertIn("#" + fragment, page.links)
+        for fragment in (
+            "coverage-pilot", "equivalence-pilot", "routing-pilot",
+            "compatible-worlds-pilot", "adaptive-querying-pilot",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertEqual(page.ids.count(fragment), 1)
+        self.assertEqual(local_link_issues([page])[1], [])
+
     def test_shared_navigation_declares_all_entry_pages(self):
         for doc in self.documents:
             with self.subTest(page=doc.path.name):

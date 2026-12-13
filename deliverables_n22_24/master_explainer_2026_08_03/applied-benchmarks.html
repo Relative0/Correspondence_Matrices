@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en" class="applied-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Benchmarks &amp; Reproductions · Correspondence Matrices</title>
+<meta name="description" content="A campus gigawatt evidence audit, five pilots on when agreement supports a conclusion, and three reproductions of published AI research.">
+<meta property="og:title" content="Applied Benchmarks &amp; Reproductions · Correspondence Matrices">
+<meta property="og:description" content="What the evidence establishes about a gigawatt crossing, when agreement is insufficient, and how published AI scaling results depend on their inputs.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="og.png">
+<style>
+/* CM master knowledge base — shared stylesheet.
+   Injected into every page by cm_master_build_2026_08_03.py at /*__CM_CSS__*​/.
+   Light/dark aware: OS preference plus an explicit data-theme override that
+   must win in both directions. */
+
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f4f4f0;
+  --plane: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --border-strong: rgba(11, 11, 11, 0.22);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #8a63d2;
+  --ref: #898781;
+  --good: #0ca30c;
+  --critical: #d03b3b;
+  --warning: #b07d05;
+  --lay-tint: rgba(42, 120, 214, 0.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #222221;
+    --plane: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #9b7ae0;
+    --warning: #fab219;
+    --lay-tint: rgba(57, 135, 229, 0.10);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --surface-2: #222221;
+  --plane: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #9b7ae0;
+  --warning: #fab219;
+  --lay-tint: rgba(57, 135, 229, 0.10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--text-primary);
+  font: 15.5px/1.62 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 120px; }
+a { color: var(--series-1); }
+
+/* ---------------------------------------------------------- top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--plane) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .inner {
+  max-width: 1000px; margin: 0 auto; padding: 9px 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.topbar .brand { font-weight: 660; font-size: 14px; white-space: nowrap; }
+.topbar .brand span { color: var(--muted); font-weight: 400; }
+.topbar nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12.5px; margin-left: auto; }
+.topbar nav a { color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+.topbar nav a:hover, .topbar nav a:focus-visible { color: var(--text-primary); text-decoration: underline; }
+.menutog { display: none; }
+.menutog, .themetog {
+  background: var(--surface-1); border: 1px solid var(--border); color: var(--text-secondary);
+  border-radius: 6px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.menutog:hover, .menutog:focus-visible,
+.themetog:hover, .themetog:focus-visible { border-color: var(--border-strong); color: var(--text-primary); }
+
+/* ---------------------------------------------------------- headings */
+header.page { padding: 22px 0 26px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+h1 { font-size: 31px; line-height: 1.18; margin: 0 0 10px; font-weight: 660; letter-spacing: -0.01em; }
+.lede { color: var(--text-secondary); font-size: 17px; margin: 0 0 12px; max-width: none; }
+.meta { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; max-width: none; }
+.meta code { font-size: 11.5px; }
+
+h2 { font-size: 21px; margin: 0 0 8px; font-weight: 640; letter-spacing: -0.005em; }
+h3 { font-size: 16.5px; margin: 30px 0 8px; font-weight: 620; }
+h4 { font-size: 14px; margin: 20px 0 6px; font-weight: 620; color: var(--text-secondary); }
+
+section.sec { padding: 40px 0 10px; border-top: 1px solid var(--border); margin-top: 26px; }
+section.sec > .eyebrow {
+  color: var(--muted); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.09em; margin: 0 0 8px; font-weight: 600;
+}
+section.sec > .sectionlede { color: var(--text-secondary); font-size: 16px; margin: 0 0 6px; max-width: none; }
+section.sec > p:not(.eyebrow), .lay > p, .tech > p, .banner > p { max-width: none; }
+
+/* ------------------------------------------------- layered depth blocks */
+.lay {
+  background: var(--lay-tint);
+  border-left: 3px solid var(--series-1);
+  border-radius: 0 8px 8px 0;
+  padding: 13px 17px;
+  margin: 16px 0 14px;
+}
+.lay > .tag, .tech > .tag {
+  display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); font-weight: 650; margin: 0 0 5px;
+}
+.lay p { margin: 0 0 8px; }
+.lay p:last-child { margin-bottom: 0; }
+.tech { margin: 14px 0; }
+.tech > p:last-child { margin-bottom: 0; }
+p { margin: 0 0 12px; max-width: 74ch; }
+ul, ol { max-width: 74ch; }
+li { margin: 0 0 5px; }
+
+/* ---------------------------------------------------------- cards */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 20px 22px 16px;
+  margin: 20px 0 24px;
+}
+.card > .scope {
+  color: var(--muted); font-size: 11.5px; margin: 0 0 3px;
+  text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;
+}
+.card > h2 { font-size: 17px; }
+.card > .caption { color: var(--text-secondary); font-size: 14px; margin: 5px 0 14px; max-width: none; }
+.card > .caption-preview {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.card > .claim { color: var(--text-secondary); font-size: 13px; margin: 10px 0 0; max-width: none; }
+.figwrap { overflow-x: auto; margin: 4px 0 0; }
+svg { display: block; }
+svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tick { fill: var(--muted); font-variant-numeric: tabular-nums; }
+.lab { fill: var(--text-secondary); }
+.val { fill: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.axtitle { fill: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); }
+.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+details { margin: 12px 0 0; }
+details > summary {
+  cursor: pointer; color: var(--muted); font-size: 12.5px; list-style: none; padding: 4px 0;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; }
+details[open] > summary::before { content: "▾ "; }
+.card-more { margin-top: 10px; border-top: 1px solid var(--grid); }
+.card-more > summary {
+  min-height: 44px; padding: 11px 0 8px; display: flex; align-items: center;
+  color: var(--series-1); font-weight: 650; font-size: 12.5px;
+}
+.card-more > summary::before { margin-right: 3px; }
+.more-body { padding: 0 0 4px; }
+.more-body > p:last-child, .more-body dl:last-child { margin-bottom: 0; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 12.5px; margin-top: 6px; min-width: 100%; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+table.wrap td, table.wrap th { white-space: normal; text-align: left; vertical-align: top; }
+table.wrap { font-size: 13px; }
+
+.prov { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.prov ul { margin: 4px 0 0; padding-left: 18px; }
+.prov code { font-size: 11.5px; word-break: break-all; }
+
+/* ---------------------------------------------------------- tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); gap: 13px; margin: 18px 0 24px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
+.tile .k { color: var(--muted); font-size: 12px; }
+.tile .v { font-size: 27px; font-weight: 650; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.tile .n { color: var(--text-secondary); font-size: 12.5px; }
+
+/* ---------------------------------------------------------- banners */
+.banner {
+  border-left: 3px solid var(--critical); background: var(--surface-1);
+  border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0 22px;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.banner h2, .banner h3 { color: var(--critical); font-size: 15.5px; margin: 0 0 6px; }
+.banner p:last-child { margin-bottom: 0; }
+.banner.warn { border-left-color: var(--warning); }
+.banner.warn h2, .banner.warn h3 { color: var(--warning); }
+.banner.ok { border-left-color: var(--good); }
+.banner.ok h2, .banner.ok h3 { color: var(--good); }
+.banner.note { border-left-color: var(--series-1); }
+.banner.note h2, .banner.note h3 { color: var(--series-1); }
+.banner table td, .banner table th { white-space: normal; }
+
+/* ---------------------------------------------------------- grids */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+
+.dom {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 17px; align-self: start;
+}
+.dom h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--text-primary); }
+.dom .q { color: var(--text-primary); font-size: 13.5px; margin: 0 0 7px; font-style: italic; }
+.dom .t { color: var(--text-secondary); font-size: 12.8px; margin: 0; }
+.dom .why { color: var(--muted); font-size: 12.3px; margin: 7px 0 0; }
+
+.toolcard {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; align-self: start;
+}
+.toolcard.subject-tool {
+  border-color: color-mix(in srgb, var(--series-1) 55%, var(--border));
+  box-shadow: inset 3px 0 0 var(--series-1);
+}
+.toolcard.subject-tool::before {
+  content: "SUBJECT OF THIS SITE"; color: var(--series-1); font-size: 10.5px;
+  letter-spacing: .07em; font-weight: 700; margin-bottom: 7px;
+}
+.toolcard h4 { margin: 0 0 2px; font-size: 15.5px; color: var(--text-primary); }
+.toolcard .role { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 9px; font-weight: 600; }
+.toolcard dl { margin: 0; font-size: 13px; }
+.toolcard dt { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; margin: 9px 0 2px; font-weight: 600; }
+.toolcard dt:first-child { margin-top: 0; }
+.toolcard dd { margin: 0; color: var(--text-secondary); }
+.toolcard dd.analogy { color: var(--text-primary); font-style: italic; }
+
+/* ------------------------------------------ project state / opportunities */
+.project-state {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin: 18px 0 16px;
+}
+.state-item {
+  background: var(--surface-1); border: 1px solid var(--border); border-top: 3px solid var(--series-1);
+  border-radius: 10px; padding: 14px 16px; min-width: 0;
+}
+.state-item.implemented { border-top-color: var(--series-2); }
+.state-item.open { border-top-color: var(--warning); }
+.state-item .state-label {
+  color: var(--muted); font-size: 10.5px; line-height: 1.2; letter-spacing: .07em;
+  text-transform: uppercase; font-weight: 700; margin: 0 0 5px; max-width: none;
+}
+.state-item h2 { font-size: 15px; margin: 0 0 5px; }
+.state-item > p:last-child { color: var(--text-secondary); font-size: 12.7px; margin: 0; max-width: none; }
+.evidence-update-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 13px; margin: 18px 0;
+}
+.evidence-update-card {
+  min-width: 0; padding: 16px 18px; background: var(--surface-1);
+  border: 1px solid var(--border); border-top: 3px solid var(--series-2); border-radius: 10px;
+}
+.evidence-update-card h3 { font-size: 15px; margin: 0 0 7px; }
+.evidence-update-card > p { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.evidence-update-card .card-more { margin-top: 10px; }
+.boundary-strip {
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--warning);
+  border-radius: 8px; padding: 12px 16px; margin: 16px 0 20px;
+}
+.boundary-strip h2 { font-size: 13px; margin: 0 0 7px; }
+.boundary-strip ul {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; max-width: none; padding: 0; margin: 0; list-style: none;
+}
+.boundary-strip li { color: var(--text-secondary); font-size: 11.8px; margin: 0; flex: 1 1 280px; }
+.boundary-strip li::before { content: "•"; color: var(--warning); margin-right: 7px; }
+.opportunity-map {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px;
+}
+.opportunity {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 15px 17px; align-self: start;
+}
+.opportunity.measured { border-top: 3px solid var(--good); }
+.opportunity.candidate { border-top: 3px solid var(--warning); }
+.opportunity-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.opportunity h4 { font-size: 14.5px; margin: 0; }
+.opportunity-problem { color: var(--text-secondary); font-size: 12.8px; margin: 9px 0 0; max-width: none; }
+.opportunity-arrow { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+.opportunity-detail { margin: 0; }
+.opportunity-detail dt { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-top: 9px; font-weight: 700; }
+.opportunity-detail dd { color: var(--text-secondary); font-size: 12.3px; margin: 2px 0 0; }
+
+.usecase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 18px 0 24px; }
+.usecase { background: var(--surface-1); border: 1px solid var(--border); border-top: 3px solid var(--warning); border-radius: 12px; padding: 18px; }
+.usecase.measured { border-top-color: var(--good); }
+.usecase.research { border-top-color: var(--series-2); }
+.usecase-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.usecase-pills { display: flex; flex: 0 1 48%; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.usecase h3 { font-size: 17px; margin: 0; }
+.usecase-problem { color: var(--text-secondary); font-size: 13.5px; margin: 11px 0 15px; max-width: none; }
+.usecase-detail { margin: 0; }
+.usecase-detail dt { color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; margin-top: 12px; text-transform: uppercase; }
+.usecase-detail dd { color: var(--text-secondary); font-size: 12.8px; margin: 3px 0 0; }
+.pill.tier { color: var(--series-2); border-color: color-mix(in srgb, var(--series-2) 45%, transparent); }
+.usecase-benchmark { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 2px; }
+.usecase-benchmark > summary { color: var(--series-1); padding-top: 10px; }
+.usecase-benchmark-body { color: var(--text-secondary); font-size: 12.5px; padding: 3px 0 1px 18px; }
+.usecase-benchmark-body h4 { color: var(--text-primary); font-size: 12px; letter-spacing: .025em; margin: 15px 0 4px; text-transform: uppercase; }
+.usecase-benchmark-body p { font-size: 12.5px; margin: 4px 0; max-width: none; }
+.usecase-benchmark-body ul { margin: 5px 0 8px; padding-left: 18px; }
+.usecase-benchmark-body li { margin: 4px 0; }
+.benchmark-source-list a { overflow-wrap: anywhere; }
+.dominance-gate { border-left: 3px solid var(--good); padding-left: 10px; }
+.benchmark-downloads { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; }
+.benchmark-downloads a { font-size: 12.5px; font-weight: 640; }
+.benchmark-priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0; }
+.benchmark-priority { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+.benchmark-priority h3 { font-size: 14px; margin: 9px 0 5px; }
+.benchmark-priority p { color: var(--text-secondary); font-size: 12.5px; margin: 0; }
+.route-intro { margin-top: 22px; }
+.route-intro > p { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
+.route-intro .pagenav { margin-top: 8px; }
+.risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 16px 0 22px; }
+.risk-item { background: var(--surface-1); border: 1px solid var(--border); border-left: 3px solid var(--critical); border-radius: 9px; padding: 14px 16px; align-self: start; }
+.risk-num { color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+.risk-item h4 { margin: 2px 0 5px; font-size: 14px; }
+.risk-item > p { margin: 0; color: var(--text-secondary); font-size: 12.7px; max-width: none; }
+
+/* ------------------------------------------ graph explanation dialog */
+.graph-click { cursor: pointer; border-radius: 7px; }
+.graph-click:hover { outline: 1px solid color-mix(in srgb, var(--series-1) 42%, transparent); outline-offset: 3px; }
+.explain-graph, .analysis-close {
+  min-height: 44px; border: 1px solid var(--border-strong); border-radius: 7px;
+  color: var(--series-1); background: var(--surface-2); padding: 8px 12px;
+  font: 650 12.5px system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer;
+}
+.explain-graph { margin-top: 10px; }
+.explain-graph:hover, .explain-graph:focus-visible, .analysis-close:hover, .analysis-close:focus-visible {
+  border-color: var(--series-1); outline: 2px solid color-mix(in srgb, var(--series-1) 30%, transparent); outline-offset: 2px;
+}
+.analysis-dialog {
+  width: min(920px, calc(100vw - 32px)); max-height: min(88vh, 900px); padding: 0;
+  color: var(--text-primary); background: var(--plane); border: 1px solid var(--border-strong);
+  border-radius: 13px; box-shadow: 0 18px 60px rgba(0, 0, 0, .28); overflow: auto;
+}
+.analysis-dialog::backdrop { background: rgba(16, 18, 22, .62); backdrop-filter: blur(2px); }
+.analysis-shell { padding: 22px 24px 26px; }
+.analysis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.analysis-head .scope { color: var(--muted); font-size: 10.8px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; max-width: none; }
+.analysis-head h2 { font-size: 19px; margin: 0; }
+.analysis-caption { color: var(--text-secondary); font-size: 14px; margin: 16px 0 0; max-width: none; }
+.analysis-note { background: var(--surface-1); border-left: 3px solid var(--series-1); border-radius: 0 8px 8px 0; padding: 12px 15px; margin-top: 15px; }
+.analysis-note h3 { margin: 0 0 5px; font-size: 13px; }
+.analysis-note p { margin: 0; max-width: none; color: var(--text-secondary); font-size: 13px; }
+.analysis-data { margin-top: 15px; }
+.analysis-data > summary { min-height: 44px; display: flex; align-items: center; color: var(--series-1); font-weight: 650; }
+
+/* ---------------------------------------------------------- scenario */
+.scenario { margin: 26px 0 8px; }
+.scenario > .q {
+  font-size: 18px; font-weight: 640; margin: 0 0 4px;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.scenario > .q .idx {
+  color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums;
+  font-weight: 600; flex: none;
+}
+.verdict {
+  display: inline-block; background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 7px 13px; font-weight: 640; font-size: 14.5px; margin: 4px 0 12px;
+}
+.verdict .arrow { color: var(--muted); font-weight: 400; }
+
+/* --------------------------------------------- compact decision atlas */
+.decision-atlas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px; margin: 14px 0 4px;
+}
+.decision-mini {
+  position: relative; width: 100%; min-height: 188px; padding: 14px 14px 13px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: linear-gradient(145deg, var(--surface-1), var(--surface-2));
+  color: var(--text-primary); cursor: pointer; font: inherit; text-align: left;
+  appearance: none;
+}
+.decision-mini:hover, .decision-mini:focus-visible {
+  border-color: var(--series-1); outline: 2px solid color-mix(in srgb, var(--series-1) 28%, transparent); outline-offset: 2px;
+}
+.decision-mini .decision-num { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .07em; }
+.decision-mini .decision-question { display: block; margin: 8px 0 7px; font-size: 14px; font-weight: 650; line-height: 1.25; }
+.decision-mini .decision-answer { color: var(--series-1); font-size: 15px; font-weight: 680; line-height: 1.25; }
+.decision-mini p { color: var(--text-secondary); font-size: 11.8px; line-height: 1.45; margin: 9px 0 0; }
+.decision-mini .decision-open { display: block; color: var(--series-1); font-size: 11px; font-weight: 650; margin-top: 11px; }
+.decision-dialog { width: min(780px, calc(100vw - 32px)); }
+
+/* ----------------------------------------------- discrepancy summaries */
+.metric-comparisons {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px; margin: 17px 0 4px;
+}
+.metric-diff { border: 1px solid var(--border); border-radius: 9px; padding: 13px 14px; background: var(--surface-2); }
+.metric-diff h4 { margin: 0 0 9px; font-size: 13px; color: var(--text-secondary); }
+.metric-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.metric-pair > div:not(.metric-arrow) { display: flex; flex-direction: column; gap: 2px; }
+.metric-pair span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+.metric-pair b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.metric-arrow { color: var(--series-1); font-size: 20px; }
+
+/* --------------------------------------------------- frontier map */
+.frontier-lanes { display: grid; gap: 8px; margin: 14px 0 3px; }
+.frontier-lane {
+  display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 12px; align-items: start;
+  border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; background: var(--surface-2);
+}
+.lane-head { display: flex; flex-direction: column; gap: 2px; }
+.lane-head b { font-size: 13px; }
+.lane-head span { color: var(--muted); font-size: 10.8px; line-height: 1.35; }
+.lane-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lane-chips span {
+  display: inline-block; border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: 4px 9px; background: var(--surface-1); color: var(--text-secondary); font-size: 11.5px;
+}
+
+/* ---------------------------------------------------- audit ladder */
+.audit-ladder { position: relative; display: grid; gap: 5px; margin: 14px 0 3px; }
+.audit-ladder::before {
+  content: ""; position: absolute; left: 17px; top: 15px; bottom: 15px;
+  width: 1px; background: var(--border-strong);
+}
+.audit-step { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 11px; align-items: center; }
+.audit-mark {
+  position: relative; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--surface-1); border: 1px solid var(--series-1);
+  color: var(--series-1); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.audit-copy { min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); }
+.audit-copy .audit-date { display: block; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.audit-copy b { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.3; }
+
+/* ---------------------------------------------------------- flowchart */
+.flow { margin: 18px 0 8px; }
+.flownode {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 16px; margin: 0 0 6px;
+}
+.flownode .ask { font-weight: 620; margin: 0 0 6px; font-size: 14.5px; }
+.flowarm { display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; margin: 0 0 4px; }
+.flowarm:last-child { margin-bottom: 0; }
+.flowarm .cond {
+  flex: none; min-width: 132px; color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.flowarm .then { color: var(--text-primary); }
+.flowarm .then b { font-weight: 640; }
+.flowarm .then em { color: var(--muted); font-style: normal; font-size: 12.5px; }
+
+/* ---------------------------------------------------------- glossary */
+.glosscontrols { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0 12px; }
+.glosscontrols input, .glosscontrols select {
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border-strong); border-radius: 7px; padding: 6px 10px; font: inherit; font-size: 13.5px;
+}
+.glosscontrols input { min-width: 220px; flex: 1 1 220px; }
+.gloss { margin: 0; }
+.gloss .gterm {
+  border-bottom: 1px solid var(--grid); padding: 11px 0;
+}
+.gloss .gterm .t { font-weight: 640; font-size: 14.5px; }
+.gloss .gterm .g { color: var(--muted); font-size: 11.5px; margin-left: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.gloss .gterm .l { color: var(--text-primary); font-size: 13.8px; margin: 4px 0 0; }
+.gloss .gterm .x { color: var(--text-secondary); font-size: 13px; margin: 5px 0 0; }
+.gloss .gterm .x::before { content: "Technically: "; color: var(--muted); }
+.empty { color: var(--muted); font-size: 13.5px; padding: 14px 0; }
+
+/* ---------------------------------------------------------- misc */
+.download-scroll { overflow-x: auto; max-width: 100%; margin: 14px 0; }
+.download-scroll:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+.download-table { min-width: 1180px; width: 100%; font-size: 12px; }
+.download-table th, .download-table td { white-space: normal; text-align: left; vertical-align: top; }
+.download-table td:first-child { min-width: 230px; }
+.download-table td span, .download-table td code { display: block; margin-bottom: 4px; }
+.download-table td:nth-child(2) { min-width: 190px; }
+.download-table code { display: block; margin-top: 6px; max-width: 290px; overflow-wrap: anywhere; white-space: normal; font-size: 10.5px; }
+.download-table a { font-weight: 650; white-space: nowrap; }
+
+.evidence-table-scroll { overflow-x: auto; max-width: 100%; margin: 14px 0; }
+.evidence-table-scroll table { min-width: 640px; width: 100%; }
+.evidence-table-scroll th, .evidence-table-scroll td { white-space: normal; overflow-wrap: anywhere; }
+.evidence-table-scroll:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+
+/* Pills carry anything from "measured" to a sentence-length pipeline status, so
+   they must wrap rather than push the viewport wide. */
+.pill {
+  display: inline-block; font-size: 11px; font-weight: 640; letter-spacing: 0.03em;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong);
+  color: var(--text-secondary); background: var(--surface-2);
+  white-space: normal; max-width: 100%;
+}
+.pill.ok { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.pill.open { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+.pill.bad { color: var(--critical); border-color: color-mix(in srgb, var(--critical) 45%, transparent); }
+code {
+  background: var(--surface-2); border-radius: 4px; padding: 1px 5px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 0.88em;
+  /* File paths and build commands are long unbreakable tokens; without this they
+     push the body wider than the viewport on a phone. */
+  overflow-wrap: anywhere;
+}
+.num { font-variant-numeric: tabular-nums; font-weight: 640; }
+.strike { text-decoration: line-through; color: var(--muted); }
+
+.pagenav { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 0; }
+.pagenav a {
+  display: block; flex: 1 1 200px; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 16px; text-decoration: none; color: inherit;
+}
+.pagenav a:hover { border-color: var(--border-strong); }
+.pagenav a b { display: block; font-size: 14.5px; margin-bottom: 3px; color: var(--series-1); }
+.pagenav a span { font-size: 12.8px; color: var(--text-secondary); }
+
+#tip {
+  position: fixed; pointer-events: none; opacity: 0; transition: opacity .08s;
+  background: var(--surface-1); border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18); border-radius: 8px;
+  padding: 8px 11px; font-size: 12.5px; color: var(--text-primary);
+  max-width: 330px; z-index: 60; line-height: 1.45;
+}
+#tip b { display: block; margin-bottom: 3px; }
+#tip .r { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.hit { fill: transparent; cursor: crosshair; }
+
+footer {
+  color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--border);
+  padding-top: 20px; margin-top: 48px;
+}
+footer p { max-width: none; }
+
+/* Learning/neural evidence page. */
+.ln-decision-grid, .ln-diagnostic-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;
+}
+.ln-answer {
+  padding: 20px; border: 1px solid color-mix(in srgb, var(--critical) 48%, var(--border));
+  border-radius: 13px; background: color-mix(in srgb, var(--critical) 6%, var(--surface-1));
+}
+.ln-answer-next {
+  border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
+  background: color-mix(in srgb, var(--warning) 5%, var(--surface-1));
+}
+.ln-answer h2 { margin: 10px 0 7px; font-size: 22px; }
+.ln-answer-line { color: var(--critical); font-weight: 680; }
+.ln-figure, .ln-gate-cascade, .ln-cost-ledger {
+  margin: 0; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1);
+}
+.ln-figure h3, .ln-gate-cascade h3, .ln-cost-ledger h3 { margin: 0 0 13px; }
+.ln-figure figcaption { color: var(--muted); font-size: 12px; margin-top: 12px; }
+.ln-bullet-row { margin: 15px 0; }
+.ln-bullet-head, .ln-agreement-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 7px;
+}
+.ln-bullet-head span, .ln-agreement-head span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ln-bullet-track {
+  position: relative; height: 16px; overflow: visible; border: 1px solid var(--border-strong);
+  border-radius: 999px; background: var(--surface-2);
+}
+.ln-bullet-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: 999px;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--series-1) 78%, transparent) 0 6px, color-mix(in srgb, var(--series-1) 38%, transparent) 6px 12px);
+}
+.ln-bullet-row-charged .ln-bullet-fill {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--critical) 76%, transparent) 0 6px, color-mix(in srgb, var(--critical) 34%, transparent) 6px 12px);
+}
+.ln-bullet-gate {
+  position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--warning); transform: translateX(-1px);
+}
+.ln-bullet-neutral {
+  position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--text-secondary); transform: translateX(-1px);
+}
+.ln-bullet-dot {
+  position: absolute; top: 50%; width: 11px; height: 11px; border: 2px solid var(--series-1);
+  border-radius: 50%; background: var(--surface-1); transform: translate(-50%, -50%);
+}
+.ln-bullet-row-charged .ln-bullet-dot { border-color: var(--critical); }
+.ln-bullet-axis {
+  position: relative; height: 20px; margin-top: 2px; color: var(--muted);
+  font-size: 10.5px; font-variant-numeric: tabular-nums;
+}
+.ln-bullet-axis span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+.ln-bullet-axis .ln-axis-min { left: 0; transform: none; }
+.ln-bullet-axis .ln-axis-neutral { color: var(--text-secondary); }
+.ln-bullet-axis .ln-axis-gate { color: var(--warning); }
+.ln-bullet-axis .ln-axis-max { right: 0; transform: none; }
+.ln-agreement { padding: 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); margin-bottom: 12px; }
+.ln-agreement-bar, .ln-split-bar { display: flex; height: 17px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
+.ln-agree { background: var(--series-1); }
+.ln-differ { background: var(--warning); min-width: 5px; }
+.ln-abstain { background: var(--warning); }
+.ln-agreement p { margin: 8px 0 0; color: var(--text-secondary); font-size: 12px; }
+.ln-gate { display: grid; grid-template-columns: 30px 1fr; gap: 10px; position: relative; padding: 7px 0; }
+.ln-gate:not(:last-of-type)::after {
+  content: ""; position: absolute; left: 14px; top: 37px; bottom: -7px; width: 1px; background: var(--border-strong);
+}
+.ln-gate-mark {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface-1); color: var(--muted); font-weight: 720;
+}
+.ln-gate[data-state="measured"] .ln-gate-mark { color: var(--series-1); border-color: var(--series-1); }
+.ln-gate[data-state="blocked"] .ln-gate-mark, .ln-gate[data-state="missing"] .ln-gate-mark { color: var(--warning); border-color: var(--warning); }
+.ln-gate p { margin: 0; }
+.ln-gate p + p { margin-top: 4px; color: var(--text-secondary); font-size: 12.5px; }
+.ln-gate strong { margin-left: 7px; }
+.ln-gate-result {
+  margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--critical);
+  background: color-mix(in srgb, var(--critical) 6%, var(--surface-2)); font-weight: 680;
+}
+.ln-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ln-result { padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-1); }
+.ln-result .eyebrow { margin: 0 0 6px; }
+.ln-result h3 { margin: 0 0 9px; font-size: 17px; }
+.ln-result-value { color: var(--series-1); font-size: 23px; font-weight: 720; font-variant-numeric: tabular-nums; }
+.ln-c5-graphic { margin: 16px 0 12px; }
+.ln-c5-track { position: relative; height: 16px; border-radius: 999px; background: var(--surface-2); }
+.ln-c5-reference { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--series-1); transform: translateX(-1px); }
+.ln-c5-range { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: var(--warning); min-width: 4px; }
+.ln-c5-axis { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--text-secondary); font-size: 11px; }
+.ln-cost-ledger { margin: 14px 0; }
+.ln-cost-ledger > p { color: var(--text-secondary); }
+.ln-cost-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); text-transform: capitalize; }
+.ln-cost-row > span:first-child { display: grid; gap: 3px; }
+.ln-cost-row small { color: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; text-transform: none; }
+.ln-split-figure { margin: 0 0 16px; }
+.ln-split-bar { height: 28px; border-radius: 8px; }
+.ln-split-fit { background: var(--series-1); }
+.ln-split-validation { background: var(--series-2); }
+.ln-split-audit { background: var(--series-3); }
+.ln-split-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.ln-split-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+.ln-split-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.ln-status {
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px;
+  padding: 22px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--series-1) 9%, var(--surface-1)), var(--surface-1));
+}
+.ln-status h2 { margin-top: 0; }
+.ln-signal { border-left: 3px solid var(--series-1); padding-left: 16px; }
+.ln-task-grid, .ln-model-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ln-task, .ln-model {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 11px; padding: 15px;
+}
+.ln-task .eyebrow, .ln-model .eyebrow { margin: 0 0 6px; }
+.ln-task h3, .ln-model h3 { margin: 0 0 8px; font-size: 16px; }
+.ln-controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0;
+  padding: 13px; background: var(--surface-2); border-radius: 10px;
+}
+.ln-controls label { display: grid; gap: 4px; color: var(--text-secondary); font-size: 12px; font-weight: 650; }
+.ln-controls select, .ln-controls input {
+  min-width: 150px; border: 1px solid var(--border-strong); border-radius: 7px;
+  padding: 8px 10px; color: var(--text-primary); background: var(--surface-1); font: inherit;
+}
+.ln-count { margin-left: auto; align-self: center; color: var(--muted); font-size: 12px; }
+.ln-timeline { display: grid; gap: 10px; }
+.ln-event { border: 1px solid var(--border); border-left: 4px solid var(--border-strong); border-radius: 10px; background: var(--surface-1); }
+.ln-event[data-status="retained"] { border-left-color: var(--good); }
+.ln-event[data-status="negative"], .ln-event[data-status="blocked"] { border-left-color: var(--warning); }
+.ln-event summary { padding: 13px 15px; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.ln-event summary strong { min-width: 88px; }
+.ln-event-body { padding: 0 15px 15px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 18px; }
+.ln-event-body p { margin: 0; }
+.ln-event-body .wide { grid-column: 1 / -1; }
+.ln-k { color: var(--muted); display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.ln-matrix { width: 100%; border-collapse: collapse; min-width: 740px; }
+.ln-matrix th, .ln-matrix td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.ln-matrix th { position: sticky; top: 0; background: var(--surface-2); font-size: 12px; }
+.ln-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+.ln-economics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.ln-econ { padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-1); }
+.ln-econ .v { font-size: 25px; font-weight: 720; color: var(--series-1); }
+.ln-identity code { display: block; margin-top: 5px; }
+#next-work pre { max-width: 100%; overflow: auto; }
+
+@media (max-width: 780px) {
+  .ln-status, .ln-economics, .ln-decision-grid, .ln-diagnostic-grid { grid-template-columns: 1fr; }
+  .ln-result-grid { grid-template-columns: 1fr; }
+  .ln-task-grid, .ln-model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 25px; }
+  main { padding: 20px 15px 90px; }
+  .topbar .inner { gap: 8px; padding: 8px 15px; }
+  .topbar .brand { margin-right: auto; white-space: normal; }
+  .topbar .brand span { display: none; }
+  .menutog { display: inline-block; }
+  .topbar nav {
+    display: none; order: 3; width: 100%; margin-left: 0; padding: 5px 0 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px;
+    max-height: min(60vh, 420px); overflow-y: auto;
+  }
+  .topbar nav[data-open="true"] { display: grid; }
+  .topbar nav a { padding: 7px 8px; border-radius: 5px; white-space: normal; }
+  .topbar nav a:hover, .topbar nav a:focus-visible { background: var(--surface-1); text-decoration: none; }
+  .frontier-lane { grid-template-columns: 1fr; gap: 8px; }
+  .decision-atlas { grid-template-columns: 1fr; }
+  .decision-mini { min-height: 0; }
+  .project-state, .opportunity-map, .usecase-grid { grid-template-columns: 1fr; }
+  .analysis-shell { padding: 17px 16px 20px; }
+  .analysis-head { gap: 10px; }
+  .analysis-close { flex: 0 0 auto; }
+  .flowarm { flex-direction: column; gap: 2px; }
+  .flowarm .cond { min-width: 0; }
+  .ln-task-grid, .ln-model-grid { grid-template-columns: 1fr; }
+  .ln-event-body { grid-template-columns: 1fr; }
+  .ln-event-body .wide { grid-column: auto; }
+  .ln-controls > * { flex: 1 1 140px; }
+  .ln-count { flex-basis: 100%; margin-left: 0; }
+  .ln-answer, .ln-figure, .ln-gate-cascade, .ln-cost-ledger { padding: 15px; }
+  .ln-bullet-head, .ln-agreement-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .ln-gate { grid-template-columns: 26px 1fr; }
+  .ln-gate-mark { width: 24px; height: 24px; }
+  .ln-gate:not(:last-of-type)::after { left: 12px; top: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  .topbar, .explain-graph, .analysis-dialog { display: none !important; }
+  details > * { display: block !important; }
+  details > summary { display: none !important; }
+  .caption-preview { display: block !important; overflow: visible !important; }
+}
+.latest-controls { display:flex; flex-wrap:wrap; gap:16px; margin:20px 0; align-items:end; }
+.latest-controls label { display:flex; flex:1 1 180px; flex-direction:column; gap:6px; font-size:13px; font-weight:600; }
+.latest-controls select { width:100%; min-width:0; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-1); color:var(--text-primary); font:inherit; }
+.latest-jump-links { display:flex; flex-wrap:wrap; gap:10px 18px; padding-block:16px; }
+.latest-result-chart { min-width:0; }
+.latest-result-chart .card { margin-inline:0; }
+@media (max-width:600px) { .latest-controls { gap:12px; } .latest-controls label { flex-basis:100%; } }
+
+.latest-scroll-hint { display:none; }
+@media (max-width:600px) { .latest-scroll-hint { display:block; font-size:12px; color:var(--text-secondary); } }
+
+/* Practical findings guide; keep cards readable on screen and on paper. */
+.findings-hero { padding-top: 3rem; }
+.findings-links, .findings-filters { display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; }
+.findings-choice-grid, .findings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.findings-choice-grid > div, .finding-card { border: 1px solid var(--line, #c8ccc7); border-radius: .6rem; padding: 1.3rem; min-width: 0; }
+.findings-filters { margin: 1rem 0; }
+.findings-filters button { font: inherit; cursor: pointer; padding: .5rem .85rem; border: 1px solid currentColor; border-radius: 2rem; background: transparent; color: inherit; }
+.findings-filters button[aria-pressed="true"] { background: #1d5445; color: #fff; }
+.findings-filters button:focus-visible { outline: 3px solid #b07316; outline-offset: 3px; }
+.findings-count, .finding-scope { font-size: .88rem; }
+.finding-card[hidden] { display: none; }
+.finding-card { scroll-margin-top: 9rem; }
+.finding-card h3 { margin-top: 0; }
+.finding-use { font-weight: 600; }
+.finding-result { border-left: 3px solid #5a9273; padding-left: .8rem; }
+.finding-table-wrap { overflow-x: auto; }
+.finding-metrics { width: 100%; font-size: .8rem; }
+.finding-metrics caption { text-align: left; padding: .5rem 0; font-size: .8rem; }
+.finding-metrics th, .finding-metrics td { padding: .45rem; }
+.finding-metrics th { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.finding-metrics th:first-child { min-width: 7rem; }
+.finding-metrics td { white-space: nowrap; }
+.finding-limit { font-size: .92rem; }
+.finding-scope summary { cursor: pointer; padding: .5rem 0; }
+.finding-code { padding-left: 1.1rem; }
+.findings-footer { padding-bottom: 3rem; }
+@media (max-width: 800px) { .findings-choice-grid, .findings-grid { grid-template-columns: 1fr; } }
+@media print { .findings-filters, .findings-count { display: none; } .findings-grid { display:block; } .finding-card { break-inside: avoid; margin-bottom: 1rem; } .finding-card[hidden] { display:block; } }
+
+.applied-page {
+  --applied-link: color-mix(in srgb, var(--series-1) 75%, var(--text-primary));
+  scroll-padding-top: 0.75rem;
+}
+.applied-page a { color: var(--applied-link); text-underline-offset: 0.18em; }
+.applied-page :focus-visible { outline: 2px solid var(--applied-link); outline-offset: 4px; }
+.applied-page .skip-link {
+  position: absolute;
+  z-index: 50;
+  inset: 0.5rem auto auto 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-1);
+  transform: translateY(-160%);
+}
+.applied-page .skip-link:focus { transform: none; }
+.applied-page .topbar { position: static; }
+.applied-page .topbar nav {
+  display: flex;
+  position: static;
+  width: auto;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.applied-page .topbar .inner { justify-content: space-between; }
+.applied-page .topbar .brand { color: var(--text-primary); }
+.applied-page .topbar nav a { padding: 0.25rem 0; }
+.applied-page header.page { padding-block: clamp(2rem, 5vw, 4rem) 1.5rem; }
+.applied-page h1 { font-size: clamp(2rem, 5vw, 3.15rem); text-wrap: balance; }
+.applied-page header .lede { max-width: 65ch; margin: 1rem 0 1.25rem; }
+.applied-page h2, .applied-page h3 { line-height: 1.25; }
+.applied-page h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); }
+.applied-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+}
+.applied-index li { margin: 0; }
+.applied-index a {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+.applied-page section.sec { margin-top: 1.75rem; padding-top: 1.75rem; }
+.applied-page section.sec > p { max-width: 74ch; }
+.applied-page .applied-lead { border-top: 0; margin-top: 0; }
+.applied-page .applied-answer { font-size: 1.1rem; }
+.applied-card {
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.applied-card h3 { margin: 0 0 0.65rem; font-size: 1.2rem; }
+.applied-card h4 { margin: 1rem 0 0.25rem; font-size: 0.94rem; color: var(--text-primary); }
+.applied-card p:last-child { margin-bottom: 0; }
+.applied-card .applied-type { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
+.applied-table { width: 100%; max-width: 76ch; border-collapse: collapse; margin: 1rem 0; }
+.applied-table caption { text-align: left; font-weight: 650; padding-bottom: 0.4rem; }
+.applied-table th, .applied-table td {
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.applied-table thead { background: var(--surface-2); }
+.applied-table th { color: var(--text-primary); }
+.applied-table tbody th { width: 35%; }
+.applied-sources li + li { margin-top: 0.75rem; }
+.applied-sources code { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .applied-page { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="index.html">Correspondence Matrices</a>
+    <nav aria-label="Site navigation">
+      <a href="usecases.html">CM Use Cases</a>
+      <a href="latest-results.html">Latest results</a>
+      <a href="findings.html">Findings cheat sheet</a>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <header class="page">
+    <h1>Applied Benchmarks &amp; Reproductions</h1>
+    <p class="lede">Independent studies of AI infrastructure, scaling and analytical evidence. They ask how conclusions change with the evidence available, the model used or the sample selected.</p>
+    <nav class="applied-index" aria-label="On this page">
+      <ul>
+        <li><a href="#evidence-audit">Campus evidence audit</a></li>
+        <li><a href="#campus-power">Gigawatt crossing</a></li>
+        <li><a href="#agreement-and-evidence">Agreement and evidence</a></li>
+        <li><a href="#algorithmic-progress">Algorithmic efficiency</a></li>
+        <li><a href="#training-compute">Training compute</a></li>
+        <li><a href="#public-text">Public-text stock</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="sec applied-lead" aria-labelledby="gigawatt">
+    <h2 id="gigawatt">When did a single AI campus cross 1 GW?</h2>
+    <p class="applied-answer"><strong>The first directly confirmed crossing remains unresolved.</strong> Among the two campus timelines reviewed, the earliest estimate above 1 GW is the 16 September 2026 Colossus 2 record if inferred partial operation counts. <a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Epoch AI’s Colossus 2 timeline</a>.</p>
+
+    <article class="applied-card" aria-labelledby="evidence-audit">
+      <p class="applied-type">CM-IR comparison</p>
+      <h3 id="evidence-audit" tabindex="-1">Can a simple ranker surface decisive evidence?</h3>
+      <h4>Method</h4>
+      <p>The benchmark used 40 deliberately selected claims and a frozen evidence packet built from Epoch AI’s campus timelines and linked source documents. A second model reviewed the same packet and analyst paraphrases while blinded to the first-pass labels and rankings. <a href="https://epoch.ai/data/data-centers-documentation/records">Epoch AI timeline record documentation</a>.</p>
+      <h4>Result and comparator</h4>
+      <p>The two passes agreed on <strong>38 of 40</strong> claims. The second pass left 20 unresolved. After review, the simple ranker surfaced decisive evidence for 19 of 20 resolvable claims in the first passage and 20 of 20 in the first document. Separately, plain Python and CM-IR agreed on 12,720 development rule decisions under the same rules. Python was faster in the measured runs. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/e570a50e2d56dea4744b7898747393638e681235/cm_ir.py">CM-IR revision used</a>.</p>
+      <h4>Limits and reproduction</h4>
+      <p>The agreement measures a simulated second-model review on the same curated packet. Human adjudication and external validation are still open. The timeline is public. The benchmark packet, labels and runner have yet to be cleared for public release.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="campus-power">
+      <p class="applied-type">Historical replay and evidence sensitivity</p>
+      <h3 id="campus-power" tabindex="-1">How much depends on the operational evidence rule?</h3>
+      <h4>Method and historical result</h4>
+      <p>A log-linear fit to six historical records of modeled IT capacity through 946 MW reproduced <strong>2.28× annual growth</strong>. The fit excludes projected records. The campus check examined operation and site boundaries separately. IT power here refers to estimated capacity for computing equipment. Facility power, utility contracts and measured draw answer different questions. <a href="https://epoch.ai/data-insights/frontier-data-center-power">Epoch AI’s Frontier Data Center IT Power analysis and CSV</a>.</p>
+      <table class="applied-table wrap">
+        <caption>What counts toward 1 GW at one campus?</caption>
+        <thead>
+          <tr><th scope="col">Evidence rule</th><th scope="col">What the two timelines support</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Include inferred partial operation</th><td>Colossus 2 reaches an estimated <strong>1,119 MW</strong> on 16 September 2026 if part of Building 3 is counted from imagery-based evidence.</td></tr>
+          <tr><th scope="row">Exclude that inference</th><td>The same calculation gives <strong>987.1 MW</strong> for Buildings 1–2. That is below the threshold, and the first directly confirmed crossing remains unresolved.</td></tr>
+          <tr><th scope="row">Require a single campus</th><td>New Carlisle’s above-threshold project estimate combines its north and south campuses. The total cannot establish a crossing at either campus.</td></tr>
+        </tbody>
+      </table>
+      <h4>Limits and reproduction</h4>
+      <p>The dates describe the source chronology and leave worldwide priority and measured load open. The public record series, campus timelines and calculation workbooks support the fit and the building-level subtraction. The audit runner has yet to be cleared for public release. <a href="https://docs.google.com/spreadsheets/d/1Ilumms2x4NrLLpsl5__Nwr4qsuzW0pJ5MIE1JjoUXK8/edit">Colossus 2 workbook</a> · <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">New Carlisle timeline</a> · <a href="https://docs.google.com/spreadsheets/d/1umU-KLAB_6A-lKRCdLuF7SPv74HlqKjDdfDor1bRGuY/edit">New Carlisle workbook</a>.</p>
+    </article>
+  </section>
+
+  <section class="sec" aria-labelledby="agreement-and-evidence">
+    <h2 id="agreement-and-evidence" tabindex="-1">When can agreement be right for the wrong reason?</h2>
+    <p>Two methods can agree on every observed assignment while leaving open whether their answers differ elsewhere. These five deterministic pilots test how coverage, counterexamples and the cost of new evidence change a decision. PyMC Labs’ work on cross-checking analyses provided context for the question. The pilot runs used deterministic policies on synthetic workloads. Live agents, Decision Lab and pathmc were outside their scope. <a href="https://github.com/pymc-labs/decision-lab/blob/a68f1321b44eadf682612113162e4b73c4e76fb4/README.md">Decision Lab’s convergence rationale</a>.</p>
+
+    <article class="applied-card" aria-labelledby="coverage-pilot">
+      <h3 id="coverage-pilot" tabindex="-1">Agreement and coverage</h3>
+      <p><strong>Result.</strong> Across 1,152 generated cases, an agreement-only rule made 320 unsupported equivalence claims. Of those claims, <strong>96 happened to be true</strong> and 224 were false. On the same workload, the coverage rule made zero unsupported claims. It issued 160 follow-up queries and abstained on 256 cases.</p>
+      <p><strong>Illustration.</strong> Take “a and b” as the reference rule. On rows where c is 1, both “a and b” and “a and b and c” agree with it. When a = b = 1 and c = 0, the two possibilities give different answers. This example illustrates the logic outside the benchmark.</p>
+      <p><strong>Inputs.</strong> The December pilot constructed its cases from 16 internally generated Boolean tables. The family of tables appears in the original CM manuscript. <a href="https://www.b-theory.com/CorrespondenceMatrices.pdf">Droncheff, <cite>Correspondence Matrices</cite>, v1.0.1, Figure 1</a>.</p>
+      <p><strong>Earlier related work.</strong> The overlapping-verifier diagnostic in <a href="https://b-theory-website.vercel.app/read-online/risk-constrained-solver-selection/#checker-calibration-and-shared-blindness"><cite>Learning Which Computations to Trust</cite>, §14.3</a> used <a href="https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html">SATLIB UF20-91</a>. That harness was outside the December pilot.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="equivalence-pilot">
+      <h3 id="equivalence-pilot" tabindex="-1">Exact versus sampled equivalence</h3>
+      <p><strong>Result.</strong> CM checking and Z3 each classified <strong>100 of 100</strong> formula pairs correctly. Exact checking supplied valid counterexamples for all 60 inequivalent pairs. The baseline that sampled eight assignments scored 69 of 100.</p>
+      <p><strong>Inputs and solver.</strong> The pilot’s formula generator created the pairs for this suite. Z3 supplied an exact comparator. The installed Z3 release is unconfirmed. <a href="https://github.com/Z3Prover/z3">Z3 solver source</a> · <a href="https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/">de Moura and Bjørner, TACAS 2008</a>.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="routing-pilot">
+      <h3 id="routing-pilot" tabindex="-1">Choosing an evaluation backend</h3>
+      <p><strong>Result.</strong> The learned router chose direct evaluation every time. Summing the per-case median times on the benchmark host gave <strong>4.400 ms</strong> for direct evaluation and <strong>4.655 ms</strong> for routing. The comparison measures overhead on that host and workload.</p>
+      <p><strong>Inputs.</strong> This timing check reused the <a href="#equivalence-pilot">same 100 generated formula pairs</a>.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="compatible-worlds-pilot">
+      <h3 id="compatible-worlds-pilot" tabindex="-1">What do the observations determine?</h3>
+      <p><strong>Result.</strong> Checking the worlds compatible with the evidence resolved all 24 determined cases and verified all 76 underdetermined cases with counterexamples. Choosing the first compatible world produced 76 unsupported determinations.</p>
+      <p><strong>Inputs.</strong> These were synthetic compatible-world cases from the pilot. Their exact construction and any overlap with the other pilot inputs remain unverified. <a href="https://www.b-theory.com/manuscripts-html/observable-answers/"><cite>Observable Answers</cite> v1.1</a> informed the method. <a href="https://pathmc.pymc-labs.com/docs/examples/identification/causal_identification.html">PyMC Labs’ pathmc guide to identification</a> gives related methodological context.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="adaptive-querying-pilot">
+      <h3 id="adaptive-querying-pilot" tabindex="-1">Choosing which evidence to collect next</h3>
+      <p><strong>Result.</strong> Mean loss was <strong>3.568</strong> for adaptive querying, 3.875 for fixed order and 4.016 for greedy querying. Independent enumeration checked the optimum for these finite decision problems.</p>
+      <p><strong>Inputs.</strong> The comparison used 100 held-out cases generated for the pilot. <a href="https://www.b-theory.com/manuscripts-html/observable-answers/"><cite>Observable Answers</cite> v1.1</a> informed the adaptive querying method.</p>
+    </article>
+
+    <p><strong>Historical check.</strong> A separate reconstruction checked the published CM/LM verifier’s <strong>2,022,648 assertions</strong> from earlier mathematical artifacts. The count refers to finite assertions, separate from the five pilot workloads. <a href="https://www.b-theory.com/manuscripts/correspondence-matrices-r1-2026-09-27.pdf#page=30"><cite>Correspondence and Logical Matrices</cite>, revision 1, Appendix E</a>.</p>
+    <p><strong>Reproduction access.</strong> The five results are reported from the benchmark receipts. The original run archive and generators were unavailable for this write-up, so their exact versions and full reproduction remain unverified. The public sources below document the mathematical and methodological context.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="reproductions">
+    <h2 id="reproductions">Reproductions and sensitivity checks</h2>
+    <p>These three studies use statistical models and published data. The CM-IR comparison appears in the campus evidence audit.</p>
+
+    <article class="applied-card" aria-labelledby="algorithmic-progress">
+      <h3 id="algorithmic-progress" tabindex="-1">How fast did language-model training get more efficient?</h3>
+      <h4>Method and result</h4>
+      <p>Replaying Ho et al.’s released Model 7 notebook gave a median of <strong>8.44 months</strong> for compute requirements to halve at fixed performance. This agrees with the March 2024 preprint’s 8.4 months. The NeurIPS 2024 edition reports 6.1 months and documents a further review of the underlying data in its appendix. <a href="https://arxiv.org/pdf/2403.05812v1#page=6">March preprint</a> · <a href="https://papers.nips.cc/paper_files/paper/2024/file/6b066da6a23bc55f9b887e7298102884-Paper-Conference.pdf#page=21">NeurIPS appendix</a>.</p>
+      <h4>Comparator, limits and reproduction</h4>
+      <p>Ridge regression had lower pooled predictive error in each of five held-out designs. Saved predictions on 25 later evaluation rows also favored ridge. These results concern prediction on those splits. They do not identify the causes of efficiency gains. The upstream notebooks and linked data sheet are public. The holdout runner and saved predictions have yet to be cleared for public release. <a href="https://github.com/epoch-research/lm-algorithmic-progress/tree/29c7d852b6cd19ae11bb6662e9c1e61c03b1e4a7">Pinned notebooks and data link</a>.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="training-compute">
+      <h3 id="training-compute" tabindex="-1">How much do training-compute trends depend on the sample?</h3>
+      <h4>Method and result</h4>
+      <p>Fits to plotted observations from Sevilla et al. replayed two historical doubling times, <strong>21.3 months</strong> for the pre-deep-learning sample and <strong>10.7 months</strong> for a large-scale sample. These are point-estimate checks against the selected fits in Tables 3 and 4. Recreating the full original input sheet and uncertainty estimates remains open. <a href="https://arxiv.org/html/2202.05924v2">Compute Trends Across Three Eras of Machine Learning, arXiv v2</a>.</p>
+      <h4>Sensitivity and reproduction</h4>
+      <p>In a separate Epoch AI Notable AI Models snapshot, the estimated doubling time moved from <strong>4.77 to 14.28 months</strong> when the cohort was restricted. The shift shows sensitivity to selection and leaves open whether the underlying growth rate changed. The historical visualization notebook and live modern downloads are public. The study’s cohort and fit artifacts have yet to be cleared for public release. <a href="https://github.com/epoch-research/Compute-Trends/blob/758bcfcf0a56f83c2f5e20a19a3b5c4c8ecdae99/Compute-Trends_visualization.ipynb">Pinned historical notebook</a> · <a href="https://epoch.ai/data/ai-models-documentation/downloads">Epoch AI model downloads</a>.</p>
+    </article>
+
+    <article class="applied-card" aria-labelledby="public-text">
+      <h3 id="public-text" tabindex="-1">How sensitive is the forecast for using the public-text stock?</h3>
+      <h4>Method and result</h4>
+      <p>The pinned simulation put median full utilization of effective human-generated public text at decimal year <strong>2029.42</strong>. The median read from Villalobos et al.’s ICML 2024 Figure 1 is <strong>2028.626</strong>, about 0.8 years earlier. Both dates are conditional projections. <a href="https://raw.githubusercontent.com/mlresearch/v235/main/assets/villalobos24a/villalobos24a.pdf#page=1">ICML 2024 Figure 1 (PDF)</a>.</p>
+      <h4>Sensitivity and reproduction</h4>
+      <p>Changing one demand assumption brought the median date into line while leaving differences across the curve. The exact figure-generating inputs remain unverified. The original simulation code is public. The sensitivity runner has yet to be cleared for public release. <a href="https://github.com/epoch-research/data-stock/tree/83da8edaa853f036f1bbd521df9e789335d64b3b">Pinned data-stock code</a>.</p>
+    </article>
+  </section>
+
+  <section class="sec" aria-labelledby="sources">
+    <h2 id="sources" tabindex="-1">Sources and versions</h2>
+    <p>Source credit belongs to the original authors and data maintainers. The analyses on this page are independent. Dated snapshots identify the inputs used, since live downloads can change.</p>
+    <p><strong>Verification scope.</strong> The six historical campus records were refit independently. The Colossus 2 workbook totals and the ICML Figure 1 median were checked against public artifacts. The evidence-audit counts, language-model replay and holdouts, training-compute fits, public-text simulation and five analytical-agreement pilots are reported study results.</p>
+    <ul class="applied-sources">
+      <li><strong>Campus evidence audit.</strong> Epoch AI, <a href="https://epoch.ai/data/ai-data-centers">AI Data Centers</a> and <a href="https://epoch.ai/data/data_centers/data_center_timelines.csv">Data Center Timelines CSV</a>, frozen 12 December 2026 (CC BY 4.0). CSV SHA-256 <code>baa984f004ca16612adfbcee44c7fa166918d319993719381dfe8408a34a9357</code>. <a href="https://github.com/Relative0/Correspondence_Matrices/tree/e570a50e2d56dea4744b7898747393638e681235">Correspondence Matrices commit e570a50</a>.</li>
+      <li><strong>Campus power.</strong> Axel Campos and Ben Cottier, Epoch AI, <a href="https://epoch.ai/data-insights/frontier-data-center-power">The record for power capacity in a single data center has doubled every 10 months</a>. <a href="https://epoch.ai/data/charts/frontier-data-center-power/frontier_data_center_power.csv">Frontier Data Center IT Power CSV</a>, upstream edition 31 August 2026, captured 12 December 2026. CSV SHA-256 <code>c36a16abdd534ed50285d001f42c244520ba291935a596b502989c16213a8713</code>. <a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Colossus 2, 16 September 2026 row</a> and <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">New Carlisle timeline</a>, reviewed 12 December 2026.</li>
+      <li><strong>Algorithmic efficiency.</strong> Anson Ho et al., <cite>Algorithmic progress in language models</cite>. <a href="https://arxiv.org/abs/2403.05812v1">arXiv v1, 9 March 2024</a> and <a href="https://papers.nips.cc/paper_files/paper/2024/file/6b066da6a23bc55f9b887e7298102884-Paper-Conference.pdf">NeurIPS 2024</a>. Epoch AI’s <a href="https://github.com/epoch-research/lm-algorithmic-progress/tree/29c7d852b6cd19ae11bb6662e9c1e61c03b1e4a7">notebooks at commit 29c7d85</a>. The <a href="https://docs.google.com/spreadsheets/d/11m8O_mU0cUkOB_5wluPne4PNsuvsKNbbVAzbYNy-NXY/edit#gid=91564213">model data tab</a> and <a href="https://docs.google.com/spreadsheets/d/11m8O_mU0cUkOB_5wluPne4PNsuvsKNbbVAzbYNy-NXY/edit#gid=2087221150">cross-validation tab</a> were frozen 12 December 2026.</li>
+      <li><strong>Training compute.</strong> Jaime Sevilla et al., <a href="https://arxiv.org/html/2202.05924v2">Compute Trends Across Three Eras of Machine Learning, arXiv v2, 9 March 2022</a>, and <a href="https://github.com/epoch-research/Compute-Trends/blob/758bcfcf0a56f83c2f5e20a19a3b5c4c8ecdae99/Compute-Trends_visualization.ipynb">visualization notebook at commit 758bcfc</a>. Epoch AI <a href="https://epoch.ai/data/notable_ai_models.csv">Notable AI Models CSV</a>, captured 12 December 2026. CSV SHA-256 <code>5e0ae390ff3dd5b13fdc623535d5f0ce35cb1449a8bb3906ad9baa6358eb3eda</code>.</li>
+      <li><strong>Public-text stock.</strong> Pablo Villalobos et al., <a href="https://proceedings.mlr.press/v235/villalobos24a.html">Position: Will we run out of data? Limits of LLM scaling based on human-generated data</a>, ICML 2024, PMLR 235, Figure 1. Epoch AI’s <a href="https://github.com/epoch-research/data-stock/tree/83da8edaa853f036f1bbd521df9e789335d64b3b">data-stock code at commit 83da8ed</a>.</li>
+      <li><strong>Boolean tables and the historical checker.</strong> Brian Droncheff, <a href="https://www.b-theory.com/CorrespondenceMatrices.pdf"><cite>Correspondence Matrices; Algorithms for Propositional Logic</cite>, v1.0.1, 29 May 2018</a>. Classical context from C. R. Edwards, <a href="https://oup.silverchair-cdn.com/article-minimal/480639"><cite>The Logic of Boolean Matrices</cite>, 1972</a>. Brian Theory, <a href="https://www.b-theory.com/manuscripts/correspondence-matrices-r1-2026-09-27.pdf"><cite>Correspondence and Logical Matrices: A Typed Boolean Operator Calculus</cite>, revision 1, 27 September 2026</a>, Appendix E.</li>
+      <li><strong>Exact solver.</strong> Leonardo de Moura and Nikolaj Bjørner, <a href="https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/"><cite>Z3: An Efficient SMT Solver</cite>, TACAS 2008</a>. <a href="https://github.com/Z3Prover/z3">Upstream Z3 code and releases</a>. The pilot’s executable version was unavailable for verification.</li>
+      <li><strong>Earlier overlapping-verifier diagnostic.</strong> Brian Theory, <a href="https://b-theory-website.vercel.app/read-online/risk-constrained-solver-selection/#checker-calibration-and-shared-blindness"><cite>Learning Which Computations to Trust</cite>, revision 3, 13 November 2026, §14.3</a>. The earlier workload was <a href="https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/descr.html">SATLIB UF20-91</a>, a random 3-SAT collection.</li>
+      <li><strong>Methods for compatible worlds and adaptive querying.</strong> Brian Theory, <a href="https://www.b-theory.com/manuscripts-html/observable-answers/"><cite>From Observable Answers to Executable Queries for CM/LM Programs</cite>, v1.1, 8 November 2026</a>. The manuscript is a methods source. The December pilot inputs are described in the individual studies.</li>
+      <li><strong>Methodological context.</strong> PyMC Labs, <a href="https://github.com/pymc-labs/decision-lab/blob/a68f1321b44eadf682612113162e4b73c4e76fb4/README.md">Decision Lab README at commit a68f132</a> and <a href="https://pathmc.pymc-labs.com/docs/examples/identification/causal_identification.html">pathmc’s causal identification guide</a>, consulted 13 December 2026. The five pilot workloads were assembled within the suite.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

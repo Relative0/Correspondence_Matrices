@@ -15,9 +15,10 @@ self-contained master page, three derived audience pages, and a use-case guide.
     usecases.html                    field-oriented application hypotheses
     feature-model-evidence.html       saved real-model results and audit gaps
     learning-neural-evidence.html     complete learning/neural evidence map
+    applied-benchmarks.html           cited summaries of applied studies
 
-Every number rendered on any page is read from a raw or summary evidence file
-by this script and carried in `_numbers` with a file+field provenance string.
+The campaign numbers are read from raw or summary evidence files by this
+script and carried in `_numbers` with a file+field provenance string.
 Prose in `cm_master_content_2026_08_03.json` contains no hard-coded results:
 it references numbers as `{{token}}` and the page resolves them from `_numbers`.
 
@@ -2129,6 +2130,7 @@ PAGES = [
     ("cm_late_scan_status_template.html", "late-scan-status.html"),
     ("cm_p_series_study_guide_template.html", "p-series-study-guide.html"),
     ("cm_findings_template.html", "findings.html"),
+    ("cm_applied_benchmarks_template.html", "applied-benchmarks.html"),
 ]
 for index, (audit, path) in enumerate(zip(sym_repeat_audits, P_SYM_REPEAT_AUDITS), 1):
     estimate = audit["statistical_inference"]["headline"]
