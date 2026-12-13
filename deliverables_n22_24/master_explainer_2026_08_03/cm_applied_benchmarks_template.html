@@ -45,24 +45,15 @@
 .applied-page header .lede { max-width: 65ch; margin: 1rem 0 1.25rem; }
 .applied-page h2, .applied-page h3 { line-height: 1.25; }
 .applied-page h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); }
-.applied-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.55rem;
-  margin: 0;
-  padding: 0;
-  max-width: none;
-  list-style: none;
+.applied-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 1.5rem;
 }
-.applied-index li { margin: 0; }
-.applied-index a {
-  display: inline-block;
-  padding: 0.25rem 0.65rem;
-  background: var(--surface-1);
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  font-size: 0.9rem;
-}
+.applied-index h3 { margin-top: 0; font-size: 1.05rem; }
+.applied-index ul { margin: 0; padding-inline-start: 1.25rem; }
+.applied-index li + li { margin-top: 0.5rem; }
+.applied-index a { text-decoration: underline; }
 .applied-page section.sec { margin-top: 1.75rem; padding-top: 1.75rem; }
 .applied-page section.sec > p { max-width: 74ch; }
 .applied-page .applied-lead { border-top: 0; margin-top: 0; }
@@ -112,21 +103,37 @@
   <header class="page">
     <h1>Applied Benchmarks &amp; Reproductions</h1>
     <p class="lede">Independent studies of AI infrastructure, scaling and analytical evidence. They ask how conclusions change with the evidence available, the model used or the sample selected.</p>
-    <nav class="applied-index" aria-label="On this page">
-      <ul>
-        <li><a href="#evidence-audit">Campus evidence audit</a></li>
-        <li><a href="#campus-power">Gigawatt crossing</a></li>
-        <li><a href="#agreement-and-evidence">Agreement and evidence</a></li>
-        <li><a href="#does-confidence-change-answers">Does confidence change answers?</a></li>
-        <li><a href="#which-retriever-finds-complete-evidence">Which retriever finds complete evidence?</a></li>
-        <li><a href="#when-does-confirmation-help">When does confirmation help?</a></li>
-        <li><a href="#can-a-comparison-group-remove-a-shared-shock">Can a comparison group remove a shared shock?</a></li>
-        <li><a href="#algorithmic-progress">Algorithmic efficiency</a></li>
-        <li><a href="#training-compute">Training compute</a></li>
-        <li><a href="#public-text">Public-text stock</a></li>
-        <li><a href="#sources">Sources</a></li>
-      </ul>
+    <h2 id="results-and-methods" tabindex="-1">Results and methods</h2>
+    <nav class="applied-index" aria-labelledby="results-and-methods">
+      <div>
+        <h3>Correspondence Matrices runs</h3>
+        <ul>
+          <li><a href="#evidence-audit">Campus evidence audit</a> — CM-IR and plain Python agreed on 12,720 development rule decisions. Python was faster.</li>
+          <li><a href="#equivalence-pilot">Exact equivalence</a> — CM and Z3 each scored 100/100 on generated pairs and found valid counterexamples for all 60 inequivalent pairs. Sampling scored 69/100.</li>
+          <li><strong>CM Neural exact XOR search.</strong> On 160 generated development cases, the optimized exact solver cut the sum of median runtimes by about 27% against its own baseline and passed exactness and fallback checks. Scoring candidates cost more than even perfect ranking could save in the measured setup. Performance on natural circuits remains unverified. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/1fe4126022d07299c2294bdd8286c2035110237c/cmbench/recognition/natural_decomposition.py#L140-L157">Earlier public XOR witness checker</a> (method context).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Custom evaluation designs</h3>
+        <ul>
+          <li><a href="#agreement-and-evidence">Agreement and evidence</a> — Generated pilots also tested <a href="#coverage-pilot">evidence coverage</a>, <a href="#routing-pilot">backend routing</a>, <a href="#compatible-worlds-pilot">compatible worlds</a> and <a href="#adaptive-querying-pilot">adaptive querying</a>.</li>
+          <li><a href="#does-confidence-change-answers">Qwen under pressure</a> — An exhaustive Boolean-table oracle scored paired prompts. Qwen abstained on all 72 neutral prompts and followed all 72 unsupported suggestions under pressure.</li>
+          <li><a href="#which-retriever-finds-complete-evidence">SciFact retrieval</a> — Calibration and test claims shared no cited or evidence papers. BM25 found more complete refutations within the top five, and MiniLM found more within the top ten.</li>
+          <li><a href="#when-does-confirmation-help">Synthetic session alerts</a> — Confirmation reduced false interruptions in all four settings at the same review budget, with fewer detections.</li>
+          <li><a href="#can-a-comparison-group-remove-a-shared-shock">Shared-shock simulation</a> — In CausalPy, fitting the gap with the control group reduced roughly +2 units of bias to under 0.04 in absolute value. The gap fit had higher error in the estimated effect when there was no shock.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Standard-method replays</h3>
+        <ul>
+          <li><a href="#campus-power">Gigawatt crossing</a> — A historical fit and campus audit put the earliest estimate above 1 GW across the two reviewed timelines at 16 September 2026 if inferred partial operation counts. A directly confirmed crossing remains unresolved.</li>
+          <li><a href="#algorithmic-progress">Algorithmic efficiency</a> — The released notebook replay matched the preprint’s estimate. Ridge regression had lower predictive error across five holdout designs.</li>
+          <li><a href="#training-compute">Training compute</a> — Historical fits recovered two published doubling times. Restricting the later sample changed its fitted doubling time.</li>
+          <li><a href="#public-text">Public-text stock</a> — The pinned simulation’s median forecast was about 0.8 years later than the published figure’s median.</li>
+        </ul>
+      </div>
     </nav>
+    <p><a href="#sources">Sources and versions</a></p>
   </header>
 
   <section class="sec applied-lead" aria-labelledby="gigawatt">
@@ -290,6 +297,7 @@
     <h2 id="sources" tabindex="-1">Sources and versions</h2>
     <p>Source credit belongs to the original authors and data maintainers. The analyses on this page are independent. Dated snapshots identify the inputs used, since live downloads can change.</p>
     <p><strong>Verification scope.</strong> The six historical campus records were refit independently. The Colossus 2 workbook totals and the ICML Figure 1 median were checked against public artifacts. The evidence-audit counts, language-model replay and holdouts, training-compute fits, public-text simulation and five analytical-agreement pilots are reported study results.</p>
+    <p>The <a href="https://github.com/Relative0/Correspondence_Matrices/blob/a22f48dd54ff2a9fdd3edef2d20002303b634d98/deliverables_n22_24/master_explainer_2026_08_03/cm_applied_benchmarks_template.html">December release record</a> preserves the applied-study and pilot summaries. The CM Neural timing comparison is a reported CPU development result from the run receipt.</p>
     <ul class="applied-sources">
       <li><strong>Campus evidence audit.</strong> Epoch AI, <a href="https://epoch.ai/data/ai-data-centers">AI Data Centers</a> and <a href="https://epoch.ai/data/data_centers/data_center_timelines.csv">Data Center Timelines CSV</a>, frozen 12 December 2026 (CC BY 4.0). CSV SHA-256 <code>baa984f004ca16612adfbcee44c7fa166918d319993719381dfe8408a34a9357</code>. <a href="https://github.com/Relative0/Correspondence_Matrices/tree/e570a50e2d56dea4744b7898747393638e681235">Correspondence Matrices commit e570a50</a>.</li>
       <li><strong>Campus power.</strong> Axel Campos and Ben Cottier, Epoch AI, <a href="https://epoch.ai/data-insights/frontier-data-center-power">The record for power capacity in a single data center has doubled every 10 months</a>. <a href="https://epoch.ai/data/charts/frontier-data-center-power/frontier_data_center_power.csv">Frontier Data Center IT Power CSV</a>, upstream edition 31 August 2026, captured 12 December 2026. CSV SHA-256 <code>c36a16abdd534ed50285d001f42c244520ba291935a596b502989c16213a8713</code>. <a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Colossus 2, 16 September 2026 row</a> and <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">New Carlisle timeline</a>, reviewed 12 December 2026.</li>
