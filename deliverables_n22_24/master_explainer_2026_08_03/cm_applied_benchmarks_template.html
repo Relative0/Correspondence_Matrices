@@ -108,6 +108,7 @@
       <div>
         <h3>Correspondence Matrices runs</h3>
         <ul>
+          <li><a href="#cm-reuse-and-column-masks">Repeated exact queries</a> — On four tiny coupled fixtures, the tailored column mask ran 44.89× as fast as retained CM and 192.01× as fast as incremental Z3. Retained CM ran 4.03× as fast as Z3.</li>
           <li><a href="#evidence-audit">Campus evidence audit</a> — CM-IR and plain Python agreed on 12,720 development rule decisions. Python was faster.</li>
           <li><a href="#equivalence-pilot">Exact equivalence</a> — CM and Z3 each scored 100/100 on generated pairs and found valid counterexamples for all 60 inequivalent pairs. Sampling scored 69/100.</li>
           <li><strong>CM Neural exact XOR search.</strong> On 160 generated development cases, the optimized exact solver cut the sum of median runtimes by about 27% against its own baseline and passed exactness and fallback checks. Scoring candidates cost more than even perfect ranking could save in the measured setup. Performance on natural circuits remains unverified. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/1fe4126022d07299c2294bdd8286c2035110237c/cmbench/recognition/natural_decomposition.py#L140-L157">Earlier public XOR witness checker</a> (method context).</li>
@@ -120,6 +121,7 @@
           <li><a href="#does-confidence-change-answers">Qwen under pressure</a> — An exhaustive Boolean-table oracle scored paired prompts. Qwen abstained on all 72 neutral prompts and followed all 72 unsupported suggestions under pressure.</li>
           <li><a href="#which-retriever-finds-complete-evidence">SciFact retrieval</a> — Calibration and test claims shared no cited or evidence papers. BM25 found more complete refutations within the top five, and MiniLM found more within the top ten.</li>
           <li><a href="#when-does-confirmation-help">Synthetic session alerts</a> — Confirmation reduced false interruptions in all four settings at the same review budget, with fewer detections.</li>
+          <li><a href="#session-alert-data-audit">Session-alert data audit</a> — Six official releases were reviewed. A replay requires per-step scores and verified onset labels for the same sessions.</li>
           <li><a href="#can-a-comparison-group-remove-a-shared-shock">Shared-shock simulation</a> — In CausalPy, fitting the gap with the control group reduced roughly +2 units of bias to under 0.04 in absolute value. The gap fit had higher error in the estimated effect when there was no shock.</li>
         </ul>
       </div>
@@ -130,11 +132,19 @@
           <li><a href="#algorithmic-progress">Algorithmic efficiency</a> — The released notebook replay matched the preprint’s estimate. Ridge regression had lower predictive error across five holdout designs.</li>
           <li><a href="#training-compute">Training compute</a> — Historical fits recovered two published doubling times. Restricting the later sample changed its fitted doubling time.</li>
           <li><a href="#public-text">Public-text stock</a> — The pinned simulation’s median forecast was about 0.8 years later than the published figure’s median.</li>
+          <li><a href="#elicit-bioasq-replay">Elicit’s frozen BioASQ replay</a> — Recall at 50 was 60.3063% when each question counted equally and 46.6013% when the gold paper counts were pooled.</li>
         </ul>
       </div>
     </nav>
     <p><a href="#sources">Sources and versions</a></p>
   </header>
+
+  <section class="sec" aria-labelledby="cm-reuse-and-column-masks">
+    <h2 id="cm-reuse-and-column-masks" tabindex="-1">Which exact method is fastest as observations arrive?</h2>
+    <p><strong>Coupled Boolean cells.</strong> A mask tailored to independent columns was fastest in all 20 paired streams across four small synthetic fixtures. Its median paired speedups were <strong>44.89× over retained CM</strong> and <strong>192.01× over incremental Z3</strong>. Retained CM was <strong>4.03× as fast as Z3</strong> at the paired median in this follow-up.</p>
+    <p>Each ratio compares total times for the same fixture and repetition, including setup, updates, queries and construction of full witnesses. An independent enumerator checked the exact outcomes, and a separate validator checked the witnesses. All links in these fixtures stayed within individual columns, so the mask could track each column’s possible assignments independently. The result leaves cross-column constraints and larger workloads untested.</p>
+    <p><strong>Initial reuse study.</strong> Keeping compiled expressions instead of recompiling them at each update gave median paired speedups of 2.11× on independent cells and 2.32× on coupled cells. In that initial comparison, the retained CM backend ran 4.01× as fast as incremental Z3 on the coupled fixtures. On independent cells, a plain scan ran 16.87× as fast as retained CM. Each fixture had 6 or 12 cells, and dense CM materialization can grow exponentially. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/a22f48dd54ff2a9fdd3edef2d20002303b634d98/cm_ir.py">Pinned CM-IR compiler and matrix materializer</a> · <a href="https://github.com/Z3Prover/z3/releases/tag/z3-4.13.3">Z3 4.13.3 release</a>.</p>
+  </section>
 
   <section class="sec applied-lead" aria-labelledby="gigawatt">
     <h2 id="gigawatt">When did a single AI campus cross 1 GW?</h2>
@@ -264,6 +274,11 @@
     </article>
   </section>
 
+  <section class="sec" aria-labelledby="session-alert-data-audit">
+    <h2 id="session-alert-data-audit" tabindex="-1">What data does a session-alert replay need?</h2>
+    <p>The audit reviewed six official releases. Zero provided both ordered per-step monitor scores and verified onset labels for the same sessions. A replay needs these matched records, including sessions verified to have no event, so false interruptions and detection can be measured under the same review budget. The audit ended at data eligibility, before any replay or measurement of efficacy. FAR.AI’s public release documentation explains the score gap for its transcripts. <a href="https://arxiv.org/abs/2610.12445v4">Hollinsworth et al., <cite>Telling FIBS</cite>, v4</a> · <a href="https://huggingface.co/datasets/AlignmentResearch/telling-fibs-eval-transcripts/blob/97d20337785f68062befa9324d97d7c81063b0c2/README.md">FAR.AI release documentation</a>.</p>
+  </section>
+
   <section class="sec" aria-labelledby="reproductions">
     <h2 id="reproductions">Reproductions and sensitivity checks</h2>
     <p>These three studies use statistical models and published data. The CM-IR comparison appears in the campus evidence audit.</p>
@@ -291,6 +306,12 @@
       <h4>Sensitivity and reproduction</h4>
       <p>Changing one demand assumption brought the median date into line while leaving differences across the curve. The exact figure-generating inputs remain unverified. The original simulation code is public. The sensitivity runner has yet to be cleared for public release. <a href="https://github.com/epoch-research/data-stock/tree/83da8edaa853f036f1bbd521df9e789335d64b3b">Pinned data-stock code</a>.</p>
     </article>
+  </section>
+
+  <section class="sec" aria-labelledby="elicit-bioasq-replay">
+    <h2 id="elicit-bioasq-replay" tabindex="-1">How does averaging change Elicit’s frozen BioASQ recall?</h2>
+    <p>On Elicit’s frozen results for <strong>5,486 BioASQ questions</strong>, recall at 50 was <strong>60.3063% macro</strong> (each question counts equally) and <strong>46.6013% micro</strong> (26,175 matches out of 56,168 gold paper annotations pooled across questions). Both figures use the same retrieval outputs.</p>
+    <p>Elicit’s scorer matches by PubMed ID (PMID), then DOI, then exact normalized title. The strict PMID sensitivity check uses only PubMed IDs and gives no credit through either fallback. The replay measures recovery of BioASQ’s annotated papers from saved Elicit results. Its scope excludes live searches, precision and CM methods. <a href="https://github.com/elicit/elicit-paper-search-eval/blob/010b6abc530d9e37d9e1fc3bd115f841395dc494/data/manifest.json">Elicit’s pinned benchmark manifest</a> · <a href="https://github.com/elicit/elicit-paper-search-eval/blob/010b6abc530d9e37d9e1fc3bd115f841395dc494/score.py">Elicit’s pinned scorer</a> · <a href="https://www.bioasq.org/node/2">BioASQ benchmark overview</a>.</p>
   </section>
 
   <section class="sec" aria-labelledby="sources">
