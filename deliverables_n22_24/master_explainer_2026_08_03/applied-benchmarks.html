@@ -6,7 +6,7 @@
 <title>Applied Benchmarks &amp; Reproductions · Correspondence Matrices</title>
 <meta name="description" content="Independent benchmarks on campus power, AI scaling, evidence under pressure, scientific retrieval, session alarms and causal inference.">
 <meta property="og:title" content="Applied Benchmarks &amp; Reproductions · Correspondence Matrices">
-<meta property="og:description" content="What the evidence establishes about a gigawatt crossing, when agreement is insufficient, and how published AI scaling results depend on their inputs.">
+<meta property="og:description" content="What two campus timelines show about a conditional 1 GW estimate, when agreement is insufficient, and how published AI scaling results depend on their inputs.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="og.png">
 <style>
@@ -927,7 +927,7 @@ footer p { max-width: none; }
           <li><a href="#cm-reuse-and-column-masks">Repeated exact queries</a> — On four tiny coupled fixtures, the tailored column mask ran 44.89× as fast as retained CM and 192.01× as fast as incremental Z3. Retained CM ran 4.03× as fast as Z3.</li>
           <li><a href="#evidence-audit">Campus evidence audit</a> — CM-IR and plain Python agreed on 12,720 development rule decisions. Python was faster.</li>
           <li><a href="#equivalence-pilot">Exact equivalence</a> — CM and Z3 each scored 100/100 on generated pairs and found valid counterexamples for all 60 inequivalent pairs. Sampling scored 69/100.</li>
-          <li><a href="#exact-xor-search">CM Neural exact XOR search</a> — Optimizing exact search cut summed median runtime by about 27% on 160 generated cases. Learned ranking cost more than it could save.</li>
+          <li><a href="#exact-xor-search">CM Neural exact XOR search</a> — The optimized exact solver cut the sum of per-case median runtimes by 27.19–27.62% on 160 generated cases across three CPU processes.</li>
         </ul>
       </div>
       <div>
@@ -944,7 +944,7 @@ footer p { max-width: none; }
       <div>
         <h3>Standard-method replays</h3>
         <ul>
-          <li><a href="#campus-power">Gigawatt crossing</a> — A historical fit and campus audit put the earliest estimate above 1 GW across the two reviewed timelines at 16 September 2026 if inferred partial operation counts. A directly confirmed crossing remains unresolved.</li>
+          <li><a href="#campus-power">Conditional 1 GW estimate</a> — The historical series ends at 946 MW. In the separate review of two campus timelines, Colossus 2’s estimated IT capacity exceeds 1 GW on 16 September 2026 only if inferred partial operation of Building 3 counts. Direct confirmation and worldwide priority remain unresolved.</li>
           <li><a href="#algorithmic-progress">Algorithmic efficiency</a> — The released notebook replay matched the preprint’s estimate. Ridge regression had lower predictive error across five holdout designs.</li>
           <li><a href="#training-compute">Training compute</a> — Historical fits recovered two published doubling times. Restricting the later sample changed its fitted doubling time.</li>
           <li><a href="#public-text">Public-text stock</a> — The pinned simulation’s median forecast was about 0.8 years later than the published figure’s median.</li>
@@ -970,14 +970,14 @@ footer p { max-width: none; }
     <h2 id="exact-xor-search" tabindex="-1">What sped up exact XOR search?</h2>
     <details class="study-benefit">
       <summary>The exact-search optimization saved time and passed the same exactness and fallback checks.</summary>
-      <p>On 160 generated development cases, the optimized solver reduced the sum of per-case median runtimes by <strong>about 27%</strong> against its own baseline. Timing the learned ranker separately explained why it offered no further gain on this workload. Scoring candidates cost more than even a perfect ordering could save.</p>
-      <p>The timing receipt covers generated cases. Performance on natural circuits remains unverified. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/1fe4126022d07299c2294bdd8286c2035110237c/cmbench/recognition/natural_decomposition.py#L140-L157">Earlier public XOR witness checker</a> (method context).</p>
+      <p>On 160 generated development cases, the optimized algebraic normal form (ANF) solver cut the sum of per-case median runtimes by <strong>27.19–27.62%</strong> against its exact baseline across three CPU processes.</p>
+      <p>Even with perfect proposals, scoring could take only 0.44–0.73 µs per call to preserve a 10% aggregate runtime saving. A separate diagnostic timed a deterministic graph scorer at 29.1–30.2 µs per call. No learned ranker ran, and performance on natural circuits remains unverified. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/1fe4126022d07299c2294bdd8286c2035110237c/cmbench/recognition/natural_decomposition.py#L140-L157">Earlier public XOR witness checker</a> (method context).</p>
     </details>
   </section>
 
   <section class="sec applied-lead" aria-labelledby="gigawatt">
-    <h2 id="gigawatt">When did a single AI campus cross 1 GW?</h2>
-    <p class="applied-answer"><strong>The first directly confirmed crossing remains unresolved.</strong> Among the two campus timelines reviewed, the earliest estimate above 1 GW is the 16 September 2026 Colossus 2 record if inferred partial operation counts. <a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Epoch AI’s Colossus 2 timeline</a>.</p>
+    <h2 id="gigawatt">Did either of two reviewed campuses exceed 1 GW of estimated IT capacity?</h2>
+    <p class="applied-answer">In the two timelines reviewed, <strong>Colossus 2 reaches an estimated 1,119.50 MW</strong> on 16 September 2026 if inferred partial operation of Building 3 counts. Direct confirmation and worldwide priority remain unresolved. <a href="https://epoch.ai/data/ai-data-centers/directory/colossus-2">Epoch AI’s Colossus 2 timeline</a>.</p>
 
     <article class="applied-card" aria-labelledby="evidence-audit">
       <p class="applied-type">CM-IR comparison</p>
@@ -998,8 +998,8 @@ footer p { max-width: none; }
       <p class="applied-type">Historical replay and evidence sensitivity</p>
       <h3 id="campus-power" tabindex="-1">How much depends on the operational evidence rule?</h3>
       <details class="study-benefit">
-        <summary>Checking one building’s contribution showed exactly what the 1 GW claim depends on.</summary>
-        <p>Counting inferred operation in part of Building 3 puts Colossus 2 at 1,119 MW. Counting Buildings 1–2 alone puts it at 987.1 MW. The building-level calculation lets a reader change that assumption and see the estimate cross the threshold. The historical growth fit alone cannot establish when a single campus crossed it.</p>
+        <summary>The Colossus 2 estimate exceeds 1 GW only if inferred partial operation of Building 3 counts.</summary>
+        <p>The campus workbook gives 987.09 MW for Buildings 1–2 and a conditional 1,119.50 MW with inferred partial operation of Building 3. The separate historical fit uses records ending at 946 MW.</p>
         <h4>Method and historical result</h4>
         <p>A log-linear fit to six historical records of modeled IT capacity through 946 MW reproduced <strong>2.28× annual growth</strong>. The fit excludes projected records. The campus check examined operation and site boundaries separately. IT power here refers to estimated capacity for computing equipment. Facility power, utility contracts and measured draw answer different questions. <a href="https://epoch.ai/data-insights/frontier-data-center-power">Epoch AI’s Frontier Data Center IT Power analysis and CSV</a>.</p>
         <table class="applied-table wrap">
@@ -1008,8 +1008,8 @@ footer p { max-width: none; }
             <tr><th scope="col">Evidence rule</th><th scope="col">What the two timelines support</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Include inferred partial operation</th><td>Colossus 2 reaches an estimated <strong>1,119 MW</strong> on 16 September 2026 if part of Building 3 is counted from imagery-based evidence.</td></tr>
-            <tr><th scope="row">Exclude that inference</th><td>The same calculation gives <strong>987.1 MW</strong> for Buildings 1–2. That is below the threshold, and the first directly confirmed crossing remains unresolved.</td></tr>
+            <tr><th scope="row">Include inferred partial operation</th><td>Colossus 2 reaches an estimated <strong>1,119.50 MW</strong> on 16 September 2026 if part of Building 3 is counted from imagery-based evidence.</td></tr>
+            <tr><th scope="row">Exclude that inference</th><td>The same calculation gives <strong>987.09 MW</strong> for Buildings 1–2, below the threshold. Direct confirmation remains unresolved.</td></tr>
             <tr><th scope="row">Require a single campus</th><td>New Carlisle’s above-threshold project estimate combines its north and south campuses. The total cannot establish a crossing at either campus.</td></tr>
           </tbody>
         </table>
