@@ -136,6 +136,23 @@ app.append(latestResultsUpdate());
 }
 
 {
+  const C = DATA.e24_evidence_completion;
+  const s = section("evidence-completion", `Raw evidence · published ${C.published}`, "September raw evidence and the C16/C21 software note",
+    "These files were added to the repository after the earlier review, so their links target the later commit that contains them. Each folder holds more files than are listed here; the guide and file list cover the rest.");
+  s.append(h("div", { class: "benchmark-downloads" }, [
+    h("a", { href: C.guide, text: "Read the evidence guide" }),
+    h("a", { href: "latest-results.html", text: "Read the findings" }),
+  ]));
+  C.sets.forEach(group => {
+    s.append(h("h3", { id: group.id, text: group.title }));
+    s.append(h("p", { text: group.description }));
+    s.append(artifactTable(group.artifacts, group.title));
+  });
+  s.append(h("p", { class: "meta", text: `${C.artifact_count} files · commit ${C.revision}` }));
+  app.append(s);
+}
+
+{
   const s = section("scope", "Publication contract", "Pinned evidence, visible boundaries",
     "Every View and Raw link below targets the reviewed commit, not a moving branch. The latest repository is offered separately and may contain newer, unaudited work.");
   s.append(tiles([

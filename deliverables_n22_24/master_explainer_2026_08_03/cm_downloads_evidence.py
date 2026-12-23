@@ -112,6 +112,54 @@ DOWNLOAD_SETS = (
 )
 
 
+# Raw evidence committed after the September 10 review. These files do not exist
+# at REVIEWED_REVISION, so this index is pinned to the commit that contains them.
+COMPLETION_REVISION = "7888cef269670475e100b23b176aaa36d20b87b1"
+COMPLETION_GUIDE = "docs/audits/2026-12-23-cm-evidence-completion/README.md"
+
+COMPLETION_SETS = (
+    (
+        "september-raw-evidence",
+        "September raw evidence",
+        "Reports, raw run archives and verification records behind the September results. The guide says what each folder holds and what is not published.",
+        (
+            ("docs/audits/2026-12-23-cm-evidence-completion/README.md", "guide", "contents of each evidence folder and how to re-check it", "all folders in this set"),
+            ("docs/audits/2026-12-23-cm-evidence-completion/FILES.sha256", "file list", "SHA-256 of every evidence file added", "all folders in this set"),
+            ("docs/audits/2026-09-13-cm-fair-feature-model/REPORT.md", "report", "fair feature-model lifecycle comparison", "Linux; 1,050 cells"),
+            ("docs/audits/2026-09-13-cm-fair-feature-model/attempt-004/evidence.zip", "raw run archive", "accepted run: raw cells and worker records", "Linux; 1,050 cells"),
+            ("docs/audits/2026-09-13-cm-fair-feature-model/VERIFICATION-v3.json", "verification", "independent check of the accepted run", "Linux; 1,050 cells"),
+            ("docs/audits/2026-09-12-cm-component-execution/REPORT.md", "report", "component counting comparison and historical recovery", "component comparison and exact count"),
+            ("docs/audits/2026-09-12-cm-component-execution/COMPONENT-ANALYSIS.json", "analysis", "per-case component comparison results", "component comparison"),
+            ("docs/audits/2026-09-12-cm-component-execution/INDEPENDENT-COUNT-CLOSURE.json", "verification", "independent agreement on the exact count", "disjoint-partition exact count"),
+            ("docs/audits/2026-09-12-component-diagnostics/REPORT.md", "report", "component diagnostics and replay preparation", "development diagnostics"),
+            ("docs/audits/2026-09-12-component-diagnostics/component-paired-replay.zip", "replay package", "self-contained re-check of the component comparison", "NumPy 2.3.2 and pytest"),
+            ("docs/audits/2026-09-11-cm-bucket-counts/REPORT.md", "report", "exact counting across overlapping CNF constraints", "local and RunPod; 6,858 scheduled cells"),
+            ("docs/audits/2026-09-11-cm-scalar-research/REPORT.md", "report", "factorized and affine scalar query results", "local and RunPod"),
+            ("docs/audits/2026-09-11-cm-continuation/REPORT.md", "report", "mask cache, component counts and packed streaming", "local Windows"),
+            ("docs/audits/2026-09-11-cm-runpod-continuation/LOCAL_EVIDENCE_VERIFICATION.json", "verification", "check of the retrieved packed-query and native results", "RunPod continuation"),
+            ("docs/audits/2026-09-12-cm-local-windows-replay/REPORT.md", "report", "ten historical Windows checks", "local Windows"),
+            ("docs/audits/2026-09-12-cm-local-windows-replay/VERIFICATION.json", "verification", "pass record for the replayed checks", "local Windows"),
+        ),
+    ),
+    (
+        "c16-c21-software-note",
+        "C16/C21 exact-decomposition software note",
+        "Working software note, not submitted or published, with its claim appendix and the raw C39, C40 and C41 runs. C40 includes the cold-process memory measurements.",
+        (
+            ("docs/research/c16_c21_exact_decomposition_software_note_2026_09_16/SOFTWARE_NOTE.md", "software note", "method, proof obligation, results and prior-art boundary", "working manuscript"),
+            ("docs/research/c16_c21_exact_decomposition_software_note_2026_09_16/BENCHMARK_AND_CLAIM_APPENDIX.md", "claim appendix", "claim matrix, evidence map and excluded claims", "working manuscript"),
+            ("docs/research/c16_c21_exact_decomposition_software_note_2026_09_16/C40_CONFIRMATION_MEMORY_AND_CONTRACT_ADAPTER.md", "C40 report", "confirmation, peak memory and contract-adapter result", "Windows; 20 public cases"),
+            ("docs/recognition/runs/c39_gf2_phase_epfl_windows_20260916_001/results.json", "C39 results", "phase-level public-corpus result", "Windows; 19 public cones"),
+            ("docs/recognition/runs/c39_abc_acd_epfl_windows_20260916_003/results.json", "C39 ABC results", "ABC ACD capability lane", "Windows; 19 public cones"),
+            ("docs/recognition/runs/c40_gf2_development_blind_windows_20260916_001/results.json", "C40 results", "C15 against C16 timing and artifact identity", "Windows; 20 public cases"),
+            ("docs/recognition/runs/c40_gf2_development_blind_windows_20260916_001/memory_measurements.jsonl", "C40 memory rows", "cold-process working-set, private-use and allocation measurements", "Windows; three rounds"),
+            ("docs/recognition/runs/c40_abc_acd_contract_probe_windows_20260916_001/results.json", "C40 adapter results", "exact artifact-contract check of ABC output", "Windows; 20 public cases"),
+            ("docs/recognition/runs/c41_gf2_ablation_windows_20260916_001/results.json", "C41 results", "individual mechanism ablations", "Windows; C40 vectors"),
+        ),
+    ),
+)
+
+
 def _reviewed_bytes(path: Path) -> bytes:
     payload = path.read_bytes()
     if path.suffix.lower() in TEXT_SUFFIXES:
@@ -121,30 +169,34 @@ def _reviewed_bytes(path: Path) -> bytes:
     return payload
 
 
+def _artifact(relative: str, role: str, contract: str, scope: str, revision: str) -> dict:
+    path = (ROOT / relative).resolve()
+    if not path.is_relative_to(ROOT) or not path.is_file():
+        raise ValueError(f"Missing reviewed download: {relative}")
+    payload = _reviewed_bytes(path)
+    encoded = quote(relative, safe="/")
+    return {
+        "path": relative,
+        "name": path.name,
+        "role": role,
+        "contract": contract,
+        "scope": scope,
+        "bytes": len(payload),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+        "view": f"{REPOSITORY}/blob/{revision}/{encoded}",
+        "raw": f"https://raw.githubusercontent.com/Relative0/Correspondence_Matrices/{revision}/{encoded}",
+        "license": "No repository license declared; review rights before reuse.",
+        "privacy": "Explicit publication allowlist; credential-marker scan passed.",
+    }
+
+
 def build_downloads_evidence() -> dict:
     sets = []
     artifact_count = 0
     for set_id, title, description, records in DOWNLOAD_SETS:
         artifacts = []
         for relative, role, contract, scope in records:
-            path = (ROOT / relative).resolve()
-            if not path.is_relative_to(ROOT) or not path.is_file():
-                raise ValueError(f"Missing reviewed download: {relative}")
-            payload = _reviewed_bytes(path)
-            encoded = quote(relative, safe="/")
-            artifacts.append({
-                "path": relative,
-                "name": path.name,
-                "role": role,
-                "contract": contract,
-                "scope": scope,
-                "bytes": len(payload),
-                "sha256": hashlib.sha256(payload).hexdigest(),
-                "view": f"{REPOSITORY}/blob/{REVIEWED_REVISION}/{encoded}",
-                "raw": f"https://raw.githubusercontent.com/Relative0/Correspondence_Matrices/{REVIEWED_REVISION}/{encoded}",
-                "license": "No repository license declared; review rights before reuse.",
-                "privacy": "Explicit publication allowlist; credential-marker scan passed.",
-            })
+            artifacts.append(_artifact(relative, role, contract, scope, REVIEWED_REVISION))
         artifact_count += len(artifacts)
         sets.append({"id": set_id, "title": title, "description": description, "artifacts": artifacts})
 
@@ -165,4 +217,22 @@ def build_downloads_evidence() -> dict:
         "sets": sets,
         "license_status": "No LICENSE or COPYING file exists at the repository root as of the reviewed revision.",
         "privacy_status": "Every listed path is explicitly allowlisted and passed a credential-marker scan; no directory dump or operational bundle is published.",
+    }
+
+
+def build_evidence_completion() -> dict:
+    """Index the raw evidence published after the reviewed download snapshot."""
+    sets = []
+    for set_id, title, description, records in COMPLETION_SETS:
+        artifacts = [_artifact(relative, role, contract, scope, COMPLETION_REVISION)
+                     for relative, role, contract, scope in records]
+        sets.append({"id": set_id, "title": title, "description": description, "artifacts": artifacts})
+    return {
+        "schema": "cm-evidence-completion-index/v1",
+        "published": "2026-12-23",
+        "revision": COMPLETION_REVISION,
+        "repository": REPOSITORY,
+        "guide": f"{REPOSITORY}/blob/{COMPLETION_REVISION}/{COMPLETION_GUIDE}",
+        "artifact_count": sum(len(group["artifacts"]) for group in sets),
+        "sets": sets,
     }
