@@ -1,0 +1,149 @@
+{
+  "config": {
+    "case_count": 19,
+    "materialize_budget": 4,
+    "max_partitions": 64,
+    "max_source_nodes": 256,
+    "max_support": 8,
+    "max_wall_seconds": 900.0,
+    "min_source_nodes": 8,
+    "min_support": 3,
+    "phase_rounds": 3,
+    "rounds": 5,
+    "seed": 20260916
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "thread_environment": {
+      "MKL_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+    }
+  },
+  "freeze_path": "docs/recognition/c39_gf2_phase_public_freeze_20260916/FREEZE.json",
+  "freeze_sha256": "da68866d14b449fc3127aa28f83cfb0c72bfb90ea0ec1f21ca09db47db8355dd",
+  "schema": "crse-c39-gf2-phase-public-run/v1",
+  "status": "complete",
+  "summary": {
+    "functional": {
+      "controls_exact_best_identity": true,
+      "controls_expected_behavior": true,
+      "public_cases_exact_best_identity": true,
+      "public_cases_exact_reconstruction": true
+    },
+    "phase_aggregate": {
+      "c15_exhaustive": [
+        {
+          "calls": 3042,
+          "elapsed_ns": 2519589800,
+          "name": "exhaustive.cofactor_constructor"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 9583200,
+          "name": "exhaustive.final_sort"
+        },
+        {
+          "calls": 3042,
+          "elapsed_ns": 1778378500,
+          "name": "exhaustive.kronecker_constructor"
+        },
+        {
+          "calls": 6963,
+          "elapsed_ns": 1877916700,
+          "name": "exhaustive.outer_reconstruction"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 11682200,
+          "name": "exhaustive.partition_enumeration"
+        },
+        {
+          "calls": 3042,
+          "elapsed_ns": 1635282300,
+          "name": "exhaustive.rank_constructor"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 267800,
+          "name": "exhaustive.source_sha256"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 17777100,
+          "name": "exhaustive.xor_artifact"
+        }
+      ],
+      "c16_screened": [
+        {
+          "calls": 3042,
+          "elapsed_ns": 172194900,
+          "name": "screened.cofactor_descriptors"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 130916100,
+          "name": "screened.descriptor_deduplication"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 122319500,
+          "name": "screened.descriptor_ordering"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 193000,
+          "name": "screened.final_sort"
+        },
+        {
+          "calls": 3042,
+          "elapsed_ns": 806395700,
+          "name": "screened.kronecker_descriptors"
+        },
+        {
+          "calls": 222,
+          "elapsed_ns": 56575000,
+          "name": "screened.outer_reconstruction"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 11715900,
+          "name": "screened.partition_enumeration"
+        },
+        {
+          "calls": 3042,
+          "elapsed_ns": 798477600,
+          "name": "screened.partition_layout"
+        },
+        {
+          "calls": 3042,
+          "elapsed_ns": 65167400,
+          "name": "screened.rank_descriptor"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 191600,
+          "name": "screened.source_sha256"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 67484900,
+          "name": "screened.strict_artifact_admission"
+        },
+        {
+          "calls": 57,
+          "elapsed_ns": 17391600,
+          "name": "screened.xor_artifact"
+        }
+      ]
+    },
+    "phase_scope_note": "Phase scopes are direct and may be non-additive; primary timing uses an uninstrumented separate pass.",
+    "primary_median_case_sum_ns": {
+      "c15_exhaustive": 2614027400,
+      "c16_screened": 755173300
+    },
+    "screened_over_exhaustive_speedup": 3.4614934082017994
+  },
+  "wall_seconds": 36.39505430002464
+}
