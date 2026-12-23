@@ -1,0 +1,48 @@
+{
+  "schema": "cm-sympy-development-gate-plan/v1",
+  "review_id": "y02-y05-development-gate-20260915-v1",
+  "source_bindings": [
+    {
+      "path": "scripts/cm_sympy_development_gate.py",
+      "sha256": "b65ee1016ca63b21909e7ac08227d0364db24a2370c5c837c6aab615416e95df",
+      "role": "instance-level gate analyzer"
+    },
+    {
+      "path": "docs/audits/2026-09-15-cm-sympy-claim-cleanup/AUDIT_MANIFEST.json",
+      "sha256": "98e85074547ef3ba3b6e49e50b412674466f4bfb2c759621bac271ed942a91b8",
+      "role": "sealed source audit manifest"
+    },
+    {
+      "path": "docs/audits/2026-09-15-cm-sympy-claim-cleanup/LEDGER.jsonl",
+      "sha256": "5386374a90fb86d80308bf98e6f52b50651c5a8f6a48bf114900940ea3785296",
+      "role": "complete cell ledger"
+    },
+    {
+      "path": "docs/audits/2026-09-15-cm-sympy-claim-cleanup/FROZEN_INPUTS.json",
+      "sha256": "d40e8863a8a004a6dee6fd7cc6f014055c38465d74db6a38dda4e1c9307b0dad",
+      "role": "frozen development cases"
+    },
+    {
+      "path": "docs/audits/2026-09-15-cm-sympy-claim-cleanup/PLAN.json",
+      "sha256": "82a9ab40f5fe1c55bfc3c5040b086ad324bb2b8afe69b1d7105269f697b6d378",
+      "role": "source run plan"
+    },
+    {
+      "path": "docs/audits/2026-09-15-cm-sympy-claim-cleanup/RUN.json",
+      "sha256": "cbab7a25d0b0d57a2d86aab202e47970ed35d54dd6d0e7dca72cadd95e0714ee",
+      "role": "source run limits and completion"
+    },
+    {
+      "path": "cmbench/comparative/sympy_cm_claim_cleanup.py",
+      "sha256": "47ca5daf1d402e7c2c7e30140727699f0a67eb996f30d3688f219e803a666bd5",
+      "role": "source task contracts and arms"
+    }
+  ],
+  "decision_rule": {
+    "independent_unit": "frozen_case_within_output_contract",
+    "repetition_treatment": "median_within_case_arm_before_comparison",
+    "timing": "caller_total_ns",
+    "minimum_gain_fraction": 0.05,
+    "attribution_required": true
+  }
+}

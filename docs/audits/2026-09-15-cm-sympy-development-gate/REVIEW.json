@@ -1,0 +1,315 @@
+{
+  "decision": {
+    "confirmation_corpus_frozen": false,
+    "confirmation_run_performed": false,
+    "correct_attribution_required": true,
+    "outcome": "no_go",
+    "qualifying_lanes": [],
+    "reason": "No lane has an isolated CM contribution. Apparent point gains therefore remain comparator/algorithm differences, and the fixed arm order plus missing hard memory ceiling prevent promotion to confirmation.",
+    "stop": true,
+    "threshold": "at least 5 percent total-session gain against every matched incumbent"
+  },
+  "evidence": {
+    "all_declared_outputs_fully_consumed_and_exactly_verified": true,
+    "complete_failure_accounting": true,
+    "hard_limits": {
+      "cell_time_seconds": 10,
+      "hard_memory_limit_present": false,
+      "study_time_seconds": 300,
+      "worker_output_bytes": 262144
+    },
+    "independence": {
+      "aggregation": "median repetition total session within case/arm, then paired case ratios",
+      "repetitions_are_independent_units": false,
+      "uncertainty": "exact paired bootstrap over instances, kept separate by task/family",
+      "unit": "frozen_case_within_output_contract"
+    },
+    "ledger_rows": 186,
+    "preparation_and_cache_treatment": {
+      "all_compared_runtimes_preloaded_before_worker_task_timer": true,
+      "arm_order_counterbalanced": false,
+      "caller_total_includes_process_import_transport_and_shutdown": true,
+      "compilation_and_preparation_charged": true,
+      "cross_cell_cache_reuse": false,
+      "fresh_process_per_cell": true,
+      "observed_ordering": "fixed_contract_arm_then_repetitions"
+    },
+    "status_counts": {
+      "ok": 186
+    }
+  },
+  "lanes": [
+    {
+      "candidate": "cm_packed",
+      "cm_contribution_attribution": {
+        "isolated": false,
+        "reason": "The candidate changes representation and execution algorithm. No raw-AST or structural-CSE arm uses the candidate's evaluator, and no direct-versus-CM ingress ablation is present."
+      },
+      "comparisons": [
+        {
+          "bootstrap_95_percentile_interval": [
+            0.9203431863861041,
+            1.1767124300126492
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_packed",
+          "geometric_mean_candidate_over_incumbent": 1.0383640154498808,
+          "geometric_mean_gain_fraction": -0.03836401544988077,
+          "incumbent": "sympy_truth_table",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.9733640299992975,
+            1.2535318037447543,
+            1.0948725233754861,
+            0.8702104809933634
+          ],
+          "point_gain_at_least_5_percent": false
+        }
+      ],
+      "correctly_attributed_development_gain": false,
+      "family": "Y02",
+      "independent_instances": 4,
+      "output_contracts": 4,
+      "point_threshold_pass_against_all_incumbents": false,
+      "quality_noninferior": true,
+      "repetitions_per_instance_arm": 3,
+      "task": "complete_relation"
+    },
+    {
+      "candidate": "cm_ir_batch",
+      "cm_contribution_attribution": {
+        "isolated": false,
+        "reason": "The candidate changes representation and execution algorithm. No raw-AST or structural-CSE arm uses the candidate's evaluator, and no direct-versus-CM ingress ablation is present."
+      },
+      "comparisons": [
+        {
+          "bootstrap_95_percentile_interval": [
+            0.6159584953653874,
+            0.7744431406151357
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_ir_batch",
+          "geometric_mean_candidate_over_incumbent": 0.6922808536659997,
+          "geometric_mean_gain_fraction": 0.3077191463340003,
+          "incumbent": "sympy_lambdify_cse_off",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.7589138660443115,
+            0.5745631515704421,
+            0.6665188513817107,
+            0.7902901829584122
+          ],
+          "point_gain_at_least_5_percent": true
+        },
+        {
+          "bootstrap_95_percentile_interval": [
+            0.5525929429412005,
+            0.8003656777184942
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_ir_batch",
+          "geometric_mean_candidate_over_incumbent": 0.7042573576693266,
+          "geometric_mean_gain_fraction": 0.2957426423306734,
+          "incumbent": "sympy_lambdify_cse_on",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.8042602474379942,
+            0.4903748546790446,
+            0.7907455562452747,
+            0.788794758670523
+          ],
+          "point_gain_at_least_5_percent": true
+        }
+      ],
+      "correctly_attributed_development_gain": false,
+      "family": "Y03",
+      "independent_instances": 4,
+      "output_contracts": 4,
+      "point_threshold_pass_against_all_incumbents": true,
+      "quality_noninferior": true,
+      "repetitions_per_instance_arm": 3,
+      "task": "assignment_batch"
+    },
+    {
+      "candidate": "cm_packed_sat",
+      "cm_contribution_attribution": {
+        "isolated": false,
+        "reason": "The candidate changes representation and execution algorithm. No raw-AST or structural-CSE arm uses the candidate's evaluator, and no direct-versus-CM ingress ablation is present."
+      },
+      "comparisons": [
+        {
+          "bootstrap_95_percentile_interval": [
+            0.9203772355622672,
+            0.9615757591919968
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_packed_sat",
+          "geometric_mean_candidate_over_incumbent": 0.9382645338106762,
+          "geometric_mean_gain_fraction": 0.061735466189323795,
+          "incumbent": "sympy_satisfiable",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.9746693152413642,
+            0.9386683425671999,
+            0.9233410516847015,
+            0.9174229329408212
+          ],
+          "point_gain_at_least_5_percent": true
+        },
+        {
+          "bootstrap_95_percentile_interval": [
+            0.8442893461865693,
+            0.975571581798937
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_packed_sat",
+          "geometric_mean_candidate_over_incumbent": 0.9075597462179675,
+          "geometric_mean_gain_fraction": 0.09244025378203247,
+          "incumbent": "pysat_tseitin",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            1.0037591350725488,
+            0.8702568743765433,
+            0.8190966610804605,
+            0.948175591094263
+          ],
+          "point_gain_at_least_5_percent": true
+        }
+      ],
+      "correctly_attributed_development_gain": false,
+      "family": "Y04",
+      "independent_instances": 4,
+      "output_contracts": 4,
+      "point_threshold_pass_against_all_incumbents": true,
+      "quality_noninferior": true,
+      "repetitions_per_instance_arm": 3,
+      "task": "sat_status"
+    },
+    {
+      "candidate": "cm_packed_equivalence",
+      "cm_contribution_attribution": {
+        "isolated": false,
+        "reason": "The candidate changes representation and execution algorithm. No raw-AST or structural-CSE arm uses the candidate's evaluator, and no direct-versus-CM ingress ablation is present."
+      },
+      "comparisons": [
+        {
+          "bootstrap_95_percentile_interval": [
+            0.9742557550723661,
+            1.0286851212512025
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_packed_equivalence",
+          "geometric_mean_candidate_over_incumbent": 0.994221792860848,
+          "geometric_mean_gain_fraction": 0.005778207139152003,
+          "incumbent": "sympy_difference_sat",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.9785054555825184,
+            0.9827103786557184,
+            1.0459771421548805,
+            0.971453742287574
+          ],
+          "point_gain_at_least_5_percent": false
+        },
+        {
+          "bootstrap_95_percentile_interval": [
+            0.9107271434363045,
+            1.062905377769627
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 256,
+          "candidate": "cm_packed_equivalence",
+          "geometric_mean_candidate_over_incumbent": 0.984345326487498,
+          "geometric_mean_gain_fraction": 0.01565467351250205,
+          "incumbent": "pysat_tseitin_miter",
+          "independent_instances": 4,
+          "paired_instance_ratios": [
+            0.8800287907318456,
+            1.098939849259617,
+            1.0093980939306157,
+            0.96173772488099
+          ],
+          "point_gain_at_least_5_percent": false
+        }
+      ],
+      "correctly_attributed_development_gain": false,
+      "family": "Y04",
+      "independent_instances": 4,
+      "output_contracts": 4,
+      "point_threshold_pass_against_all_incumbents": false,
+      "quality_noninferior": true,
+      "repetitions_per_instance_arm": 3,
+      "task": "equivalence_status"
+    },
+    {
+      "candidate": "cm_truth_sympy_minimizer",
+      "cm_contribution_attribution": {
+        "isolated": false,
+        "reason": "The candidate changes representation and execution algorithm. No raw-AST or structural-CSE arm uses the candidate's evaluator, and no direct-versus-CM ingress ablation is present."
+      },
+      "comparisons": [
+        {
+          "bootstrap_95_percentile_interval": [
+            0.7540332877785735,
+            1.0910832280934086
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 46656,
+          "candidate": "cm_truth_sympy_minimizer",
+          "geometric_mean_candidate_over_incumbent": 0.9129128949234041,
+          "geometric_mean_gain_fraction": 0.0870871050765959,
+          "incumbent": "sympy_simplify_default",
+          "independent_instances": 6,
+          "paired_instance_ratios": [
+            0.7374879626681952,
+            0.63886352994949,
+            1.0563217311523296,
+            1.271247224038501,
+            0.904831417779708,
+            1.0111582102443066
+          ],
+          "point_gain_at_least_5_percent": true
+        },
+        {
+          "bootstrap_95_percentile_interval": [
+            0.9182786422852891,
+            1.1186894323817087
+          ],
+          "bootstrap_method": "exact_n_out_of_n_paired_instances/v1",
+          "bootstrap_replicates": 46656,
+          "candidate": "cm_truth_sympy_minimizer",
+          "geometric_mean_candidate_over_incumbent": 1.0072719725098447,
+          "geometric_mean_gain_fraction": -0.007271972509844682,
+          "incumbent": "sympy_simplify_forced",
+          "independent_instances": 6,
+          "paired_instance_ratios": [
+            0.8479838406380786,
+            1.001068808385531,
+            1.03111020704454,
+            1.2709780961118187,
+            0.9248557470391254,
+            1.015107043472319
+          ],
+          "point_gain_at_least_5_percent": false
+        }
+      ],
+      "correctly_attributed_development_gain": false,
+      "family": "Y05",
+      "independent_instances": 6,
+      "output_contracts": 6,
+      "point_threshold_pass_against_all_incumbents": false,
+      "quality_noninferior": true,
+      "repetitions_per_instance_arm": 3,
+      "task": "simplified_expression"
+    }
+  ],
+  "schema": "cm-sympy-development-gate-review/v1",
+  "source_audit_manifest_sha256": "98e85074547ef3ba3b6e49e50b412674466f4bfb2c759621bac271ed942a91b8",
+  "source_files_verified": 8
+}

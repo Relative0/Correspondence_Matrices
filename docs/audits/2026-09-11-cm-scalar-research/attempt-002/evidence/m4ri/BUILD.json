@@ -1,0 +1,67 @@
+{
+  "commands": [
+    {
+      "command": [
+        "autoreconf",
+        "-fi"
+      ],
+      "elapsed_s": 5.877140682190657,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "./configure",
+        "--disable-png",
+        "--disable-openmp",
+        "--disable-static",
+        "--disable-cachetune"
+      ],
+      "elapsed_s": 6.948402728885412,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "-j2"
+      ],
+      "elapsed_s": 4.127864822745323,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "make",
+        "check",
+        "-j2"
+      ],
+      "elapsed_s": 10.193768937140703,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gcc",
+        "-O3",
+        "-fPIC",
+        "-shared",
+        "/workspace/cm-packed-continuation/native/cm_scalar_m4ri/control.c",
+        "-I/workspace/cm-m4ri-build/m4ri-release-20240729",
+        "-L/workspace/cm-m4ri-build/m4ri-release-20240729/.libs",
+        "-Wl,-rpath,/workspace/cm-m4ri-build/m4ri-release-20240729/.libs",
+        "-lm4ri",
+        "-o",
+        "/workspace/cm-m4ri-build/cm_m4ri_control.so"
+      ],
+      "elapsed_s": 0.16470001637935638,
+      "exit_code": 0
+    }
+  ],
+  "compiler": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "library_sha256": "4ee558ecc11945de6228dd1a6984e0d236d901ca56c541525fbb8b6c45530163",
+  "shared_library_sha256": "6c46d13e5648ffbbf1343e52d56f2e5389515fdd9fbbb0f23ffb46e9ed238116",
+  "upstream": {
+    "bytes": 178851,
+    "sha256": "f9e5d0f13b34b55feb33babd04ecb59512639fea6e289b977f9b938d8b38fc69",
+    "url": "https://deb.debian.org/debian/pool/main/libm/libm4ri/libm4ri_20240729.orig.tar.gz",
+    "version": "20240729"
+  },
+  "wrapper_sha256": "2689db1f591178b32569a3bb30f6a91724ca2dbd35239105d2a197202b8b84c6"
+}

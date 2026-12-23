@@ -1,0 +1,112 @@
+{
+  "attempts": [
+    {
+      "action": "initial isolated checkout",
+      "reason": "Windows path length; partial checkout retained at workspace build/cm-component-historical",
+      "resolution": "new build/cm-diag clone with Git core.longpaths=true",
+      "status": "failed"
+    },
+    {
+      "action": "diagnostic implementation controls before optimization",
+      "seconds": 1.45,
+      "status": "passed",
+      "tests": 23
+    },
+    {
+      "action": "post-optimization component controls",
+      "evidence": "component-tests.xml",
+      "seconds": 1.69,
+      "status": "passed",
+      "tests": 32
+    },
+    {
+      "action": "historical inventory assembly",
+      "reason": "one historical manifest stores source hashes as strings; reader now accepts both recorded schemas",
+      "status": "initial_schema_error_then_complete"
+    },
+    {
+      "action": "H6 local Git history walk",
+      "evidence": "historical/H6-GIT-RECOVERY.json",
+      "reason": "missing parent ff7511b401b0008ef3bff0f426f24c59a74c84f5; named source identities recovered directly instead",
+      "status": "incomplete_history"
+    },
+    {
+      "action": "initial H6 historical test",
+      "evidence": "historical/h6-tests.xml",
+      "reason": "missing companion script in initial package",
+      "snapshot_plan_sha256": "abdf24f5aa46da765a6b19873db64f73740eee4cb635e127774156e01da795ef",
+      "status": "failed"
+    },
+    {
+      "action": "corrected H6 unchanged freeze verifier",
+      "evidence": "historical/h6-freeze-verifier.log",
+      "limit_s": 7,
+      "pass_claim": false,
+      "status": "timeout"
+    },
+    {
+      "action": "initial corpus/native-v6 snapshots",
+      "evidence": [
+        "historical/corpus-tests.xml",
+        "historical/native-v6-tests.xml"
+      ],
+      "reason": "missing dynamic companion scripts; corrected recipes and new snapshots retained",
+      "status": "collection_error"
+    },
+    {
+      "action": "historical Linux/corpus/native-v6 corrected snapshots",
+      "evidence": [
+        "historical/linux-tests.xml",
+        "historical/corpus-v2-tests.xml",
+        "historical/native-v6-v2-tests.xml"
+      ],
+      "status": "passed",
+      "tests": 3
+    },
+    {
+      "action": "combined focused tests with default pytest temporary directory",
+      "evidence": "focused-tests.xml",
+      "reason": "sandbox denied legacy global pytest temp directory",
+      "status": "32_passed_12_setup_errors"
+    },
+    {
+      "action": "protocol tests after temporary directory correction",
+      "evidence": "protocol-tests.xml",
+      "status": "passed",
+      "tests": 12
+    },
+    {
+      "action": "partition exactness controls",
+      "evidence": "partition-tests.xml",
+      "status": "passed",
+      "tests": 5
+    },
+    {
+      "action": "initial partition input preparation",
+      "reason": "adopted exact existing Ganak exporter format before any solver execution",
+      "replacement": "decisionmaking-partition-v2",
+      "status": "superseded"
+    },
+    {
+      "action": "Windows runtime/integrity preflight",
+      "evidence": "historical/WINDOWS-PREFLIGHT.json",
+      "native_tests_executed": false,
+      "status": "passed"
+    },
+    {
+      "action": "isolated extracted component package controls",
+      "evidence": "packaged-tests.xml",
+      "seconds": 1.25,
+      "status": "passed",
+      "tests": 49
+    },
+    {
+      "action": "synthetic worker recording smoke",
+      "checks": 3,
+      "evidence": "WORKER-SMOKE.json",
+      "resource_enforcement_simulated": true,
+      "status": "passed"
+    }
+  ],
+  "scope": "local implementation and bounded preparation; no benchmark or paid execution"
+}
