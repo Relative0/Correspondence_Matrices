@@ -1,0 +1,156 @@
+{
+  "schema": "cm-sympy-claim-cleanup/v1",
+  "assignment_generator": {
+    "algorithm": "affine_xorshift_rows/v1",
+    "rows": 4096,
+    "multiplier": 2654435761,
+    "offset": 1013904223,
+    "shift": 13
+  },
+  "cases": [
+    {
+      "case_id": "absorption-k4",
+      "n_vars": 4,
+      "expression": {
+        "op": "or",
+        "args": [
+          {"op": "var", "index": 0},
+          {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]}
+        ]
+      },
+      "families": ["Y02", "Y03", "Y04", "Y05"],
+      "comparison_expression": {"op": "var", "index": 0},
+      "simplification_forms": ["dnf", "cnf"]
+    },
+    {
+      "case_id": "contradiction-k4",
+      "n_vars": 4,
+      "expression": {
+        "op": "and",
+        "args": [
+          {"op": "var", "index": 0},
+          {"op": "not", "args": [{"op": "var", "index": 0}]}
+        ]
+      },
+      "families": ["Y02", "Y03", "Y04"],
+      "comparison_expression": {"op": "var", "index": 0},
+      "simplification_forms": []
+    },
+    {
+      "case_id": "majority-k6",
+      "n_vars": 6,
+      "expression": {
+        "op": "or",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]},
+              {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 2}]}
+            ]
+          },
+          {"op": "and", "args": [{"op": "var", "index": 1}, {"op": "var", "index": 2}]}
+        ]
+      },
+      "families": ["Y02", "Y03", "Y04", "Y05"],
+      "comparison_expression": {
+        "op": "or",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]},
+              {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 2}]}
+            ]
+          },
+          {"op": "and", "args": [{"op": "var", "index": 1}, {"op": "var", "index": 3}]}
+        ]
+      },
+      "simplification_forms": ["dnf", "cnf"]
+    },
+    {
+      "case_id": "balanced-k8",
+      "n_vars": 8,
+      "expression": {
+        "op": "or",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "or",
+                "args": [
+                  {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]},
+                  {"op": "and", "args": [{"op": "not", "args": [{"op": "var", "index": 0}]}, {"op": "var", "index": 2}]}
+                ]
+              },
+              {"op": "eqv", "args": [{"op": "var", "index": 3}, {"op": "var", "index": 4}]}
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "or",
+                    "args": [
+                      {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]},
+                      {"op": "and", "args": [{"op": "not", "args": [{"op": "var", "index": 0}]}, {"op": "var", "index": 2}]}
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "xor",
+                "args": [
+                  {"op": "var", "index": 5},
+                  {"op": "xor", "args": [{"op": "var", "index": 6}, {"op": "var", "index": 7}]}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "families": ["Y02", "Y03", "Y04", "Y05"],
+      "comparison_expression": {
+        "op": "or",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {"op": "eqv", "args": [{"op": "var", "index": 4}, {"op": "var", "index": 3}]},
+              {
+                "op": "or",
+                "args": [
+                  {"op": "and", "args": [{"op": "var", "index": 1}, {"op": "var", "index": 0}]},
+                  {"op": "and", "args": [{"op": "var", "index": 2}, {"op": "not", "args": [{"op": "var", "index": 0}]}]}
+                ]
+              }
+            ]
+          },
+          {
+            "op": "and",
+            "args": [
+              {"op": "xor", "args": [{"op": "xor", "args": [{"op": "var", "index": 7}, {"op": "var", "index": 6}]}, {"op": "var", "index": 5}]},
+              {
+                "op": "not",
+                "args": [
+                  {
+                    "op": "or",
+                    "args": [
+                      {"op": "and", "args": [{"op": "var", "index": 0}, {"op": "var", "index": 1}]},
+                      {"op": "and", "args": [{"op": "not", "args": [{"op": "var", "index": 0}]}, {"op": "var", "index": 2}]}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "simplification_forms": ["dnf", "cnf"]
+    }
+  ]
+}
