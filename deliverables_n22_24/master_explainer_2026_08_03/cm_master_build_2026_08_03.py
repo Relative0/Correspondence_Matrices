@@ -44,7 +44,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from cm_findings_evidence import build_findings, DOWNLOAD as FINDINGS_DOWNLOAD
-from cm_downloads_evidence import build_downloads_evidence
+from cm_downloads_evidence import build_downloads_evidence, build_evidence_completion
 from cm_feature_model_evidence import build_feature_model_evidence
 from cm_learning_neural_evidence import build_learning_neural_evidence
 from cm_latest_results_evidence import build_latest_results, build_chart_freshness, site_snapshots
@@ -1630,6 +1630,7 @@ for key, record in learning_neural_numbers.items():
 # ---------------------------------------------------------------- reviewed downloads (immutable links, no artifact copies)
 
 D["e24_downloads"] = build_downloads_evidence()
+D["e24_evidence_completion"] = build_evidence_completion()
 D["e25_latest_results"], latest_numbers, latest_downloads = build_latest_results()
 D["e26_findings"] = build_findings(D)
 latest_downloads[FINDINGS_DOWNLOAD] = (json.dumps(D["e26_findings"], indent=2, ensure_ascii=False) + "\n").encode("utf-8")

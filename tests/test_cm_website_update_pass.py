@@ -69,6 +69,29 @@ class WebsiteUpdatePassTests(unittest.TestCase):
             self.assertIn(f"/{REVISION}/", item["raw"])
             self.assertTrue(item["role"] and item["contract"] and item["scope"])
 
+    def test_evidence_completion_index_is_pinned_to_a_commit_holding_every_file(self):
+        evidence = self.data["e24_evidence_completion"]
+        revision = evidence["revision"]
+        self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        self.assertNotEqual(revision, REVISION)
+        self.assertEqual({group["id"] for group in evidence["sets"]}, {"september-raw-evidence", "c16-c21-software-note"})
+        artifacts = [item for group in evidence["sets"] for item in group["artifacts"]]
+        self.assertEqual(len(artifacts), evidence["artifact_count"])
+        self.assertIn(f"/blob/{revision}/docs/audits/2026-12-23-cm-evidence-completion/README.md", evidence["guide"])
+        for item in artifacts:
+            path = (ROOT / item["path"]).resolve()
+            self.assertTrue(path.is_relative_to(ROOT / "docs"), item["path"])
+            self.assertTrue(path.is_file(), item["path"])
+            payload = path.read_bytes()
+            if path.suffix.lower() in {".csv", ".html", ".json", ".jsonl", ".md", ".py", ".sha256", ".txt", ".yml", ".yaml"}:
+                payload = payload.replace(b"\r\n", b"\n")
+            self.assertEqual(item["sha256"], hashlib.sha256(payload).hexdigest(), item["path"])
+            self.assertIn(f"/blob/{revision}/", item["view"])
+            self.assertIn(f"/{revision}/", item["raw"])
+            self.assertTrue(item["role"] and item["contract"] and item["scope"])
+        page = (SITE / "data-downloads.html").read_text(encoding="utf-8")
+        self.assertIn('section("evidence-completion"', page)
+
     def test_every_chart_constructor_emits_title_and_description(self):
         shared = (SITE / "cm_master_shared.js").read_text(encoding="utf-8")
         self.assertIn("function chartSvg(width, height, title, description)", shared)
