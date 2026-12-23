@@ -16,6 +16,7 @@ self-contained master page, three derived audience pages, and a use-case guide.
     feature-model-evidence.html       saved real-model results and audit gaps
     learning-neural-evidence.html     complete learning/neural evidence map
     applied-benchmarks.html           cited summaries of applied studies
+    september-audits.html             September 2026 audits, controls and no-go results
 
 The campaign numbers are read from raw or summary evidence files by this
 script and carried in `_numbers` with a file+field provenance string.
@@ -2132,6 +2133,7 @@ PAGES = [
     ("cm_p_series_study_guide_template.html", "p-series-study-guide.html"),
     ("cm_findings_template.html", "findings.html"),
     ("cm_applied_benchmarks_template.html", "applied-benchmarks.html"),
+    ("cm_september_audits_template.html", "september-audits.html"),
 ]
 for index, (audit, path) in enumerate(zip(sym_repeat_audits, P_SYM_REPEAT_AUDITS), 1):
     estimate = audit["statistical_inference"]["headline"]
