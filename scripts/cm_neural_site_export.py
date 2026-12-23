@@ -63,7 +63,8 @@ def export(destination: Path, target_url: str = TARGET):
     if page.count(marker) != 1:
         raise ValueError("Unexpected shared link helper")
     page = page.replace(marker, marker + '\n  if (typeof href === "string" && href.startsWith("../../")) return "evidence/" + href.slice(6);')
-    companions = ("index", "layperson", "investor", "expert", "usecases", "feature-model-evidence", "data-downloads", "latest-results")
+    companions = ("index", "layperson", "investor", "expert", "usecases", "feature-model-evidence", "data-downloads", "latest-results",
+                  "findings", "late-scan-status", "p-series-study-guide", "applied-benchmarks")
     for name in companions:
         # Companion section links must leave the nested export too.
         pattern = r'(["\'])(' + re.escape(name) + r'\.html(?:[?#][^"\']*)?)\1'

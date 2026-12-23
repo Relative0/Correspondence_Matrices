@@ -3,6 +3,7 @@
 import hashlib
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,6 +29,13 @@ class NeuralSiteExportTests(unittest.TestCase):
             self.assertIn(exporter.MAIN + "latest-results.html", page)
             self.assertIn(exporter.MAIN + "data-downloads.html#september-16-confirmation", page)
             self.assertIn("2026-09-11", page)
+            # Every sibling page the menu names must leave the nested export.
+            siblings = {path.name for path in exporter.SITE.glob("*.html")
+                        if not path.name.startswith("cm_") and path.name != "learning-neural-evidence.html"}
+            relative = set(re.findall(r"""["']([A-Za-z0-9_-]+\.html)(?:[?#][^"']*)?["']""", page))
+            self.assertEqual(relative & siblings, set())
+            for name in ("findings.html", "late-scan-status.html", "p-series-study-guide.html"):
+                self.assertIn(exporter.MAIN + name, page)
             manifest = json.loads((public / "publication-manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(result["target"], exporter.TARGET)
             self.assertEqual(manifest["publication_status"], "prepared_not_published")
