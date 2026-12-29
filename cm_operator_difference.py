@@ -87,7 +87,7 @@ def cm_quotient(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     aa = cm_bool_array(a)
     bb = cm_bool_array(b)
     _require_same_shape(aa, bb, "quotient")
-    return np.logical_and(aa, np.logical_not(bb))
+    return np.greater(aa, bb)
 
 
 def cm_symmetric_delta(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -114,22 +114,20 @@ def cm_feature_counts(a: np.ndarray, b: np.ndarray) -> dict:
     aa = cm_bool_array(a)
     bb = cm_bool_array(b)
     _require_same_shape(aa, bb, "feature count")
-    q_ab = cm_quotient(aa, bb)
-    q_ba = cm_quotient(bb, aa)
-    overlap = cm_overlap(aa, bb)
-    sym = cm_symmetric_delta(aa, bb)
-    overlap_count = int(np.count_nonzero(overlap))
-    union_count = int(np.count_nonzero(np.logical_or(aa, bb)))
+    count_a = int(np.count_nonzero(aa))
+    count_b = int(np.count_nonzero(bb))
+    overlap = int(np.count_nonzero(aa & bb))
+    union = count_a + count_b - overlap
     return {
-        "features_a": int(np.count_nonzero(aa)),
-        "features_b": int(np.count_nonzero(bb)),
-        "overlap_features": overlap_count,
-        "a_minus_b_features": int(np.count_nonzero(q_ab)),
-        "b_minus_a_features": int(np.count_nonzero(q_ba)),
-        "symmetric_delta_features": int(np.count_nonzero(sym)),
-        "a_contains_b": bool(cm_contains(aa, bb)),
-        "b_contains_a": bool(cm_contains(bb, aa)),
-        "jaccard_features": float(overlap_count / union_count) if union_count else 1.0,
+        "features_a": count_a,
+        "features_b": count_b,
+        "overlap_features": overlap,
+        "a_minus_b_features": count_a - overlap,
+        "b_minus_a_features": count_b - overlap,
+        "symmetric_delta_features": union - overlap,
+        "a_contains_b": count_b == overlap,
+        "b_contains_a": count_a == overlap,
+        "jaccard_features": overlap / union if union else 1.0,
     }
 
 
