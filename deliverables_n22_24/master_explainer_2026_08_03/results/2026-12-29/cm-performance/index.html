@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CM performance studies and reproductions</title><style>body{max-width:82ch;margin:auto;padding:1rem;font:1rem/1.6 system-ui;color:#182639}section{border-top:1px solid #aaa;margin-top:2em}table{display:block;overflow:auto;border-collapse:collapse}td,th{padding:.4em;text-align:left;vertical-align:top;border-bottom:1px solid #ccc}code{overflow-wrap:anywhere}a{color:#125797}</style><main><p><a href="../../../applied-benchmarks.html#cm-performance">Applied benchmarks</a></p>
+<h1>Correspondence Matrix performance studies</h1><p>Five studies on public revision <code>7888cef269670475e100b23b176aaa36d20b87b1</code>, presented from final validation back to the original measurements. Each download contains the corresponding methods, code and raw results.</p><ol>
+<li><a href="#study-0">Maintainer validation</a></li>
+<li><a href="#study-1">Four-change validation</a></li>
+<li><a href="#study-2">Seven performance milestones</a></li>
+<li><a href="#study-3">Five comparative experiments</a></li>
+<li><a href="#study-4">Initial performance study</a></li>
+</ol>
+<section id="study-0"><h2>Maintainer validation</h2><p>Final decisions on the two fixes and both automatic policies.</p><p><a download href="CM-Maintainer-Handoff.zip">Download maintainer validation (ZIP)</a></p><p><strong>Advance two independent commits: benchmark reporting and directional differences. Defer both automatic performance policies.</strong> Public main resolved to the studied commit <code>7888cef269670475e100b23b176aaa36d20b87b1</code> on the read-only ref check. Each mail patch applied independently to that revision. Their combined tree matched the supplied Git bundle, and the tested revert sequence restored the exact base tree. All changes stayed in the isolated cloud workspace. Commit manifest (archive file <code>evidence/commits.json</code>) · Application and rollback instructions (archive file <code>README.md</code>)</p>
+<h3 id="commits-ready-for-review">Commits ready for review</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>What maintainers receive</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Directional features · <code>32ca9ffe4edd</code></td>
+<td>A single Boolean comparison produces the directional matrix. Counting both operands and their intersection supplies all nine summary fields. The return types, matrix ownership and empty-union behavior are preserved.</td>
+<td>Both allocation tests exceeded their ceilings on stock and passed on this commit. Both value/ownership tests passed on each version. The CLI returned identical values in all 40 columns for all 256 operator pairs. For six seeded expression pairs, all fields except elapsed-time measurements matched across the raw and summary CSVs. CLI evidence (archive file <code>evidence/directional-cli/compatibility.json</code>)</td>
+</tr>
+<tr class="even">
+<td>Partial-context reporting · <code>78f82ac02d07</code></td>
+<td>The reporter records DD checks per trial, excludes incompletely verified DD timings from performance aggregates, and distinguishes passed, skipped, unverified and failed trials. A known failure yields a nonzero exit after all depth reports are written.</td>
+<td>All four new tests failed on stock and passed with the commit. The warning-as-error case covers all-null timings in a multi-depth run. With the optional DD package absent, three tests passed and the autoref-specific test skipped. Reporting evidence (archive file <code>reporting/README.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>For CSV consumers, the reporting change preserves all <strong>80 legacy raw columns and 37 legacy summary columns</strong>, including their relative order when projecting the old headers. It adds <strong>one raw column and six summary columns</strong>. Readers that require exact field counts or depend on column positions should switch to named fields. Scripts should also handle a failure exit after the reports exist. Compatibility results (archive file <code>reporting/evidence/compatibility.json</code>)</p>
+<p><strong>Release check:</strong> 90 existing tests passed on the original pin. The same 90 plus eight new tests passed together with both commits applied. This covers nine local upstream modules and eleven named budget test families. The selected suites exercised both public CLI and API paths. Stock log (archive file <code>evidence/upstream-stock.log</code>) · Combined log (archive file <code>evidence/upstream-and-new.log</code>)</p>
+<h3 id="compact-admission-reuse-defer">Compact admission reuse: defer</h3>
+<p>The test used seven new seeds, four request patterns, a 12-handle cache, and 192 requests per stream. The decision criteria were frozen before timing. All <strong>5,376 held-out requests</strong> met the semantic checks. Median extra traced memory was <strong>424–435 bytes per retained handle</strong>, and released roots were reclaimed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Request mix</th>
+<th style="text-align: right;">Stock time / candidate time, all 192 requests</th>
+<th style="text-align: right;">90% seed-bootstrap interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One use per handle</td>
+<td style="text-align: right;">0.981×</td>
+<td style="text-align: right;">0.960–1.001×</td>
+</tr>
+<tr class="even">
+<td>Reuse in bursts</td>
+<td style="text-align: right;">1.139×</td>
+<td style="text-align: right;">1.119–1.247×</td>
+</tr>
+<tr class="odd">
+<td>Changing budget and width</td>
+<td style="text-align: right;">1.020×</td>
+<td style="text-align: right;">0.993–1.029×</td>
+</tr>
+<tr class="even">
+<td>Mixed</td>
+<td style="text-align: right;">1.019×</td>
+<td style="text-align: right;">1.003–1.052×</td>
+</tr>
+</tbody>
+</table>
+<p>The mixed result fell below the <strong>1.10×</strong> default threshold. The bursty point estimate narrowly missed the <strong>1.15×</strong> opt-in threshold, although the interval includes that value. Repeated calls to a retained handle in the bursty workload gained 1.547×; compilation and eviction reduced that advantage for the caller. Retain the compact patch as experimental evidence. There is insufficient evidence to add a public switch under the agreed rule. Frozen protocol, paired timings and memory (archive file <code>admission/README.md</code>)</p>
+<h3 id="record-packing-retain-the-adapter-helper-defer-automatic-routing">Record packing: retain the adapter helper, defer automatic routing</h3>
+<p>The experiment froze a rule that chose among direct Python, NumPy or a CM-derived table from record width, batch size and expected reuse. It tested <strong>six unseen batch sizes, eight unseen reuse counts, two rule widths and five new seeds</strong>, including the case where the caller does not know the eventual stream length. Every timed output vector matched the independent oracle.</p>
+<p>The policy had to finish within 10% of the fastest ordinary or CM plan in at least <strong>87 of 96</strong> cases, using the median paired time of its selected implementation before dispatch overhead. It met that limit in <strong>45</strong>. In the 20 cases where it chose CM, it cleared the required margin against direct NumPy in 19 and against equally packed ordinary lookup in <strong>zero</strong>. With 16 fields, 1,536 fresh records per batch and 88 batches, the known-length CM choice took 4.56 ms, ordinary lookup 4.40 ms, and the online policy 6.50 ms after building at batch 81.</p>
+<p>Keep byte-aligned packing in the inspection adapter for callers that already choose a table. The validation package includes the standalone adapter patch, its check entry point and the tested rollback. It stays outside the two upstream-ready commits. Do not turn the fitted batch thresholds into an automatic default. Selector, comparison methods and all 96 cases (archive file <code>records/README.md</code>)</p>
+<h3 id="what-remains-open">What remains open</h3>
+<p>The held-out inputs are synthetic and come from one shared Linux EPYC VM. Production frequencies of reuse, eviction and stream termination remain unknown. Cold API measurements use a running interpreter; traced allocations do not measure total process RSS. The handoff validates the named local suites and recorded dependency versions. A maintainer can import either core change immediately, then use deployment-specific workloads and their supported version matrix for any wider rollout. All linked files in this brief are included in the handoff archive.</p>
+</section>
+<section id="study-1"><h2>Four-change validation</h2><p>Correctness, memory retention and input-layout checks. The held-out maintainer validation supersedes the provisional admission and routing recommendations.</p><p><a download href="CM-Four-Change-Validation.zip">Download four-change validation (ZIP)</a></p><p>Advance the directional-difference patch and the corrected benchmark reporter. Replace the earlier admission cache key before considering cache reuse. Adopt whole-batch packing for eligible inspection-record tables; choose between table lookup and direct NumPy using the caller's batch size and expected reuse. These decisions were tested locally against public revision <code>7888cef269670475e100b23b176aaa36d20b87b1</code>.</p>
+<h3 id="1-revise-and-adopt-the-benchmark-reporter">1. Revise and adopt the benchmark reporter</h3>
+<p><strong>A 100% success rate over checked contexts can hide unchecked contexts.</strong> The preceding patch counted a trial with three correct answers and one missing check as passed. The revised reporter records how many contexts received a check. It keeps raw trial rates and timing evidence, counts incomplete trials separately, and excludes their decision-diagram timings and ratios from performance summaries. An observed wrong answer counts as a failure even when another context went unchecked.</p>
+<p>In one 32-trial public CLI run across two depths and two widths, the final report counted <strong>14 passed, 6 skipped, 10 unverified and 2 failed</strong>. The prior patch counted 15 passed and 9 unverified. One group contained two trials in each of the four categories. A group with eight unchecked trials produced blank DD timing aggregates and retained its ordinary-backend measurements. The CLI wrote the reports for both depths before exiting with code 1. The controlled mixed fixtures exercised reporting, and independent genuine-success runs exercised the installed autoref backend. Timing of the reporting change varied on this host. Adopt it for the correctness of published summaries. Patch and regression evidence (archive file <code>reporting/README.md</code>)</p>
+<h3 id="2-adopt-the-directional-difference-patch">2. Adopt the directional-difference patch</h3>
+<p>The patched public functions matched the NumPy oracle for every one of <strong>6,865,000 output cells</strong> and all nine summary fields for <strong>2,170 pairs</strong>. Separate tests used the actual CLI for all 256 ordered pairs of Boolean operators. They covered direction, empty unions, input coercion and shape, output ownership, and error behavior.</p>
+<p>For 32 ordered pairs of half-true 512 × 512 Boolean arrays, median paired stock/patch time was <strong>6.90× for summaries</strong> (interquartile range 4.52–8.43×) and <strong>1.57× for full matrices</strong> (1.01–2.12×). Peak tracked summary allocation fell from <strong>1.57 MB to 0.26 MB</strong>. The patch eliminates temporary matrices when the caller requests counts. Converting Python lists can dominate either implementation: on 99%-true nested lists the full-matrix ratio fell to 0.93×. Preserve this case in the performance suite. Patch, boundaries and raw results (archive file <code>directional/README.md</code>)</p>
+<h3 id="3-revise-admission-reuse-and-drop-the-earlier-key">3. Revise admission reuse and drop the earlier key</h3>
+<p>A refused packed-output request left the caller's axis names and budget object reachable from the compiled node under the previous patch. In a stress case with 48 retained nodes, 46 axes and deliberately long labels, median live traced allocations after three rounds were <strong>8.23 MB with the earlier key</strong>, <strong>0.24 MB with the compact key</strong>, and <strong>0.19 MB with stock</strong>. For successful calls with short labels and 96 retained roots, the compact key cost about 408 additional traced bytes per root versus stock. All nodes became collectible when their handles were dropped. This is retention while handles remain live.</p>
+<p>The compact key stores width and the numeric limits needed for an eligible packed admission decision. The runtime still validates the current basis and evaluates the actual binding values and output order on each call. Six workers exercised differing budgets, orders, bindings, refusals and errors on a shared handle. All <strong>2,304 concurrent results per implementation</strong> matched the expected outputs or exceptions. Targeted checks also exercised deliberately overlapping cache misses.</p>
+<p>At widths 7 and 12, compact reuse delivered <strong>2.25× and 1.87× warm gains</strong> on stable requests, and <strong>1.33× and 1.44×</strong> through 32 answers. Including compilation, first delivery was slower in both cells. Alternating width or budget eliminated much of the benefit and could regress total time. Keep the corrected design for sustained reuse. Count first delivery and cache churn in any default-rollout decision. These tests used CPython 3.12 with the GIL; other runtimes and production concurrency remain unverified. Patch, memory trials and concurrency checks (archive file <code>admission/README.md</code>)</p>
+<h3 id="4-adopt-guarded-packing-in-the-inspection-record-adapter">4. Adopt guarded packing in the inspection-record adapter</h3>
+<p>Packing one contiguous block preserves row boundaries for the supported 8- and 16-field records. The adapter retains row-wise behavior for other widths, layouts and input types. Regression tests covered <strong>512 packing cases</strong>, including <strong>274 matching error cases</strong>. The patched adapter's existing entry point also verified <strong>440,256 individual decisions</strong>.</p>
+<p>For <strong>1,024 new 16-field records per batch</strong>, the initial coarse sweep found the first sustained advantage over direct NumPy at 128 batches. A finer run with five new seeds put the tested crossover <strong>above 64 and at or below 80 batches</strong>. At 64, only two of five seeds showed at least a 5% end-to-end gain. At 80, four of five did, with a median gain of 1.13×. At 256 all five did, with a median of 1.55×. These are measured checkpoints for one rule and host. At this batch size no sustained advantage over an equally packed ordinary lookup table was demonstrated. With identical ready tables, the median paired warm ratio was <strong>0.993×</strong>. Attribute the improvement to packing and reuse. Adapter patch, crossover tables and exact controls (archive file <code>records/README.md</code>)</p>
+<h3 id="integration-and-handoff">Integration and handoff</h3>
+<p>The benchmark, directional and admission patches applied together to a fresh source export. <strong>All 24 tests from three pinned upstream modules passed on both stock and the combined patch set.</strong> The record patch applies to the experiment adapter in the seven-milestone bundle. Its public check runs separately. Review the patches in this order: benchmark status accounting, directional operators, admission reuse, then record-adapter deployment where the workload justifies it.</p>
+<p>The accompanying archive includes each patch and check, the paired raw samples, seed and environment records, and the prior seven-milestone input bundle. Stock and candidates ran on one shared Linux EPYC 9V74 VM. Some independent suites overlapped on distinct logical CPUs. First API calls were measured in an imported process; CLI cold runs included startup. Memory numbers above are traced allocations. All changes were confined to the cloud scratch project. Relative links in this brief refer to files in the accompanying archive. Reproduction guide (archive file <code>README.md</code>)</p>
+</section>
+<section id="study-2"><h2>Seven performance milestones</h2><p>Includes the historical denominator audit, native and Python decision diagrams, and the first admission prototype. Later validation governs adoption.</p><p><a download href="CM-Seven-Milestones.zip">Download seven performance milestones (ZIP)</a></p><p><strong>Advance the benchmark integrity fix and the directional-difference patch first.</strong> The public directional summary used about one sixth of its previous time on the large repeated workload. A prepared packed-output wrapper also improved, although ordinary structural CSE remained faster on this call pattern. Batch packing changed which method won on inspection records; setup determined whether that warm advantage reached the caller.</p>
+<p>Public revision: <code>7888cef269670475e100b23b176aaa36d20b87b1</code>. All implementation changes are local prototypes. All runs used finite forward computations. The reproduction guide maps each claim to code, raw samples and verification records. <a href="https://github.com/Relative0/Correspondence_Matrices/tree/7888cef269670475e100b23b176aaa36d20b87b1">Public source at the measured revision</a></p>
+<h3 id="what-we-ran-and-what-to-adopt">What we ran and what to adopt</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Milestone</th>
+<th>Result</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Benchmark integrity</strong></td>
+<td>The stock partial-context CLI exited 0 after four backend errors. The patch imports the existing helper, reports passed/skipped/failed/unverified counts, preserves raw rows, and excludes unverified or failed DD timings from aggregates. Seven CLI scenarios × four trials covered genuine success, disabled backend, simulated missing backend, wrong verdict, unchecked verdict, exception and stock failure. Each successful DD trial checked eight contexts. The wrong-verdict and exception cases exited 1 after writing results.</td>
+<td><strong>Advance.</strong> Five paired fresh-process runs against the import-only correctness fix gave median wall times of 2.12 and 2.27 s, respectively, and peak RSS of about 119 MiB each. Startup was noisy. Select this patch for correctness. The warm DD restriction and ordinary restricted-bitset timings are in cli-cost.csv.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Packed-output wrapper</strong></td>
+<td>Across 3,600 profiled current-wrapper calls, cumulative times were 93 ms for output estimation, 79 ms for building the effective budget, 36 ms for deciding admission and 112 ms for engine evaluation. Profiling perturbs absolute time. The prototype retains the last applicable packed admission decision on each immutable node. It validates the output basis on every call. For 120 input rows, stock/prototype was <strong>2.10× warm</strong>, <strong>1.56× through 32 answers</strong>, and <strong>1.04× for preparation plus the first answer</strong>, with the first-answer interquartile range spanning 1. Warm formula interquartile range was 1.62–2.58×. Median traced peak was 21,863 bytes for the candidate and 22,003 bytes for stock. Ordinary CSE still led.</td>
+<td><strong>Advance for repeated-call review.</strong> Preserve all output-budget metadata, refusal precedence, basis order, binding changes, fallback and diagnostic behavior. Gates exercised 1,440 public evaluate_compiled cases plus direct wrapper controls. Concurrency and unbounded populations of retained nodes still need production validation.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Reuse across registered rules</strong></td>
+<td>Alternating normal/reversed output axes across one or four 8-input rules tested one, four and 16 uses each. For four shared-shape rules × 16 uses, retaining compiled nodes cost 3.49 ms overall, versus 11.61 ms for repeated public cache lookup, 32.78 ms for recompiling, and 0.70 ms for ordinary prepared CSE. For the same tree-shaped workload the times were 3.97, 7.98, 23.47 and 0.46 ms. Four-rule traced peaks were about 33 kB for retained CM and 17 kB for ordinary CSE.</td>
+<td><strong>Use existing handles when a caller owns immutable rules.</strong> Ordinary prepared CSE won all tested cells. The one-use results and small number of formulas give insufficient reason to add a global compiler cache. Inputs were already decoded from JSON. Registration, compilation and output delivery were timed.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Batch inspection records</strong></td>
+<td>For byte-aligned 8- or 16-field records, packing all rows contiguously preserves record boundaries and removes the row-by-row packing overhead. For 1,024 16-field records, warm medians were <strong>17.6 µs</strong> for the revised CM table, <strong>19.1 µs</strong> for the same ordinary table path, <strong>39.7 µs</strong> for direct NumPy and <strong>63.7 µs</strong> for the previous CM path. The CM table was 65,536 bytes. In a separate stream retaining every verdict, direct NumPy led through 32 batches. At 64 batches the paired median still favored NumPy. At 128, CM won 16/20 pairs with a <strong>1.19×</strong> median gain. A single incoming record still favored Python.</td>
+<td><strong>Advance in the record adapter</strong> when fields are byte-aligned and table reuse is known. This gain is shared by conventional and CM tables. Keep NumPy for shorter streams of large batches. Exhaustive 8- and 16-field assignments, empty and repeated records, and mutated outputs were checked.</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Incremental independent columns</strong></td>
+<td>Direct masks retained the earlier lead on ordinary streams. A no-change guard skipped updating the witness byte if an observed column's surviving states stayed the same. For 1,024 columns and 64 observations/tick over 48 ticks, guard/plain mask took <strong>0.461/0.622 ms</strong> on repeated observations, <strong>0.704/0.540 ms</strong> on changing observations, and <strong>0.372/0.334 ms</strong> on the conflict workload. Both used about 54.6 kB traced peak, including witness outputs.</td>
+<td><strong>Keep the plain mask default.</strong> Every trial checked every complete witness or invalid sentinel against an independent scalar rescan. The guard is a conditional optimization for repeat-heavy streams. Independent three-signal columns are required.</td>
+</tr>
+<tr class="even">
+<td><strong>6. Partial-context vectors</strong></td>
+<td>For 16 inputs, 8 free and 64 queries, a precomputed dense table took <strong>1.36 ms</strong>, ordinary restriction <strong>2.78 ms</strong>, and a new packed table with address gathering <strong>3.31 ms</strong>. At 18 inputs and 4 free, ordinary restriction took <strong>1.44 ms</strong>, dense slicing <strong>2.56 ms</strong>, and packed gathering <strong>2.80 ms</strong>. Packing the 18-input table cut its payload from 262,144 to 32,768 bytes, yet construction with 8 free reached <strong>1.64 MB</strong> of tracked allocations versus <strong>1.91 MB</strong> dense.</td>
+<td><strong>Keep dense slicing and on-demand restriction.</strong> Under a 1 MiB tracked-allocation envelope both precomputed 18-input approaches exceeded budget, while restriction stayed below it on these cases. The reported envelope is an empirical comparison, not an enforced RSS ceiling. Returning an owned full vector and preparing its table are charged.</td>
+</tr>
+<tr class="odd">
+<td><strong>7. Directional features</strong></td>
+<td>Public cm_quotient uses a single Boolean comparison after existing coercion and shape checks. Public cm_feature_counts derives nine statistics from the two input counts and their intersection. At 32 pairs of 512×512 half-dense matrices, median paired stock/candidate was <strong>1.77×</strong> for all cells (interquartile range 0.98–2.83) and <strong>5.77×</strong> for the summary (4.82–6.87). Summary traced peak fell from 1,576,092 to 264,564 bytes. A prepared packed-integer summary still led the public stateless function, 0.99 versus 1.72 ms.</td>
+<td><strong>Advance the stateless patch.</strong> All 256 public CLI operator pairs passed, and the import trace confirmed the patched module ran. Other gates covered 3,648 small and 5,120 larger comparisons, direction reversal, all nine statistics, shape refusals, coercion, writable outputs, and transposed inputs. Keep static summary and repeated immutable-bank performance claims separate.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="native-and-python-decision-diagrams">Native and Python decision diagrams</h3>
+<p>Both installed implementations ran locally under dd 0.6.0. The actual Python module and native extension paths are in dd-modules.json. Each trial asserted the declared variable order and disabled dynamic reordering. Two expression seeds, natural and shuffled orders, and widths 10/16 produced 320 trials including separate memory runs. Restricted handles were decoded against a vector oracle after timing. The vector arm paid for construction of every output cell during timing. The ambient full-table arm returned all assignments. The same Python decoding routine served both engines.</p>
+<table>
+<thead>
+<tr class="header">
+<th>16 inputs, natural order, time including preparation</th>
+<th style="text-align: right;">dd.autoref</th>
+<th style="text-align: right;">Native dd.cudd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One restricted handle</td>
+<td style="text-align: right;">1.63 ms</td>
+<td style="text-align: right;">8.55 ms</td>
+</tr>
+<tr class="even">
+<td>64 restricted handles</td>
+<td style="text-align: right;">5.51 ms</td>
+<td style="text-align: right;">14.05 ms</td>
+</tr>
+<tr class="odd">
+<td>One explicit 8-free-variable vector</td>
+<td style="text-align: right;">2.33 ms</td>
+<td style="text-align: right;">11.85 ms</td>
+</tr>
+<tr class="even">
+<td>64 explicit vectors</td>
+<td style="text-align: right;">27.28 ms</td>
+<td style="text-align: right;">20.73 ms</td>
+</tr>
+<tr class="odd">
+<td>One complete 65,536-cell table</td>
+<td style="text-align: right;">17.57 ms</td>
+<td style="text-align: right;">26.78 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Native CUDD used less time per subsequent restriction (24 versus 62 µs in the 64-handle run), though its manager startup dominated short runs. Native memory counters and Python allocation peaks are separate columns. These finite measurements do not establish a universal DD ranking. Historical B5/B6 runs were separate studies and supplied none of the times here.</p>
+<h3 id="historical-replay-and-measurement-boundaries">Historical replay and measurement boundaries</h3>
+<p>The archived comparator is derived directly from <strong>audited_v3_raw.csv</strong>, matched on corpus, formula ID and ambient width. Subset B2 comprises 48 formulas, one selected per width/family/shape stratum using seed 54107. B4 contributes 24 formulas each run at three ambient widths (16/20/24). This yields 120 rows and 72 distinct formulas. Each row compares the median bare CM evaluator time to the median flattened structural CSE evaluator time at identical width, output and historical batch size. The archived function takes the mean log ratio across the rows for each formula, then exponentiates the equal-formula mean. The resulting historical ratio is <strong>0.9010</strong>; a row-weighted calculation instead gives 0.9110. The archived historical public-wrapper ratio is 2.980. The exact selected rows, frozen source hashes and code are included. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_raw.csv">Pinned archived raw rows</a></p>
+<p>The new replay using the archived code gave <strong>0.8755</strong> bare/CSE (95% formula-bootstrap interval 0.8458–0.9030) and <strong>3.031</strong> wrapper/CSE. Fresh preparation plus first output gave 2.314 and 2.619 respectively. All 120 rows passed packed-output and operation checks, and 1,080 cold outputs matched their frozen digests. Current-wrapper experiments separately use the public main implementation at the pin with its current admission checks. Their stock ratios and the archived numbers describe different code and timing protocols.</p>
+<p>Hardware was one Linux AMD EPYC 9V74 VM, CPython 3.12.14, NumPy 2.3.5 and a four-CPU-equivalent quota. Repetitions were randomized within paired fixtures. Cold generally means fresh plans and inputs in an imported process. CLI process measurements include startup. Wrapper and reuse memory-traced repetitions are excluded from time estimates. Except for CLI RSS and explicit native DD statistics, memory measures tracked allocations. The record and directional crossover studies include input conversion or packing and output delivery. Host scheduling can shift individual ratios. Precision is insufficient to justify fixed production thresholds. No private campus corpus, production traffic, Windows host, remote runner or concurrency stress test was used.</p>
+<h3 id="first-three-implementation-work-items">First three implementation work items</h3>
+<ol type="1">
+<li><strong>Benchmark maintainer — cm_bench.py and partial-context reporting.</strong> Land status-aware aggregation with the helper import. Preserve erroneous raw evidence, exclude failed and unchecked DD rows from timing claims, retain ordinary-backend results, and test the printed summary, exit code and emitted CSVs for all seven cases. Extend the same convention to other backend families in a separately reviewed change.</li>
+<li><strong>CM operator maintainer — cm_operator_difference.py.</strong> Review the stateless counts and quotient patch. Gate on the 256-row CLI replay, input coercion, aligned shape refusals, empty-union convention, operand order, fresh writable arrays and the matched matrix/summary timing streams. Monitor the one-pair and small-table results alongside repeated large inputs.</li>
+<li><strong>CM runtime maintainer — cm_ir.py, materialize_hybrid_no_reinflate and evaluate_compiled.</strong> Review one-entry packed admission reuse. Require unchanged exception types/messages, budget decisions, basis order, changed bindings, fresh and repeated results, and diagnostic behavior. Add concurrent and changed-budget stress before enabling broadly. Keep cold, warm, 32-call and retained-memory gates independent. An application owner can adopt byte-aligned record packing separately without modifying the core compiler.</li>
+</ol>
+</section>
+<section id="study-3"><h2>Five comparative experiments</h2><p>First replay and application comparisons. See the seven milestones for the independent replay and verified historical aggregation.</p><p><a download href="CM-Five-Test-Reproduction.zip">Download five comparative experiments (ZIP)</a></p><p><strong>The published warm-kernel advantage reproduced. Including preparation reversed the result for the first answer.</strong> On the same 72 frozen formulas, the bare CM evaluator took 87.5% of ordinary structural-CSE time locally and 90.1% in the historical run. The local public wrapper took 3.207× CSE time warm. Preparing and delivering the first packed answer took 2.214× CSE time for bare CM and 2.463× for the wrapper. Project main was verified at <code>7888cef269670475e100b23b176aaa36d20b87b1</code>. <a href="https://relative0.github.io/Correspondence_Matrices/">Project site</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_inference.csv">Published corrected figures</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Comparison run</th>
+<th>Result and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Frozen B2/B4 replay.</strong> Same archived modules, formulas, output bits, batch sizes and 24 counterbalanced rounds. Sample covers 72 of 216 formulas, or 120 historical rows.</td>
+<td>Bare CM used 12.5% less warm time than CSE, with CM/CSE 0.875 and a 95% formula-bootstrap interval of 0.846–0.905. The shared-shape subset was nearly unchanged across hosts, 0.876 historically and 0.875 here. Quote kernel, wrapper and first delivery separately. Replay, raw data and inference (archive file <code>v3/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Inspection records.</strong> The published campus study reports faster Python on 12,720 decisions. A new corpus compared six methods on explicit incoming records.</td>
+<td>Handwritten Python led on one 16-field record, 0.80 µs warm. For 1,024 records NumPy scored the batch in 39.42 µs, CM lookup in 61.06 µs and Python in 310.14 µs. Forming CM lookup indices alone took 39.22 µs. A conventional table using the same gather matched CM lookup when warm. CM amortized its setup against scalar Python by 16 large batches; NumPy led throughout. Workload, timings and private-corpus limits (archive file <code>records/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Incremental column observations.</strong> Extend the applied mask study to 1,024 independent three-signal columns and return a complete canonical witness at every valid tick.</td>
+<td>At 64 changes per tick and 48 ticks, raw masks took 0.553 ms, ordinary local lists 2.451 ms and retained tables built with the public CM compiler 7.745 ms. The median paired mask advantage was 3.80× against lists and 12.57× against retained CM. A mask initialized from CM achieved 11.47 µs per later tick, but paid for compilation. At one update per tick the list/mask ordering was mixed. The historical 44.89× used a different three-verdict application. Methods and paired streams (archive file <code>columns/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Partial-context output.</strong> Request every remaining assignment from a retained CM, structural CSE, a precomputed table or an autoref decision diagram.</td>
+<td>At 16 variables with 8 free and 64 queries, ordinary precompute-and-slice took 1.049 ms, CM precompute-and-slice 1.988 ms, restricted CSE 2.955 ms and restricted CM 5.597 ms. Ordinary slicing beat restricted CSE by 2.85× paired at Q64, and had paid back by Q16. With 18 inputs and only 4 free, restricted CSE still won at Q64. Budget the ambient table and its construction before choosing a path. Matched methods, memory and caveats (archive file <code>contexts/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Directional feature difference.</strong> Compare exactly the same artifact on aligned matrices, separately testing a returned matrix and its summary statistics.</td>
+<td>For 32 distinct pairs of 512×512 half-dense arrays, one-pass NumPy returned all cells in 0.446 ms vs 0.714 ms for stock CM, a paired 1.57× gain. For the complete summary, packed integers took 0.827 ms, optimized dense NumPy 0.938 ms and stock 7.731 ms. Packed integers were only 1.13× faster than optimized dense summaries on median and lost the one-pair test. Full output contract and controls (archive file <code>difference/README.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="one-benchmark-correction">One benchmark correction</h3>
+<p>Stock <code>cm_bench.py --bench-partial-contexts</code> returned success but recorded four autoref errors: a call to the existing <code>_declare_dd_vars</code> helper lacked its import. A one-line import in a temporary copy restored all four autoref trials, with all eight contexts per trial correct. The CM and restricted-bitset arms passed in both copies. The independent five-method experiment used its own explicit diagram declaration, so its autoref timings are valid for its stated vector-return contract. Treat stock error rows as missing observations. Exact scratch change (archive file <code>contexts/partial-cli.patch</code>) · Stock and corrected CLI outcomes (archive file <code>contexts/cli_checks.json</code>)</p>
+<h3 id="what-to-do-with-the-evidence">What to do with the evidence</h3>
+<ol type="1">
+<li>Correct the missing import and make failed backend status visible in benchmark summaries. The stock 2×2 directional CLI separately passed exhaustive checks on all 256 ordered operator pairs.</li>
+<li>Keep cold first delivery, warm kernel, input conversion and final output in the comparison ledger. For instance, a 3.18 µs gather from ready indices and a 61.06 µs lookup from raw records answer different performance questions.</li>
+<li>Choose storage by the caller's output and reuse. Direct columns serve batches of records, local masks serve repeated independent updates, and a precomputed full table can serve many sufficiently large slices. Dense feature output and scalar summaries favor different implementations.</li>
+</ol>
+<p>The plan (archive file <code>PLAN.md</code>) states the decision question for each test. Only Test 1 replays the original benchmark inputs. Tests 2–5 are extensions on synthetic data or explicit operator tables. The private campus runner and labels, cross-column constraints, other machines and production request distributions remain unverified. The Linux replay used an archived implementation; the API and CLI extensions used the verified current public pin. All code changes were confined to scratch.</p>
+</section>
+<section id="study-4"><h2>Initial performance study</h2><p>Compiler and evaluator profiles, packed and grouped rows, mixed tiles and paired crossover measurements.</p><p><a download href="CM-Performance-Reproduction.zip">Download initial performance study (ZIP)</a></p><p><strong>Use the existing compiled object for stable rules. Specialize repeated outputs and padded projection before funding a compiler rewrite.</strong> Public main was verified at <code>7888cef269670475e100b23b176aaa36d20b87b1</code>. The findings below come from an isolated Linux run against that revision, except where explicitly labeled as published or modeled. All ratios are reference time divided by candidate time, calculated on matched inputs unless marked otherwise. <a href="https://github.com/Relative0/Correspondence_Matrices/tree/7888cef269670475e100b23b176aaa36d20b87b1">Public revision</a></p>
+<h3 id="ranked-opportunities">Ranked opportunities</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Priority and scope</th>
+<th>Measured result</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Existing public compiler, stable rule</td>
+<td>Over seven complete compile/query calls, keeping CompiledExpr was 4.39–5.90× as fast as recompiling. Whole-expression caching was 1.89–2.27× on equal rebuilt ASTs and 0.83–0.94× on a stream of single-rule edits.</td>
+<td>Let the owner of an immutable rule retain its handle. Select whole-expression caching only where exact repeats occur. Persistent subtree reuse did not consistently repay lookup cost. Compile study (archive file <code>compile/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td>2. Repeated complete outputs, application-layer prototype</td>
+<td>For four immutable settings on 16-variable equipment rules, a bounded cache of completed uint8 vectors, returning a fresh writable copy, beat prepared raw structural CSE by 2.16–2.27× over 16 queries and 17.79–18.56× over 256. Four retained outputs cost 256 KiB.</td>
+<td>This is the strongest repeat control. The cache was built on ordinary structural CSE. Integrating the idea into a CM API requires admission, invalidation, independent return values and bounded memory. Recomputing every time is appropriate when settings seldom recur. Raw totals and memory (archive file <code>ir/FINDINGS.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>3. Dense export, tested public CLI overlay</td>
+<td>With nine logical variables and legacy padding, matrix plus canonical vector delivery across eight queries was 2.15× faster (IQR 1.95–2.43). Padded projection alone was 9.51× faster. A separate four-live-input, 18-variable dense matrix dropped from 531,808 to 269,712 bytes of matrix-phase traced peak.</td>
+<td>Implement padded projection first. Direct writes into final dense storage have a memory case on noncontiguous expansions. Balanced 16-variable full-support delivery was slower for the combined overlay, paired ratio 0.90. Keep contiguous paths in the regression set. Ablations and allocations (archive file <code>dense/README.md</code>)</td>
+</tr>
+<tr class="even">
+<td>4. Existing packed word evaluator, fresh wide outputs</td>
+<td>At 16 variables, requesting words beat flat Python-int execution 1.46–1.77× warm for CM. At 18, 2.21–2.32×. Raw CSE also gained. In the 18-variable foldable case, words took longer to compile and deliver the first answer (ratio 0.91). At 12, both requests used bigint.</td>
+<td>Use the actual selected engine as a benchmark dimension. Word speedups depend on width, cold/warm mix, operations and the final conversion. Backend control (archive file <code>ir/backend/README.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>5. Group repeated rows, modeled relational operation</td>
+<td>Grouping won all five paired fixtures against the fastest ordinary median competitor in one of 48 settings. The winning case was 2,048×512, eight row patterns, 1/64 cell density, 256 active columns, Q=128. Median paired speedup was 1.61× over fused C packed rows.</td>
+<td>Prototype this operator only for an application that consumes row hits repeatedly. At Q=16 it lost by median. At Q=128 and density 1/2, fused packed rows still won. With independently generated patterns, grouping took 15.50 ms vs 5.17 ms for fused rows. Full sweep (archive file <code>rows/RESULTS.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A distinct computation on a real CM.</strong> The public builder produced an 8×8 item/category CM with row types A,B,A,C,B,A,C,A. A accepts categories 1 and 4, B accepts 0, C accepts none. Selecting columns 1 and 5 gives T,F,T,F,F,T,F,T. A dictionary evaluates three patterns and gathers eight output bits in row order. The bridge checked all 256 masks, two axis orders, six methods and 3,072 returned row vectors. The large timings start from an already explicit relation; their input construction and output differ from compiling an expression or exporting every cell. In the winning large case, grouping stored 2,560 bytes vs 131,072 packed, but its traced preparation peak was 447,227 vs 137,120 bytes. Bridge (archive file <code>results/dense/bridge.json</code>) · Method (archive file <code>rows/METHODS.md</code>)</p>
+<p><strong>Mixed tiles are a storage option.</strong> At 1/8 density the same adaptive 64-row representation used 6,148 bytes with clustered positives and 148,896 dispersed. Packed rows used 131,072 in both. The mixed layout lost on median in every one of 12 paired end-to-end cells against the fastest conventional control. Density by itself does not select the runtime winner. Block controls (archive file <code>rows/blocks/paired.csv</code>)</p>
+<h3 id="what-dominates-today">What dominates today</h3>
+<p>The bottleneck moves with the requested output. In a profiled 8-variable factored call, output-budget estimation took 26.6% of public warm time inclusive. In the 16-variable foldable prepared call, packed execution took 82.1% self time and final unpack took 12.9% inclusive. Compiling that rule spent 27.7% inclusive in graph admission, 15.1% in sharing analysis and 14.7% in structural digest computation. These are single-wiring profiles; nested cumulative times must not be summed. Source-level CSE, interned nodes, share-aware flattening, axis-plan caches, bound schedules, word scratch reuse and last-use release already exist. Profiles and crossovers (archive file <code>ir/FINDINGS.md</code>) · Implementation trace (archive file <code>STACK.md</code>)</p>
+<p>When recomputation was required, prepared CM recovered its higher compilation cost relative to prepared structural CSE by Q=256 in <strong>2 of 12</strong> width/family cells. On a deliberately foldable 16-variable rule, the ratio was 0.28 at Q=1, 0.65 at Q=16, 0.99 at Q=64 and 1.17 at Q=256. A small kernel advantage is insufficient evidence for changing the default compiler. In the separate published V3 comparison, 216 formulas yielded bare CM/CSE runtime 0.891 and public wrapper/CSE 3.094 over warm packed support outputs; no stock CLI wall-time ratio can be inferred from those numbers. The applied page also reports a tailored column-local mask beating retained CM by 44.89× on four tiny fixtures. Local paired trials (archive file <code>ir/paired.csv</code>) · Published results, intervals and boundaries (archive file <code>LEDGER.md</code>)</p>
+<h3 id="first-three-implementation-items">First three implementation items</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Owner</th>
+<th>Work and likely files</th>
+<th>Acceptance gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Runtime / application integration</td>
+<td>Retain compile_expr outputs at the owning caller. Add an opt-in bounded repeated-context adapter comparing retained prepared plans and complete-result reuse. Entry points in cm_ir.py, bitset_backend.py and cmbench/backends/bitset_engine.py; regressions in tests/test_prepared_flat_evaluation.py and tests/test_cm_no_reinflate.py.</td>
+<td>Match stock full/reduced output, basis, current budget/status and diagnostics. Key on immutable expression, ordered axes, presence and value of bindings, engine and output contract. Re-admit changed policies. Test caller mutations, edits, churn, eviction, concurrent calls and cache-byte limits. Measure miss cost, retained bytes and full Q sweep against ordinary CSE with copied results.</td>
+</tr>
+<tr class="even">
+<td>Dense representation / lowering</td>
+<td>Implement the padded bool-array projection fast path in cm_bench.py. Evaluate the independent final-destination change at the two exits of cm_ir.materialize_cm. Use dense/candidate.patch and its ablation arms as review inputs.</td>
+<td>Keep the stock path for unsupported shapes/types. Check padding, constants, basis permutations, independent writable ownership, refusal/diagnostics, and canonical balanced regressions. Rerun real CLI on a second host; ship either change on its own merit.</td>
+</tr>
+<tr class="odd">
+<td>Compiler / benchmark owner</td>
+<td>Add outer, like-for-like timing to cm_bench.py and cmbench/phase_timing.py. Include existing reuse modes, matched CSE+flatten / flat / words, complete output conversion and a stable-edit stream. Profile sharing, digest, graph validation and mask conversion before consolidating passes.</td>
+<td>Preserve graph-admission precedence, fingerprints, sharing and output budgets. Require byte parity, representative wins after prep and repeatability on another CPU. Record old and new peak memory and cold regressions. Advance fused word codegen or a new IR pass only if a remaining measured cost justifies it.</td>
+</tr>
+</tbody>
+</table>
+<p>Sparse/blocked layouts, factorized query operators, decision diagrams, fused code generation, incremental edits, and parallel execution have different return contracts and preparation costs. The stack notes explain where each could pay off. This run supplies no native-counter, GPU, multicore scaling or private-application evidence. The campus packet, labels and runner described by the publication were unavailable. Existing benchmark CSVs have different timer boundaries; all new comparisons state their own. The Linux VM had appreciable same-input jitter, so near-ties remain open. Reproduction and data index (archive file <code>README.md</code>) · Primary sources and published evidence (archive file <code>LEDGER.md</code>)</p>
+</section></main></html>

@@ -924,6 +924,7 @@ footer p { max-width: none; }
       <div>
         <h3>Correspondence Matrices runs</h3>
         <ul>
+          <li><a href="#cm-performance">CM performance studies and held-out validation</a></li>
           <li><a href="#cm-reuse-and-column-masks">Repeated exact queries</a> — On four tiny coupled fixtures, the tailored column mask ran 44.89× as fast as retained CM and 192.01× as fast as incremental Z3. Retained CM ran 4.03× as fast as Z3.</li>
           <li><a href="#evidence-audit">Campus evidence audit</a> — CM-IR and plain Python agreed on 12,720 development rule decisions. Python was faster.</li>
           <li><a href="#equivalence-pilot">Exact equivalence</a> — CM and Z3 each scored 100/100 on generated pairs and found valid counterexamples for all 60 inequivalent pairs. Sampling scored 69/100.</li>
@@ -955,13 +956,21 @@ footer p { max-width: none; }
     <p><a href="#sources">Sources and versions</a></p>
   </header>
 
+  <section class="sec" aria-labelledby="cm-performance">
+    <h2 id="cm-performance">What improved in the CM performance studies?</h2>
+    <p>For 32 pairs of half-true 512 × 512 arrays, directional summaries ran 6.90× as fast as stock, while returning every cell gave a 1.57× speedup. Summary allocations fell from 1.57 MB to 0.26 MB. Nested list conversion could erase the gain. The corrected partial-context reporter counts incomplete verification separately and excludes those decision-diagram timings. Both fixes together passed 98 tests.</p>
+    <p>On 72 frozen formulas (120 rows), historical bare CM time divided by structural CSE time was 0.9010. The audited replay measured 0.8755 warm, 3.031 through the warm public wrapper, and 2.314 for bare preparation plus first delivery. These equal-formula ratios describe the archived implementation.</p>
+    <p>Compact admission reuse met all 5,376 semantic checks but delivered 1.019× on mixed requests, below the 1.10× threshold. Automatic record routing came within 10% of the fastest method in 45 of 96 held-out cases against a target of 87. Both policies remain experimental. The studies used synthetic workloads on one Linux EPYC host.</p>
+    <p><a href="results/2026-12-29/cm-performance/index.html">Read all five studies, including negative results, workload definitions, raw data and reproduction downloads.</a></p>
+  </section>
+
   <section class="sec" aria-labelledby="cm-reuse-and-column-masks">
     <h2 id="cm-reuse-and-column-masks" tabindex="-1">Which exact method is fastest as observations arrive?</h2>
     <details class="study-benefit">
       <summary>CM reused earlier work and returned full witnesses. The column mask kept the same answers at lower cost.</summary>
       <p>Each observation fixed one more cell. Keeping the compiled CM expressions saved a rebuild at every step, a <strong>2.11× speedup on independent cells</strong> and <strong>2.32× on coupled cells</strong>. Keeping the matrix itself let CM select the slice consistent with the new evidence and read off a full assignment for each possible answer. On the four coupled fixtures, retained CM ran <strong>4.03× as fast as incremental Z3</strong> in the follow-up.</p>
       <p><strong>Coupled Boolean cells.</strong> A mask tailored to independent columns was fastest in all 20 paired streams across four small synthetic fixtures. Its median paired speedups were <strong>44.89× over retained CM</strong> and <strong>192.01× over incremental Z3</strong>. The mask kept the eight possible assignments for each column and combined feasible choices into a full witness, so it preserved the same three verdicts and could explain each possible outcome.</p>
-      <p>Each ratio compares total times for the same fixture and repetition, including setup, updates, queries and construction of full witnesses. An independent enumerator checked the exact outcomes, and a separate validator checked the witnesses. The mask relied on every constraint staying inside a column. Larger workloads and links between columns remain untested.</p>
+      <p>Each ratio compares total times for the same fixture and repetition, including setup, updates, queries and construction of full witnesses. An independent enumerator checked the exact outcomes, and a separate validator checked the witnesses. The mask relied on every constraint staying inside a column. A <a href="results/2026-12-29/cm-performance/index.html#study-3">larger independent-column experiment</a> extended this to 1,024 columns and measured a 12.57× paired mask advantage over retained CM at 64 changes per tick. Cross-column constraints remain outside these measurements.</p>
       <p><strong>Initial reuse study.</strong> In the initial comparison, the retained CM backend ran 4.01× as fast as incremental Z3 on the coupled fixtures. On independent cells, a plain scan ran 16.87× as fast as retained CM. Each fixture had 6 or 12 cells, and dense CM materialization can grow exponentially. <a href="https://github.com/Relative0/Correspondence_Matrices/blob/a22f48dd54ff2a9fdd3edef2d20002303b634d98/cm_ir.py">Pinned CM-IR compiler and matrix materializer</a> · <a href="https://github.com/Z3Prover/z3/releases/tag/z3-4.13.3">Z3 4.13.3 release</a>.</p>
     </details>
   </section>
