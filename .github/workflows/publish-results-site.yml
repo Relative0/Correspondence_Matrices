@@ -24,6 +24,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check Atlas registry, source inventory and generated pages
+        shell: bash
+        run: |
+          atlas_pin=$(python3 -c 'import json; print(json.load(open("atlas/edition.json"))["revision"])')
+          [[ "$atlas_pin" =~ ^[a-f0-9]{40}$ ]]
+          git cat-file -e "${atlas_pin}^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$atlas_pin"
+          python3 -B atlas/inventory.py --check
+          python3 -B atlas/build.py --check
+
       - name: Prepare current results site
         shell: bash
         run: |
