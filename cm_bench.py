@@ -42,6 +42,7 @@ from cmbench.context import BenchmarkRunContext, make_context
 from cmbench.output_budget import OutputBudget, OutputBudgetExceeded, OutputStatus
 from cmbench.phase_timing import PhaseRecorder, SCHEMA as FAMILY_TIMING_SCHEMA, active_recorder, phase_call, timed_phase
 from cmbench.backends.robdd_dd import (
+    _declare_dd_vars,
     _dd_cudd_available,
     _empty_robdd_dd_result,
     _empty_robdd_equiv_result,
@@ -529,6 +530,7 @@ def _robdd_partial_context_workload(
         "partial_robdd_nodes_base": None,
         "partial_robdd_restricted_nodes_median": None,
         "partial_robdd_ok_rate": None,
+        "partial_robdd_checked_contexts": 0,
         "partial_robdd_status": "unavailable",
         "partial_robdd_error": error,
         "partial_robdd_extract_total_s": None,
@@ -614,6 +616,7 @@ def _robdd_partial_context_workload(
             "partial_robdd_nodes_base": base_nodes,
             "partial_robdd_restricted_nodes_median": _median_or_none(restricted_nodes),
             "partial_robdd_ok_rate": _ok_rate(oks),
+            "partial_robdd_checked_contexts": sum(ok is not None for ok in oks),
             "partial_robdd_status": "ok",
             "partial_robdd_error": None,
             "partial_robdd_extract_total_s": extract_total,
@@ -785,6 +788,7 @@ def time_partial_context_workload(
     else:
         skipped = skipped_partial_backend("partial_robdd", reason="disabled")
         skipped["partial_robdd_backend"] = str(config.robdd_dd_backend)
+        skipped["partial_robdd_checked_contexts"] = 0
         row.update(skipped)
     ratio = _ratio_or_none(row.get("partial_cm_cache_total_s"), row.get("partial_cm_no_cache_total_s"))
     row["speedup_cm_cache_vs_cm_no_cache"] = (1.0 / ratio) if ratio and ratio > 0 else None
@@ -912,9 +916,32 @@ def run_partial_context_bench(
     agg_spec: Dict[str, Any] = {f"{c}_median": (c, safe_median) for c in median_cols if c in df.columns}
     if "partial_robdd_backend" in df.columns:
         agg_spec["partial_robdd_backend"] = ("partial_robdd_backend", safe_first)
+    if df.empty:
+        return df, pd.DataFrame()
+    raw = df
+    df = df.copy()
+    status = df["partial_robdd_status"]
+    rate = df["partial_robdd_ok_rate"]
+    complete = df["partial_robdd_checked_contexts"].eq(df["partial_context_count"])
+    passed = status.eq("ok") & rate.eq(1) & complete
+    for col in median_cols:
+        if col.startswith("partial_robdd_") or col == "ratio_cm_cache_over_robdd_restrict":
+            if col in df and col != "partial_robdd_ok_rate":
+                df.loc[~passed, col] = float("nan")
+    df["dd_passed"] = passed
+    df["dd_skipped"] = status.isin(["unavailable", "disabled"])
+    # A partial set of successful checks cannot verify an entire trial.
+    df["dd_unverified"] = status.eq("ok") & (rate.isna() | (rate.eq(1) & ~complete))
+    df["dd_failed"] = ~(passed | df["dd_skipped"] | df["dd_unverified"])
+    # Report the unweighted mean among trials with a correctness observation.
+    df["dd_observed_rate"] = rate.where(status.eq("ok"))
+    agg_spec["partial_robdd_ok_rate_mean"] = ("dd_observed_rate", "mean")
+    agg_spec["dd_checked_contexts"] = ("partial_robdd_checked_contexts", "sum")
+    for col in ("dd_passed", "dd_skipped", "dd_unverified", "dd_failed"):
+        agg_spec[col] = (col, "sum")
     agg_spec["trials"] = ("trial", "count")
     df_agg = df.groupby(group_cols).agg(**agg_spec).reset_index() if rows else pd.DataFrame()
-    return df, df_agg
+    return raw, df_agg
 
 
 def print_partial_context_summary_table(df_agg):
@@ -5150,6 +5177,12 @@ def main():
         agg_cat = pd.concat(agg_all, ignore_index=True) if len(agg_all) > 1 else agg_all[0]
         write_html_report(config.html, agg_cat, depths, sizes, config.trials)
     _ctx.close_trace()
+    if bench_partial_contexts:
+        count_columns = ["dd_passed", "dd_skipped", "dd_unverified", "dd_failed"]
+        counts = pd.concat([frame.reindex(columns=count_columns) for frame in agg_all]).sum()
+        print(counts.to_string())
+        if counts["dd_failed"]:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

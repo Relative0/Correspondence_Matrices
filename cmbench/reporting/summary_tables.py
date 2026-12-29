@@ -16,6 +16,12 @@ def print_partial_context_summary_table(df_agg) -> None:
         "partial_robdd_total_s_median",
         "speedup_cm_cache_vs_cm_no_cache_median",
         "ratio_cm_cache_over_robdd_restrict_median",
+        "max_depth",
+        "dd_passed",
+        "dd_skipped",
+        "dd_unverified",
+        "dd_failed",
+        "partial_robdd_ok_rate_mean",
         "trials",
     ]
     present = [c for c in cols if c in df_agg.columns]
