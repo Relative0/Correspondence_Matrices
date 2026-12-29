@@ -1,0 +1,947 @@
+{
+  "nodes": [
+    {
+      "id": "packed-scalar-queries",
+      "title": "Packed count and existence queries",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "IndependentCountPlan"
+      ],
+      "terms": [
+        "count",
+        "exists",
+        "partial assignment",
+        "scalar output",
+        "Boolean query"
+      ],
+      "claims": [
+        {
+          "text": "Call count() to get the number of satisfying assignments in the declared basis, or exists() to get a Boolean. Fixed values constrain both queries. Neither call returns the underlying truth vector.",
+          "sources": [
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Choice of scalar or stream endpoint",
+              "lines": [
+                3,
+                6
+              ]
+            },
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Count and existence example",
+              "lines": [
+                8,
+                20
+              ]
+            },
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Fixed axes, return types and width guard",
+              "lines": [
+                60,
+                70
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packed-stream",
+      "title": "Ordered packed output stream",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "PackedStreamPlan"
+      ],
+      "terms": [
+        "packed output",
+        "byte order",
+        "iter_chunks",
+        "basis",
+        "chunk",
+        "bit offset",
+        "little endian"
+      ],
+      "claims": [
+        {
+          "text": "The ordered stream delivers the complete residual truth vector in chunks. Bit k represents assignment row k. The first free variable is the most significant axis. Each chunk gives a bit offset and a valid-bit count with little-endian bytes.",
+          "sources": [
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Basis, byte order, bit offsets and budget",
+              "lines": [
+                78,
+                89
+              ]
+            }
+          ]
+        },
+        {
+          "text": "The caller must set a budget large enough for the full bit count. Smaller chunks limit the working allocation while keeping the same total number of output bits.",
+          "sources": [
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Basis, byte order, bit offsets and budget",
+              "lines": [
+                78,
+                89
+              ]
+            },
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Ordering and working-allocation boundary",
+              "lines": [
+                92,
+                99
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packed-query-example",
+      "title": "Read the packed-query example",
+      "type": "Teaching material",
+      "group": "Implementation",
+      "aliases": [
+        "packed API example"
+      ],
+      "terms": [
+        "Python",
+        "worked example",
+        "OR",
+        "AND",
+        "XOR",
+        "consumer",
+        "count",
+        "exists"
+      ],
+      "claims": [
+        {
+          "text": "The example uses (x0 OR x1) AND (x2 XOR x3) with a declared basis of 24 variables. It checks counts before and after fixing two inputs, then asks whether any assignment remains when x2 and x3 are both true.",
+          "sources": [
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Count and existence example",
+              "lines": [
+                8,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Run the count block through its three assertions from the repository root. To run the streaming block too, define a consumer that accepts an offset, a bit count and bytes. The example closes the iterator and clears the cache.",
+          "sources": [
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Count and existence example",
+              "lines": [
+                8,
+                20
+              ]
+            },
+            {
+              "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+              "label": "Stream loop and caller-provided consumer",
+              "lines": [
+                22,
+                36
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-variable-layout",
+      "title": "Four-variable truth layout",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "ex-truth-layout-4"
+      ],
+      "terms": [
+        "assignment",
+        "matrix shape",
+        "axis ordering",
+        "4 × 4",
+        "teaching fixture",
+        "truth vector"
+      ],
+      "claims": [
+        {
+          "text": "For (A AND B) XOR (C OR D), the teaching fixture places A and B on the row axis and C and D on the column axis, most significant bit first. Four row assignments and four column assignments give 16 cells. The fixture is marked conceptual.",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+              "label": "Four-variable example, axis split and ordering",
+              "lines": [
+                3,
+                10
+              ]
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "label": "Entry count of an explicit Boolean function",
+              "lines": [
+                1117,
+                1121
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historical-live-output",
+      "title": "Historical reduced-output robustness study",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "large-n robustness"
+      ],
+      "terms": [
+        "32 variables",
+        "live variables",
+        "no reinflate",
+        "materialization cap",
+        "stress fixture",
+        "sampled correctness"
+      ],
+      "claims": [
+        {
+          "text": "In the five-seed ordinary workload, the n=32 median live output widths by seed ranged from 3 to 8 variables, with a median of 5 across seeds. The runs skipped full dense CM materialization. The bounded stress workloads retained 16 variables at n=32, the configured cap in this study.",
+          "sources": [
+            {
+              "path": "CM_final_robustness_report.md",
+              "label": "Five-seed ordinary cohort and output-width table",
+              "lines": [
+                24,
+                36
+              ]
+            },
+            {
+              "path": "CM_final_robustness_report.md",
+              "label": "Three bounded stress workloads and live-output cap",
+              "lines": [
+                38,
+                53
+              ]
+            },
+            {
+              "path": "paper_stress_summary.csv",
+              "label": "Bounded anti-reduction summary",
+              "lines": [
+                17,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "text": "A separate correctness panel checked 1,000 assignments per seed and size, with three seeds and four sizes. It reports zero sampled mismatches. This checks the sampled assignments and leaves the rest of each truth table unenumerated.",
+          "sources": [
+            {
+              "path": "CM_final_robustness_report.md",
+              "label": "Sample panel and projection method",
+              "lines": [
+                55,
+                67
+              ]
+            },
+            {
+              "path": "paper_sampled_correctness_summary.csv",
+              "label": "Twelve sample-check rows and schema",
+              "lines": [
+                1,
+                13
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robustness-tables",
+      "title": "Robustness trial and summary tables",
+      "type": "Evidence archive",
+      "group": "Evidence",
+      "aliases": [
+        "early robustness CSVs"
+      ],
+      "terms": [
+        "seed 123",
+        "raw rows",
+        "per-seed medians",
+        "stress controls",
+        "correctness panel"
+      ],
+      "claims": [
+        {
+          "text": "For seed 123 at n=32 the three ordinary trial rows record 3, 7 and 5 reduced live variables. The corresponding summary row records the median, 5. At the same nominal width the three bounded anti-reduction trials each retain 16.",
+          "sources": [
+            {
+              "path": "paper_robustness_seed_123_raw.csv",
+              "label": "Raw n=32 trials for seed 123",
+              "lines": [
+                14,
+                16
+              ]
+            },
+            {
+              "path": "paper_robustness_summary.csv",
+              "label": "Ordinary summary columns and seed 123 medians",
+              "lines": [
+                1,
+                6
+              ]
+            },
+            {
+              "path": "paper_stress_anti_reduction_raw.csv",
+              "label": "Raw bounded anti-reduction n=32 trials",
+              "lines": [
+                14,
+                16
+              ]
+            },
+            {
+              "path": "paper_stress_summary.csv",
+              "label": "Bounded anti-reduction summary",
+              "lines": [
+                17,
+                21
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-cm-builder",
+      "title": "Dense NumPy CM builder",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "compile_expr_to_cm"
+      ],
+      "terms": [
+        "array",
+        "row variables",
+        "column variables",
+        "materialization",
+        "NumPy ndarray"
+      ],
+      "claims": [
+        {
+          "text": "Given an expression, row and column variable lists and fixed inputs, compile_expr_to_cm builds the CM IR and materializes a NumPy array. It passes the requested output budget into materialization.",
+          "sources": [
+            {
+              "path": "cm_build.py",
+              "lines": [
+                26,
+                54
+              ],
+              "label": "compile_expr_to_cm and materialize_cm"
+            }
+          ]
+        },
+        {
+          "text": "For one assignment the array reader constructs the row and column indices in the supplied variable order and reads their intersection.",
+          "sources": [
+            {
+              "path": "cm_build.py",
+              "lines": [
+                57,
+                66
+              ],
+              "label": "Dense array lookup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reusable-cm-ir",
+      "title": "Reusable compiled CM expression",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "compile_expr",
+        "evaluate_compiled"
+      ],
+      "terms": [
+        "CM IR",
+        "intermediate representation",
+        "persistent cache",
+        "hybrid_no_reinflate"
+      ],
+      "claims": [
+        {
+          "text": "compile_expr returns a compiled expression holding the CM IR node. evaluate_compiled accepts that object, the declared variables and any fixed inputs. Its supported public mode is hybrid_no_reinflate, with explicit reduced-output and budget options.",
+          "sources": [
+            {
+              "path": "cm_ir.py",
+              "lines": [
+                1564,
+                1579
+              ],
+              "label": "Reusable expression compilation"
+            },
+            {
+              "path": "cm_ir.py",
+              "lines": [
+                1582,
+                1615
+              ],
+              "label": "Compiled evaluation modes and output controls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structural-cse-flat",
+      "title": "Flattened structural CSE baseline",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "CSE-flat",
+        "common subexpression elimination"
+      ],
+      "terms": [
+        "CSE",
+        "same-opcode chain",
+        "reference baseline",
+        "syntactic sharing"
+      ],
+      "claims": [
+        {
+          "text": "The reference compiler shares repeated expression structure. With flattening enabled it combines associative instruction chains through children that have one consumer. The corresponding evaluator returns a packed result for the same basis.",
+          "sources": [
+            {
+              "path": "bitset_backend.py",
+              "lines": [
+                616,
+                629
+              ],
+              "label": "Structural CSE and sharing-aware flattening"
+            },
+            {
+              "path": "bitset_backend.py",
+              "lines": [
+                724,
+                735
+              ],
+              "label": "Bit-identical packed CSE endpoint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "word-vector-engine",
+      "title": "Packed 64-bit word evaluator",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "uint64 word engine"
+      ],
+      "terms": [
+        "NumPy words",
+        "bigint",
+        "flat engine",
+        "64 bit",
+        "packed output"
+      ],
+      "claims": [
+        {
+          "text": "The word backend executes a flat program over vectors of 64-bit words. With fewer than six live variables its public entry points use the big-integer flat kernel and preserve packed bit ordering.",
+          "sources": [
+            {
+              "path": "bitset_backend.py",
+              "lines": [
+                818,
+                826
+              ],
+              "label": "NumPy uint64 and small-width fallback"
+            },
+            {
+              "path": "bitset_backend.py",
+              "lines": [
+                724,
+                735
+              ],
+              "label": "Bit-identical packed CSE endpoint"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optional-numba",
+      "title": "Optional Numba evaluator",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "eval_expr_numba"
+      ],
+      "terms": [
+        "optional dependency",
+        "native",
+        "JIT",
+        "postorder",
+        "array"
+      ],
+      "claims": [
+        {
+          "text": "This backend encodes a Boolean expression as a postorder stack program for a Numba-compiled evaluator. It records unavailable Numba separately and provides a tiny input for JIT warm-up.",
+          "sources": [
+            {
+              "path": "numba_backend.py",
+              "lines": [
+                9,
+                28
+              ],
+              "label": "Optional JIT import and opcode vocabulary"
+            },
+            {
+              "path": "numba_backend.py",
+              "lines": [
+                90,
+                100
+              ],
+              "label": "Compiled evaluator"
+            },
+            {
+              "path": "numba_backend.py",
+              "lines": [
+                129,
+                152
+              ],
+              "label": "Unavailable path and warm-up"
+            }
+          ]
+        },
+        {
+          "text": "The October packed-crossover study reports that Numba was absent. It provides no native timing for this comparison.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-10-14/packed-crossover/summary.json",
+              "lines": [
+                592,
+                597
+              ],
+              "label": "Optional native route unavailable in crossover",
+              "live": "results/2026-10-14/packed-crossover/summary.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symmetric-confirmation",
+      "title": "September symmetric-wrapper confirmation",
+      "type": "Reproduced experiment",
+      "group": "Experiments",
+      "aliases": [
+        "B2/B4 symmetric follow-up"
+      ],
+      "terms": [
+        "wrapper time",
+        "kernel time",
+        "two hosts",
+        "B2",
+        "B4",
+        "216 formulas",
+        "protocol"
+      ],
+      "claims": [
+        {
+          "text": "At source revision 63285d2, each accepted B2/B4 repetition returned the frozen packed outputs on 264 rows from 216 formulas. Windows ran three repetitions and Linux one. Each repetition used 208 flat-engine and 56 word-engine rows.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-PROTOCOL.md",
+              "lines": [
+                17,
+                23
+              ],
+              "label": "B2/B4 schedule, output checks and engines",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-PROTOCOL.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+              "lines": [
+                5,
+                15
+              ],
+              "label": "Measured revision and kernel versus wrapper",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+            }
+          ]
+        },
+        {
+          "text": "Bare CM time divided by CSE-flat time was 0.9075 on Windows and 0.9098 on Linux. Charging the whole wrapper call changed those ratios to 3.8786 and 3.6618. The Windows figure is a three-run geometric mean. Each comparison stays within host.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+              "lines": [
+                17,
+                27
+              ],
+              "label": "Same-host ratios and absolute times",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-inference.csv",
+              "lines": [
+                1,
+                3
+              ],
+              "label": "Linux formula-weighted bare and wrapper ratios",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-inference.csv"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-raw.csv",
+              "lines": [
+                1,
+                3
+              ],
+              "label": "Linux raw packed-output and timing rows",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-raw.csv"
+            }
+          ]
+        },
+        {
+          "text": "Corrected-E3 was a separate schedule. Its estimated CSE-flat break-even ranged from 115 to 195 calls on Windows and reached 346 calls on Linux. Small differences in per-call timings make those estimates machine-specific.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+              "lines": [
+                29,
+                40
+              ],
+              "label": "Corrected-E3 scope and crossover limits",
+              "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "packed-query-example",
+      "to": "packed-scalar-queries",
+      "type": "uses",
+      "claim": "The example prepares one count plan, calls count with and without fixed inputs, and checks existence under a fixed assignment.",
+      "sources": [
+        {
+          "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+          "label": "Count and existence example",
+          "lines": [
+            8,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "from": "packed-query-example",
+      "to": "packed-stream",
+      "type": "uses",
+      "claim": "The second part of the example iterates an ordered stream and passes each chunk to the consumer.",
+      "sources": [
+        {
+          "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+          "label": "Iteration, delivery and cleanup",
+          "lines": [
+            22,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "from": "packed-stream",
+      "to": "explicit-relation-size",
+      "type": "illustrates",
+      "claim": "Chunking preserves the full bit count of a requested vector. The budget must cover all of the remaining assignments.",
+      "sources": [
+        {
+          "path": "docs/research/CM_PACKED_QUERY_APIS_2026_09_11.md",
+          "label": "Basis, byte order, bit offsets and budget",
+          "lines": [
+            78,
+            89
+          ]
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "label": "Entry count of an explicit Boolean function",
+          "lines": [
+            1117,
+            1121
+          ]
+        }
+      ]
+    },
+    {
+      "from": "four-variable-layout",
+      "to": "compiler-artifacts",
+      "type": "illustrates",
+      "claim": "The fixture gives an explicit relation and a packed truth-vector view of the same four-variable function.",
+      "sources": [
+        {
+          "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+          "label": "Four-variable example, axis split and ordering",
+          "lines": [
+            3,
+            10
+          ]
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "label": "Artifact table, explicit relation output",
+          "lines": [
+            805,
+            813
+          ]
+        }
+      ]
+    },
+    {
+      "from": "robustness-tables",
+      "to": "historical-live-output",
+      "type": "documents",
+      "claim": "These CSVs contain the underlying ordinary and stress trials and per-seed or per-style summaries used in the report.",
+      "sources": [
+        {
+          "path": "paper_robustness_seed_123_raw.csv",
+          "label": "Raw n=32 trials for seed 123",
+          "lines": [
+            14,
+            16
+          ]
+        },
+        {
+          "path": "paper_robustness_summary.csv",
+          "label": "Ordinary summary columns and seed 123 medians",
+          "lines": [
+            1,
+            6
+          ]
+        },
+        {
+          "path": "paper_stress_anti_reduction_raw.csv",
+          "label": "Raw bounded anti-reduction n=32 trials",
+          "lines": [
+            14,
+            16
+          ]
+        },
+        {
+          "path": "paper_stress_summary.csv",
+          "label": "Bounded anti-reduction summary",
+          "lines": [
+            17,
+            21
+          ]
+        },
+        {
+          "path": "CM_final_robustness_report.md",
+          "label": "Paper runner and named summary tables",
+          "lines": [
+            69,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "from": "historical-live-output",
+      "to": "explicit-relation-size",
+      "type": "illustrates",
+      "claim": "The report ties the materialization guard to the number of reduced output variables. Its ordinary n=32 cases retained fewer output axes than the stressed cases.",
+      "sources": [
+        {
+          "path": "CM_final_robustness_report.md",
+          "label": "Five-seed ordinary cohort and output-width table",
+          "lines": [
+            24,
+            36
+          ]
+        },
+        {
+          "path": "CM_final_robustness_report.md",
+          "label": "Three bounded stress workloads and live-output cap",
+          "lines": [
+            38,
+            53
+          ]
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "label": "Entry count of an explicit Boolean function",
+          "lines": [
+            1117,
+            1121
+          ]
+        }
+      ]
+    },
+    {
+      "from": "dense-cm-builder",
+      "to": "compiler-artifacts",
+      "type": "implements",
+      "claim": "The dense-output builder returns the explicit array among the manuscript’s five artifacts.",
+      "sources": [
+        {
+          "path": "cm_build.py",
+          "lines": [
+            26,
+            54
+          ],
+          "label": "compile_expr_to_cm and materialize_cm"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            805,
+            813
+          ],
+          "label": "Explicit CM artifact"
+        }
+      ]
+    },
+    {
+      "from": "reusable-cm-ir",
+      "to": "compiler-artifacts",
+      "type": "implements",
+      "claim": "The public compile API creates the expression graph identified as CM IR in the compiler artifact table.",
+      "sources": [
+        {
+          "path": "cm_ir.py",
+          "lines": [
+            1564,
+            1579
+          ],
+          "label": "Reusable expression compilation"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            797,
+            804
+          ],
+          "label": "IR and flat program"
+        }
+      ]
+    },
+    {
+      "from": "word-vector-engine",
+      "to": "structural-cse-flat",
+      "type": "uses",
+      "claim": "With flattening requested, the packed words evaluator uses the flattened structural-CSE program. It chooses the packed executor according to the number of live variables.",
+      "sources": [
+        {
+          "path": "bitset_backend.py",
+          "lines": [
+            724,
+            744
+          ],
+          "label": "Words path for the CSE program"
+        }
+      ]
+    },
+    {
+      "from": "symmetric-confirmation",
+      "to": "structural-cse-flat",
+      "type": "uses",
+      "claim": "The published kernel and wrapper ratios use the flattened structural CSE evaluator as their denominator.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+          "lines": [
+            17,
+            27
+          ],
+          "label": "Same-host ratios and absolute times",
+          "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-inference.csv",
+          "lines": [
+            1,
+            3
+          ],
+          "label": "Linux formula-weighted bare and wrapper ratios",
+          "live": "results/2026-09-16/cm-post-integration-confirmation/linux-symmetric-inference.csv"
+        }
+      ]
+    },
+    {
+      "from": "symmetric-confirmation",
+      "to": "word-vector-engine",
+      "type": "uses",
+      "claim": "Each accepted B2/B4 repetition recorded 56 word-engine rows in addition to its 208 flat-engine rows.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-PROTOCOL.md",
+          "lines": [
+            17,
+            23
+          ],
+          "label": "B2/B4 schedule, output checks and engines",
+          "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-PROTOCOL.md"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+          "lines": [
+            5,
+            15
+          ],
+          "label": "Measured revision and kernel versus wrapper",
+          "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+        }
+      ]
+    },
+    {
+      "from": "packed-crossover",
+      "to": "optional-numba",
+      "type": "qualifies",
+      "claim": "The October study identifies the unmeasured native route and its missing optional dependency.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-10-14/packed-crossover/summary.json",
+          "lines": [
+            592,
+            597
+          ],
+          "label": "Optional native route unavailable in crossover",
+          "live": "results/2026-10-14/packed-crossover/summary.json"
+        }
+      ]
+    },
+    {
+      "from": "timing-boundaries",
+      "to": "symmetric-confirmation",
+      "type": "illustrates with",
+      "claim": "This study reports different same-host ratios for the bare evaluator and the whole wrapper call.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md",
+          "lines": [
+            17,
+            27
+          ],
+          "label": "Same-host ratios and absolute times",
+          "live": "results/2026-09-16/cm-post-integration-confirmation/PUBLIC-REPORT.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1294 @@
+{
+  "nodes": [
+    {
+      "id": "correspondence-matrix",
+      "title": "Correspondence matrix",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "CM",
+        "numeric CM",
+        "[Θ]"
+      ],
+      "terms": [
+        "binary connective",
+        "truth table",
+        "Boolean operator",
+        "true-first",
+        "row",
+        "column"
+      ],
+      "claims": [
+        {
+          "text": "A binary connective has four possible input pairs. Its correspondence matrix places the four output bits on two axes, with the left input on rows, the right input on columns and true first on each axis.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                182,
+                209
+              ],
+              "label": "States, axes and operator entries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cm-selection",
+      "title": "Selecting one truth value",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "CM selection",
+        "Boolean contraction"
+      ],
+      "terms": [
+        "one-hot",
+        "bra",
+        "ket",
+        "XOR–AND",
+        "lookup",
+        "proposition"
+      ],
+      "claims": [
+        {
+          "text": "The one-hot encodings of the two inputs leave a single term in the XOR of four AND products. Its value is the entry at the selected row and column.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                215,
+                245
+              ],
+              "label": "CM selection proposition and proof"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operator-token",
+      "title": "Four-bit operator token",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "CM token",
+        "cm_token_value"
+      ],
+      "terms": [
+        "lookup table",
+        "binary connective",
+        "packed token",
+        "AND",
+        "LUT"
+      ],
+      "claims": [
+        {
+          "text": "The Python token stores four entries in one integer. For AND the word is 1000 in binary. The shared lookup accepts a row bit and a column bit and returns the selected bit.",
+          "sources": [
+            {
+              "path": "cm_token.py",
+              "lines": [
+                4,
+                10
+              ],
+              "label": "Four-bit layout and AND example"
+            },
+            {
+              "path": "cm_token.py",
+              "lines": [
+                42,
+                54
+              ],
+              "label": "cm_token_value shared lookup"
+            }
+          ]
+        },
+        {
+          "text": "The manuscript distinguishes that four-bit object from a full truth-relation array indexed by many variables.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                789,
+                808
+              ],
+              "label": "Compiler artifacts and their output layout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula-valued-lm",
+      "title": "Formula-valued logical matrix",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "LM",
+        "symbolic LM"
+      ],
+      "terms": [
+        "formula",
+        "polarity",
+        "valuation",
+        "symbolic lift"
+      ],
+      "claims": [
+        {
+          "text": "Each of the four cells is itself a formula. Setting both distinguished variables true gives the numeric CM. Other truth assignments permute the rows or columns.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                645,
+                660
+              ],
+              "label": "Four formula-valued cells"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                662,
+                678
+              ],
+              "label": "Positive and general valuation"
+            }
+          ]
+        },
+        {
+          "text": "The September manuscript treats the symbolic LM outside its timed compiler path.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/DRAFT_STATUS.md",
+              "lines": [
+                25,
+                29
+              ],
+              "label": "Evaluation scope of the symbolic LM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logical-pairing",
+      "title": "Valuation and logical pairing",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "LM pairing",
+        "valuation commutation"
+      ],
+      "terms": [
+        "Boolean algebra",
+        "formula",
+        "measurement",
+        "equivalence"
+      ],
+      "claims": [
+        {
+          "text": "Pairing two formulas through an LM gives a formula. Evaluating it under a Boolean valuation gives the same bit as evaluating the operands and LM entries first and then pairing them.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                702,
+                727
+              ],
+              "label": "Definition of logical pairing"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                742,
+                758
+              ],
+              "label": "Valuation commutes with pairing"
+            }
+          ]
+        },
+        {
+          "text": "The manuscript uses measurement as a historical term for a Boolean operation.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                760,
+                765
+              ],
+              "label": "Meaning of the historical term"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operand-frame",
+      "title": "Operand frame",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "signed operand frame"
+      ],
+      "terms": [
+        "axis order",
+        "swap",
+        "transpose",
+        "negation",
+        "polarity",
+        "row permutation"
+      ],
+      "claims": [
+        {
+          "text": "A frame identifies the row variable, column variable, input polarities and truth-state order. Exchanging the operands transposes the matrix. Negating one input permutes its axis.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                342,
+                357
+              ],
+              "label": "Transformations of an operand frame"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aligned-fusion",
+      "title": "Fusion of aligned operators",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "same-operands fusion",
+        "entrywise fusion"
+      ],
+      "terms": [
+        "pointwise",
+        "compiler",
+        "same variables",
+        "frame agreement"
+      ],
+      "claims": [
+        {
+          "text": "When two matrices use the same ordered operands and frame, applying an outer connective to corresponding cells gives the same result as applying it to the two selected values. Frame agreement is a precondition.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                359,
+                377
+              ],
+              "label": "Same-operands fusion identity and admission rule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pair-compiler",
+      "title": "Signed-pair compiler",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "compile_expr_to_cm_pair_token",
+        "pair surrogate"
+      ],
+      "terms": [
+        "hybrid",
+        "retabulation",
+        "pure structural",
+        "fallback",
+        "two variables"
+      ],
+      "claims": [
+        {
+          "text": "The token-only interface accepts a one-row-variable, one-column-variable pair. It reports a structural or hybrid outcome, can explicitly enumerate the four assignments, and returns no token when the pair path cannot represent the expression.",
+          "sources": [
+            {
+              "path": "cm_build_pair.py",
+              "lines": [
+                473,
+                491
+              ],
+              "label": "Token-only compiler API and outcomes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fusion-worked-example",
+      "title": "A worked operand-swap example",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "Figure 3"
+      ],
+      "terms": [
+        "implication",
+        "opposite axes",
+        "transpose",
+        "XOR",
+        "worked example"
+      ],
+      "claims": [
+        {
+          "text": "Two implications start with their operands reversed. Transposing the second puts the matrices in the same frame. XORing the aligned entries then gives one XOR matrix.",
+          "sources": [
+            {
+              "path": "paper_program/04_figures/FIGURE_03_CAPTION.md",
+              "lines": [
+                3,
+                17
+              ],
+              "label": "Worked example with opposite operand orders"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xor-xnor-impax",
+      "title": "XOR, XNOR and Impax",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "Impax",
+        "⇕"
+      ],
+      "terms": [
+        "tautology",
+        "all ones",
+        "rotation",
+        "equivalence",
+        "identity matrix"
+      ],
+      "claims": [
+        {
+          "text": "In the true-first frame, XNOR has ones on the diagonal and XOR has ones off the diagonal. Their entrywise XOR is the all-ones matrix called Impax, which returns true on all four inputs.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                304,
+                337
+              ],
+              "label": "XOR, XNOR and the tautological operator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cm-identities-lab",
+      "title": "Run the two-input identity checks",
+      "type": "Teaching material",
+      "group": "Evidence",
+      "aliases": [
+        "check_cm_claims.py",
+        "finite identity checks"
+      ],
+      "terms": [
+        "Python",
+        "exhaustive",
+        "runnable",
+        "exercise",
+        "JSON",
+        "four assignments"
+      ],
+      "claims": [
+        {
+          "text": "From the repository root, run python paper_program/01_audit/check_cm_claims.py. The standard-library script prints a JSON report with per-family failures and an overall finite-identity result. Its domain is binary operators on two Boolean inputs.",
+          "sources": [
+            {
+              "path": "paper_program/01_audit/check_cm_claims.py",
+              "lines": [
+                1,
+                20
+              ],
+              "label": "Bounded domain and standard-library imports"
+            },
+            {
+              "path": "paper_program/01_audit/check_cm_claims.py",
+              "lines": [
+                365,
+                384
+              ],
+              "label": "Report fields, scope and entry point"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "historical-cm-paper",
+      "title": "The 2018 public manuscript",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "2018 CM paper"
+      ],
+      "terms": [
+        "historical",
+        "original",
+        "archived",
+        "source PDF",
+        "previous edition"
+      ],
+      "claims": [
+        {
+          "text": "The repository preserves the 29-page public manuscript and its editable source. The manifest also lists a shorter revision whose publication status is unconfirmed.",
+          "sources": [
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                13,
+                18
+              ],
+              "label": "Public copy and archived PDF"
+            },
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                21,
+                24
+              ],
+              "label": "Archived editable source"
+            },
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                27,
+                32
+              ],
+              "label": "Shorter archived revision"
+            },
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                34,
+                34
+              ],
+              "label": "Publication status of the short revision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "september-manuscript",
+      "title": "Operator-Level Boolean Computation with Correspondence Matrices",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "September 15 manuscript",
+        "operator-level draft"
+      ],
+      "terms": [
+        "paper",
+        "typed calculus",
+        "partial draft",
+        "compiler method",
+        "historical edition"
+      ],
+      "claims": [
+        {
+          "text": "This repository edition is dated September 15, 2026. It specifies binary CM evaluation, operand transformations and symbolic LMs. It records a protocol for the empirical study and withholds confirmatory performance results in this edition.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/DRAFT_STATUS.md",
+              "lines": [
+                3,
+                16
+              ],
+              "label": "September manuscript identity and scope"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                51,
+                75
+              ],
+              "label": "Abstract and scope of the protocol"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                1105,
+                1112
+              ],
+              "label": "Empirical status of this draft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notation-standard",
+      "title": "Paper notation v4",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "notation v4"
+      ],
+      "terms": [
+        "Theta",
+        "brackets",
+        "true-first",
+        "uppercase",
+        "paper conventions"
+      ],
+      "claims": [
+        {
+          "text": "The fourth notation guide writes a generic operator as Θ and its numeric CM as [Θ]. Each numeric subscript names a truth assignment. LM subscripts can instead name polarity positions. Earlier material keeps its historical notation.",
+          "sources": [
+            {
+              "path": "docs/CM_NOTATION_STANDARD_V4.md",
+              "lines": [
+                3,
+                26
+              ],
+              "label": "September 15 notation and scope"
+            },
+            {
+              "path": "docs/CM_NOTATION_STANDARD_V4.md",
+              "lines": [
+                28,
+                30
+              ],
+              "label": "Historical notation and source identifiers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-notation",
+      "title": "Earlier notation guides",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "notation v1",
+        "notation v2",
+        "notation v3"
+      ],
+      "terms": [
+        "exclusive-or",
+        "implication",
+        "frozen figures",
+        "glyphs"
+      ],
+      "claims": [
+        {
+          "text": "The first guide specifies the ⇕ symbol for exclusive-or. The second adds bracketed operator names. The third distinguishes the short implication arrow ⇒ and preserves the earlier video packages.",
+          "sources": [
+            {
+              "path": "docs/CM_NOTATION_STANDARD_V1.md",
+              "lines": [
+                3,
+                12
+              ],
+              "label": "v1 exclusive-or display"
+            },
+            {
+              "path": "docs/CM_NOTATION_STANDARD_V2.md",
+              "lines": [
+                3,
+                12
+              ],
+              "label": "v2 bracketed operators"
+            },
+            {
+              "path": "docs/CM_NOTATION_STANDARD_V3.md",
+              "lines": [
+                3,
+                17
+              ],
+              "label": "v3 and its inherited conventions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explicit-relation-size",
+      "title": "Size of a full Boolean relation",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "explicit truth table size"
+      ],
+      "terms": [
+        "2^n",
+        "dense matrix",
+        "output size",
+        "truth vector",
+        "reshape"
+      ],
+      "claims": [
+        {
+          "text": "A fully materialized truth table for n Boolean variables has 2ⁿ entries. Splitting an even number of axes equally changes the shape to a square and keeps the same entry count.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                1117,
+                1121
+              ],
+              "label": "Size of explicit representations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compiler-artifacts",
+      "title": "What each compiler endpoint returns",
+      "type": "Definition",
+      "group": "Implementation",
+      "aliases": [
+        "compiler artifact table"
+      ],
+      "terms": [
+        "CM IR",
+        "expression DAG",
+        "flat program",
+        "dense output",
+        "pair surrogate",
+        "layout",
+        "materialization"
+      ],
+      "claims": [
+        {
+          "text": "The paper separates five outputs. A token packs one binary operator. A surrogate adds named operands. The IR is an interned expression graph, the flat program an instruction sequence, and an explicit CM a dense relation. Timings depend on which output a caller requests.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                789,
+                808
+              ],
+              "label": "Compiler artifacts and their output layout"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                817,
+                822
+              ],
+              "label": "Why benchmark endpoints name their outputs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bench-architecture",
+      "title": "Benchmark runner and adapters",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "cm_bench.py",
+        "cmbench"
+      ],
+      "terms": [
+        "orchestrator",
+        "backend",
+        "CLI",
+        "configuration",
+        "result schema",
+        "CSV"
+      ],
+      "claims": [
+        {
+          "text": "The architecture guide describes cm_bench.py as the compatibility CLI. Separate modules own configuration, run context, expression helpers, backend adapters and result tables. Compatibility tests protect representative output fields.",
+          "sources": [
+            {
+              "path": "docs/cmbench_architecture.md",
+              "lines": [
+                3,
+                20
+              ],
+              "label": "Compatibility CLI and extracted modules"
+            },
+            {
+              "path": "docs/cmbench_architecture.md",
+              "lines": [
+                28,
+                36
+              ],
+              "label": "Legacy row schema and compatibility tests"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assignment-reference",
+      "title": "Scalar assignment reference",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "eval_expr_assignment"
+      ],
+      "terms": [
+        "AND",
+        "OR",
+        "implication",
+        "equivalence",
+        "sampled correctness"
+      ],
+      "claims": [
+        {
+          "text": "The scalar evaluator computes an expression at one concrete assignment. The sampling helper compares those reference values with indexed output values and reports the number of samples and mismatches.",
+          "sources": [
+            {
+              "path": "cmbench/expr/eval.py",
+              "lines": [
+                10,
+                35
+              ],
+              "label": "Single-assignment evaluator and output reader"
+            },
+            {
+              "path": "cmbench/expr/eval.py",
+              "lines": [
+                44,
+                57
+              ],
+              "label": "Sample comparison and result fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packed-bitset-reference",
+      "title": "Packed bitset reference",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "eval_expr_bitset"
+      ],
+      "terms": [
+        "bitmask",
+        "packed truth column",
+        "equivalence comparison"
+      ],
+      "claims": [
+        {
+          "text": "Each variable receives a bitmask whose kth bit corresponds to assignment row k. The equivalence adapter compares the two packed results and records expression-evaluation and comparison times separately in seconds.",
+          "sources": [
+            {
+              "path": "bitset_backend.py",
+              "lines": [
+                56,
+                65
+              ],
+              "label": "Assignment-row convention"
+            },
+            {
+              "path": "cmbench/backends/bitset_utils.py",
+              "lines": [
+                9,
+                30
+              ],
+              "label": "Equivalence endpoint and timing fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robdd-adapter",
+      "title": "Decision diagram backend selection",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "dd.autoref",
+        "dd.cudd"
+      ],
+      "terms": [
+        "ROBDD",
+        "BDD",
+        "CUDD",
+        "backend preference",
+        "availability"
+      ],
+      "claims": [
+        {
+          "text": "The dd adapter accepts automatic, CUDD and autoref selection. Automatic selection tries the CUDD binding and then autoref. Explicitly requesting CUDD preserves a load failure so the caller can see which backend was available.",
+          "sources": [
+            {
+              "path": "cmbench/backends/robdd_dd.py",
+              "lines": [
+                33,
+                50
+              ],
+              "label": "Backend preference and import handling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coefficient-linearity",
+      "title": "Linearity in operator coefficients",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "CM coefficient linearity"
+      ],
+      "terms": [
+        "fixed inputs",
+        "GF(2)",
+        "operator basis",
+        "entrywise XOR"
+      ],
+      "claims": [
+        {
+          "text": "With the two inputs fixed, evaluation sends an entrywise XOR of two CMs to the XOR of their selected bits. This linearity concerns the four operator coefficients. A represented Boolean function can have nonlinear dependence on its inputs.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                274,
+                290
+              ],
+              "label": "Coefficient-space linearity and its hypotheses"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "cm-selection",
+      "to": "correspondence-matrix",
+      "type": "uses",
+      "claim": "One-hot selection evaluates the row and column of the defined numeric matrix.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            182,
+            209
+          ],
+          "label": "States, axes and operator entries"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            215,
+            245
+          ],
+          "label": "CM selection proposition and proof"
+        }
+      ]
+    },
+    {
+      "from": "operator-token",
+      "to": "correspondence-matrix",
+      "type": "implements",
+      "claim": "The four-bit word encodes the entries of one binary CM in the same true-first order.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            789,
+            808
+          ],
+          "label": "Compiler artifacts and their output layout"
+        },
+        {
+          "path": "cm_token.py",
+          "lines": [
+            4,
+            10
+          ],
+          "label": "Four-bit layout and AND example"
+        }
+      ]
+    },
+    {
+      "from": "operator-token",
+      "to": "cm-selection",
+      "type": "implements",
+      "claim": "Looking up a completed token returns the bit selected by the two Boolean inputs.",
+      "sources": [
+        {
+          "path": "cm_token.py",
+          "lines": [
+            42,
+            54
+          ],
+          "label": "cm_token_value shared lookup"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            215,
+            245
+          ],
+          "label": "CM selection proposition and proof"
+        }
+      ]
+    },
+    {
+      "from": "formula-valued-lm",
+      "to": "correspondence-matrix",
+      "type": "specializes-to",
+      "claim": "Under positive valuation of both distinguished variables, the LM becomes the numeric CM.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            662,
+            678
+          ],
+          "label": "Positive and general valuation"
+        }
+      ]
+    },
+    {
+      "from": "logical-pairing",
+      "to": "formula-valued-lm",
+      "type": "uses",
+      "claim": "The theorem pairs two formulas through a formula-valued matrix and commutes this operation with valuation.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            702,
+            727
+          ],
+          "label": "Definition of logical pairing"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            742,
+            758
+          ],
+          "label": "Valuation commutes with pairing"
+        }
+      ]
+    },
+    {
+      "from": "aligned-fusion",
+      "to": "operand-frame",
+      "type": "requires",
+      "claim": "Entrywise fusion preserves evaluation when both operator occurrences share their frame.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            359,
+            377
+          ],
+          "label": "Same-operands fusion identity and admission rule"
+        }
+      ]
+    },
+    {
+      "from": "pair-compiler",
+      "to": "operator-token",
+      "type": "produces",
+      "claim": "Successful token-only compilation returns a framed operator token for the supported pair.",
+      "sources": [
+        {
+          "path": "cm_build_pair.py",
+          "lines": [
+            473,
+            491
+          ],
+          "label": "Token-only compiler API and outcomes"
+        }
+      ]
+    },
+    {
+      "from": "pair-compiler",
+      "to": "aligned-fusion",
+      "type": "implements",
+      "claim": "The compiler test combines two aligned subexpressions, checks the dense reference and requires one token fusion.",
+      "sources": [
+        {
+          "path": "tests/test_cm_pair_alignment.py",
+          "lines": [
+            89,
+            109
+          ],
+          "label": "Aligned compound-operator test"
+        }
+      ]
+    },
+    {
+      "from": "fusion-worked-example",
+      "to": "aligned-fusion",
+      "type": "illustrates",
+      "claim": "The Figure 3 example shows fusion after transposition aligns the signed operands.",
+      "sources": [
+        {
+          "path": "paper_program/04_figures/FIGURE_03_CAPTION.md",
+          "lines": [
+            3,
+            17
+          ],
+          "label": "Worked example with opposite operand orders"
+        }
+      ]
+    },
+    {
+      "from": "xor-xnor-impax",
+      "to": "correspondence-matrix",
+      "type": "illustrates",
+      "claim": "The manuscript tabulates these three operators as concrete binary matrices.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            304,
+            335
+          ],
+          "label": "Three concrete binary CMs"
+        }
+      ]
+    },
+    {
+      "from": "cm-identities-lab",
+      "to": "xor-xnor-impax",
+      "type": "checks",
+      "claim": "The runnable script checks the rotation, complement and combination identities for this pair of tokens.",
+      "sources": [
+        {
+          "path": "paper_program/01_audit/check_cm_claims.py",
+          "lines": [
+            189,
+            199
+          ],
+          "label": "Executable Impax checks"
+        }
+      ]
+    },
+    {
+      "from": "cm-identities-lab",
+      "to": "aligned-fusion",
+      "type": "checks",
+      "claim": "The script enumerates signed frames for binary tokens, records fusion failures and reports its finite case count.",
+      "sources": [
+        {
+          "path": "paper_program/01_audit/check_cm_claims.py",
+          "lines": [
+            311,
+            333
+          ],
+          "label": "Finite frame and token loops"
+        },
+        {
+          "path": "paper_program/01_audit/check_cm_claims.py",
+          "lines": [
+            365,
+            379
+          ],
+          "label": "Case counts and limits"
+        }
+      ]
+    },
+    {
+      "from": "september-manuscript",
+      "to": "historical-cm-paper",
+      "type": "revises",
+      "claim": "The September text revises the published manuscript, fixes its truth-table size formula and states the operand-frame rule.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            148,
+            157
+          ],
+          "label": "Corrections against the earlier manuscript"
+        }
+      ]
+    },
+    {
+      "from": "september-manuscript",
+      "to": "correspondence-matrix",
+      "type": "defines",
+      "claim": "The repository edition explicitly defines the numeric operator using a true-first frame.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            182,
+            209
+          ],
+          "label": "States, axes and operator entries"
+        }
+      ]
+    },
+    {
+      "from": "notation-standard",
+      "to": "earlier-notation",
+      "type": "extends",
+      "claim": "Version 4 preserves compatible version 3 rules and frozen material while specifying uppercase Θ for paper prose.",
+      "sources": [
+        {
+          "path": "docs/CM_NOTATION_STANDARD_V4.md",
+          "lines": [
+            3,
+            26
+          ],
+          "label": "September 15 notation and scope"
+        }
+      ]
+    },
+    {
+      "from": "notation-standard",
+      "to": "correspondence-matrix",
+      "type": "documents",
+      "claim": "The notation guide assigns truth-pair subscripts to numeric CM entries.",
+      "sources": [
+        {
+          "path": "docs/CM_NOTATION_STANDARD_V4.md",
+          "lines": [
+            3,
+            26
+          ],
+          "label": "September 15 notation and scope"
+        }
+      ]
+    },
+    {
+      "from": "explicit-relation-size",
+      "to": "historical-cm-paper",
+      "type": "corrects",
+      "claim": "The repository manuscript identifies the full truth-table count as a correction to the earlier size formulas.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            148,
+            157
+          ],
+          "label": "Corrections against the earlier manuscript"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            1117,
+            1121
+          ],
+          "label": "Size of explicit representations"
+        }
+      ]
+    },
+    {
+      "from": "compiler-artifacts",
+      "to": "operator-token",
+      "type": "documents",
+      "claim": "The four-bit token is the first artifact in the compiler table.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            789,
+            808
+          ],
+          "label": "Compiler artifacts and their output layout"
+        }
+      ]
+    },
+    {
+      "from": "compiler-artifacts",
+      "to": "explicit-relation-size",
+      "type": "uses",
+      "claim": "The materialized-output row names the full relation and its 2ⁿ-entry size.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            789,
+            808
+          ],
+          "label": "Compiler artifacts and their output layout"
+        }
+      ]
+    },
+    {
+      "from": "bench-architecture",
+      "to": "assignment-reference",
+      "type": "documents",
+      "claim": "The architecture guide identifies the expression evaluation helper under cmbench/expr.",
+      "sources": [
+        {
+          "path": "docs/cmbench_architecture.md",
+          "lines": [
+            3,
+            20
+          ],
+          "label": "Compatibility CLI and extracted modules"
+        }
+      ]
+    },
+    {
+      "from": "bench-architecture",
+      "to": "packed-bitset-reference",
+      "type": "documents",
+      "claim": "The runner guide identifies the bitset utility for equivalence and its legacy row schema.",
+      "sources": [
+        {
+          "path": "docs/cmbench_architecture.md",
+          "lines": [
+            3,
+            20
+          ],
+          "label": "Compatibility CLI and extracted modules"
+        }
+      ]
+    },
+    {
+      "from": "bench-architecture",
+      "to": "robdd-adapter",
+      "type": "documents",
+      "claim": "The runner guide identifies the dd-backed ROBDD adapter and its build, extraction and correctness helpers.",
+      "sources": [
+        {
+          "path": "docs/cmbench_architecture.md",
+          "lines": [
+            3,
+            20
+          ],
+          "label": "Compatibility CLI and extracted modules"
+        }
+      ]
+    },
+    {
+      "from": "coefficient-linearity",
+      "to": "cm-selection",
+      "type": "uses",
+      "claim": "At fixed inputs, evaluating an entrywise coefficient sum selects its corresponding entry.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            274,
+            285
+          ],
+          "label": "Fixed-input coefficient identity"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            292,
+            302
+          ],
+          "label": "Selection of one basis coefficient"
+        }
+      ]
+    }
+  ]
+}
