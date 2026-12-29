@@ -72,6 +72,21 @@ class RegistryChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'needs a source'):
             self.validate(self.fixture)
 
+    def test_pdf_ranges_match_reviewed_edition(self):
+        path = 'docs/CM-Comparisons-Draft.pdf'
+        valid = {'path': path, 'pages': [6, 8], 'label': 'AND in the comparison deck'}
+        build.validate_citations([valid])
+        self.assertTrue(build.citation_links(valid)[0]['url'].endswith('#page=6'))
+        with self.assertRaisesRegex(ValueError, 'PDF page range'):
+            build.validate_citations([{**valid, 'pages': [63, 64]}])
+        with self.assertRaisesRegex(ValueError, 'exact locator'):
+            build.validate_citations([{**valid, 'lines': [1, 2]}])
+
+    def test_unknown_claim_format(self):
+        self.fixture['nodes'][0]['claims'][0]['format'] = 'html'
+        with self.assertRaisesRegex(ValueError, 'invalid claim'):
+            self.validate(self.fixture)
+
     def test_public_anchor(self):
         self.fixture['edges'][0]['sources'][0]['live'] = 'applied-benchmarks.html#missing-atlas-test-fragment'
         with self.assertRaisesRegex(ValueError, 'Missing live anchor'):

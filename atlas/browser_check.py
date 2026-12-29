@@ -152,6 +152,72 @@ def check_results(page, base):
     expect(page.locator("#cm-performance")).to_be_attached()
 
 
+def open_reading_path(page, key):
+    target = "#entry-" + key
+    page.locator('.atlas-paths a[href="' + target + '"]').click()
+    expect(page).to_have_url(re.compile(re.escape(target) + "$"))
+    entry = page.locator(target)
+    expect(entry).to_be_in_viewport()
+    return entry
+
+
+def check_published_file(page, anchor, marker):
+    """Click the actual citation and inspect the signed-out HTTP file behind it."""
+    address = urljoin(page.url, anchor.get_attribute("href"))
+    resource = address.split("#", 1)[0]
+    with page.expect_response(lambda response: response.url.split("#", 1)[0] == resource) as reply:
+        anchor.click(no_wait_after=True)
+    assert reply.value.ok, (resource, reply.value.status)
+    page.wait_for_url(address, wait_until="commit")
+    # Headless browsers can hand PDFs and Markdown to their download handler.
+    with urlopen(resource, timeout=20) as response:
+        assert response.status == 200 and marker in response.read(), f"Unexpected source at {resource}"
+    return address
+
+
+def check_source_editions(page):
+    page.locator('#about a[href="sources.html"]').click()
+    expect(page.get_by_role("heading", name="Source editions and duplicate files")).to_be_visible()
+    expect(page.get_by_role("heading", name="Related editions and evidence")).to_be_visible()
+    group = page.locator("details.atlas-entry").filter(
+        has=page.locator("summary", has_text=re.compile(r"^cmbench/backends/bitset_engine\.py \("))
+    )
+    disclosure = group.locator("summary")
+    disclosure.focus()
+    disclosure.press("Enter")
+    expect(group.locator("p a")).to_have_text("cmbench/backends/bitset_engine.py")
+    copies = group.locator("ul li a")
+    assert copies.count() > 0
+    expect(copies.first).to_be_visible()
+    for href in group.locator("a").evaluate_all("(links) => links.map(a => a.href)"):
+        assert re.search(r"/blob/[0-9a-f]{40}/", href)
+    visible_link(page, "Back to Atlas coverage").click()
+    expect(page.locator("#about")).to_be_in_viewport()
+
+
+def check_second_edition(page, base):
+    atlas = urljoin(base, ATLAS_PATH)
+    lab = open_reading_path(page, "bra-ket-rendering-lab")
+    command = lab.locator("pre.atlas-command code")
+    expect(command).to_have_text("python cm_render.py --basis x_first --semiring bool -o cm-example.html")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    paper = open_reading_path(page, "compiler-contract-revision")
+    pdf = paper.locator('a[href^="../../"][href$="Operator_Level_CM_Compiler_Revised_Draft.pdf#page=1"]').first
+    assert check_published_file(page, pdf, b"%PDF-").endswith("#page=1")
+    page.goto(atlas)
+    audit = open_reading_path(page, "p13-timing-audit")
+    expect(audit).to_contain_text("1.016459")
+    expect(audit).to_contain_text("1.052094")
+    expect(audit).to_contain_text("missed the frozen improvement gate")
+    assert audit.locator('a[href$="statistics_audit.md#L25-L41"]').count()
+    source = audit.locator('a[href^="../../"][href$="statistics_audit.md"]').first
+    check_published_file(page, source, b"1.052094")
+    page.goto(atlas + "#graph-p13-timing-audit")
+    expect(page.locator("#atlas-picker")).to_have_value("p13-timing-audit")
+    expect(page.locator("#atlas-summary")).to_contain_text("missed the frozen improvement gate")
+    check_source_editions(page)
+
+
 def check_without_js(browser, base):
     context = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
     page = context.new_page()
@@ -159,6 +225,9 @@ def check_without_js(browser, base):
     visible_link(page, ATLAS_NAME).click()
     expect(page).to_have_url(urljoin(base, ATLAS_PATH))
     expect(page.locator("#atlas-graph")).to_be_hidden()
+    lab = open_reading_path(page, "bra-ket-rendering-lab")
+    expect(lab.locator("pre.atlas-command code")).to_contain_text("python cm_render.py")
+    check_source_editions(page)
     entry = page.locator("#entry-packed-crossover")
     expect(entry).to_contain_text("preservation gap")
     assert entry.locator("a[href]").count() >= 1
@@ -191,11 +260,12 @@ def run(browser, base, external=False):
         page.on("pageerror", lambda error: errors.append(str(error)))
         check_homepage(page, base, width)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Atlas horizontal overflow"
+        check_second_edition(page, base)
         check_filters_and_history(page, external and width == 1280)
         check_results(page, base)
         assert not errors, errors
         assert not third_party_assets, third_party_assets
-        print(f"{width}px passed: homepage, graph controls, keyboard, history, claims, sources, original navigation")
+        print(f"{width}px passed: homepage, graph controls, keyboard, history, claims, reading paths, PDF, source editions, original navigation")
         context.close()
     check_without_js(browser, base)
     print("JavaScript disabled: homepage entry, reading path, citations and deep link passed")

@@ -1,0 +1,861 @@
+{
+  "nodes": [
+    {
+      "id": "binary-operator-bijection",
+      "title": "Why there are sixteen binary operators",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "binary operator bijection"
+      ],
+      "terms": [
+        "sixteen functions",
+        "2 × 2",
+        "four truth values",
+        "truth tables"
+      ],
+      "claims": [
+        {
+          "text": "With fixed axis order, every four-bit matrix specifies one binary Boolean function and each such function specifies one matrix. Four independent output bits give sixteen possible operators.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/appendix_proofs.tex",
+              "lines": [
+                12,
+                24
+              ],
+              "label": "Appendix, unique binary representation"
+            },
+            {
+              "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+              "lines": [
+                34,
+                43
+              ],
+              "label": "Proposition 1, both directions of the correspondence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix-unit-basis",
+      "title": "One-cell matrix units",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "basis dyads",
+        "one-hot operator basis"
+      ],
+      "terms": [
+        "basis matrix",
+        "coefficient extraction",
+        "minterm",
+        "standard basis"
+      ],
+      "claims": [
+        {
+          "text": "Each of the four matrix units has a single one in a different position. A binary CM is the entrywise XOR of the units whose coefficients are one. For example, XOR uses the two off-diagonal units.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/appendix_proofs.tex",
+              "lines": [
+                50,
+                59
+              ],
+              "label": "Appendix, matrix-unit decomposition"
+            },
+            {
+              "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+              "lines": [
+                93,
+                104
+              ],
+              "label": "Proposition 4, basis decomposition"
+            },
+            {
+              "path": "docs/video_factory/deep_series/episodes/operator-cms-from-truth-tables/revision_v3/SCRIPT_V3.md",
+              "lines": [
+                83,
+                93
+              ],
+              "label": "Teaching script, sixteen possible two-input rules"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordered-truth-vector",
+      "title": "Ordered truth vector",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "vec([Θ])"
+      ],
+      "terms": [
+        "row-major",
+        "reshape",
+        "vectorization",
+        "four output bits"
+      ],
+      "claims": [
+        {
+          "text": "Reading the two rows of a true-first binary CM gives the outputs for 11, 10, 01 and 00 in that order. Reshaping those four entries with the same indexing recovers the original matrix.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                473,
+                487
+              ],
+              "label": "Related work, ordered truth vector and output encoding"
+            },
+            {
+              "path": "paper_program/04_figures/FIGURE_02_CAPTION.md",
+              "lines": [
+                18,
+                37
+              ],
+              "label": "Figure 2, truth vector and external representations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anf-coordinates",
+      "title": "Algebraic normal form coefficients",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "ANF",
+        "Boolean polynomial coordinates"
+      ],
+      "terms": [
+        "polynomial",
+        "Möbius conversion",
+        "monomial",
+        "constant term"
+      ],
+      "claims": [
+        {
+          "text": "A Boolean function has square-free polynomial coordinates. For two inputs the four coefficients weight the constant, X, Y and XY terms. Evaluation on each support gives a truth value; Boolean Möbius inversion recovers the coefficients from those values.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                501,
+                519
+              ],
+              "label": "Two-variable coefficients"
+            },
+            {
+              "path": "paper_program/05_manuscript/appendix_proofs.tex",
+              "lines": [
+                187,
+                208
+              ],
+              "label": "Appendix, ANF conversion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stp-structure-matrix",
+      "title": "Binary-output STP structure matrix",
+      "type": "Definition",
+      "group": "Foundations",
+      "aliases": [
+        "semi-tensor-product structure matrix"
+      ],
+      "terms": [
+        "delta encoding",
+        "Kronecker columns",
+        "2 × 4",
+        "complementary row"
+      ],
+      "claims": [
+        {
+          "text": "With true encoded by the first unit vector and columns ordered 11, 10, 01, 00, the binary-output structure matrix has two rows. Its first row is the ordered truth vector and its second is the entrywise complement. Changing the encoding may permute the rows or columns.",
+          "sources": [
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                483,
+                499
+              ],
+              "label": "Related work, binary-output structure matrix"
+            },
+            {
+              "path": "paper_program/04_figures/FIGURE_02_CAPTION.md",
+              "lines": [
+                18,
+                37
+              ],
+              "label": "Figure 2, truth vector and external representations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-coefficient-extraction",
+      "title": "Extracting a coefficient from an LM",
+      "type": "Theorem",
+      "group": "Foundations",
+      "aliases": [
+        "logical-state inner product"
+      ],
+      "terms": [
+        "Boolean equivalence",
+        "polarity selection",
+        "pairing",
+        "symbolic measurement"
+      ],
+      "claims": [
+        {
+          "text": "Pairing the Boolean state for A with the state for B gives the equivalence formula A ⇔ B. Selecting the matching left and right polarity states in the LM basis expansion isolates the coefficient for that input pair.",
+          "sources": [
+            {
+              "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+              "lines": [
+                321,
+                331
+              ],
+              "label": "Lemma 10, logical-state inner product"
+            },
+            {
+              "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+              "lines": [
+                332,
+                343
+              ],
+              "label": "Theorem 11, coefficient extraction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "representation-figures",
+      "title": "Reading the two representation figures",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "numeric representation map",
+        "symbolic valuation diagram"
+      ],
+      "terms": [
+        "Figure 2",
+        "Figure 4",
+        "retained earlier figure",
+        "math diagrams"
+      ],
+      "claims": [
+        {
+          "text": "In the revised presentation, Figure 2 compares the numeric CM with truth-vector, ANF and STP representations. Figure 4 takes up symbolic LM pairing and valuation. The figure inventory retains the earlier combined representation map separately.",
+          "sources": [
+            {
+              "path": "paper_program/README.md",
+              "lines": [
+                26,
+                29
+              ],
+              "label": "Figure inventory and retained older map"
+            },
+            {
+              "path": "paper_program/05_manuscript/PANEL_FINDINGS_RESPONSE_R2.md",
+              "lines": [
+                46,
+                49
+              ],
+              "label": "Second review, separate representation figures"
+            },
+            {
+              "path": "paper_program/04_figures/FIGURE_04_CAPTION.md",
+              "lines": [
+                14,
+                21
+              ],
+              "label": "Figure 4, valuation of the symbolic pairing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-cm-manuscript",
+      "title": "The four-page evaluation manuscript",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "short CM manuscript"
+      ],
+      "terms": [
+        "archived revision",
+        "evaluation draft",
+        "historical TeX",
+        "publication status"
+      ],
+      "claims": [
+        {
+          "text": "The four-page text titled “Ultra–Fast Boolean Evaluation with Correspondence Matrices” is a separate archived revision. The repository identifies matching TeX and PDF artifacts. Its publication status is unconfirmed.",
+          "sources": [
+            {
+              "path": "paper_program/00_sources/Correspondence-Matrices-A-Novel-Form-of-Computation.pdf",
+              "pages": [
+                1,
+                1
+              ],
+              "label": "Short manuscript, title and scope"
+            },
+            {
+              "path": "paper_program/00_sources/Correspondence-Matrices-A-Novel-Form-of-Computation.tex",
+              "lines": [
+                46,
+                49
+              ],
+              "label": "Archived TeX title"
+            },
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                27,
+                32
+              ],
+              "label": "Short revision and artifact identities"
+            },
+            {
+              "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+              "lines": [
+                34,
+                34
+              ],
+              "label": "Status of the archived short revision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparisons-slide-deck",
+      "title": "A structural layer for Boolean computation",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "CM comparisons slides",
+        "retrospective slide deck"
+      ],
+      "terms": [
+        "AND example",
+        "axis order",
+        "slides",
+        "operator transformations"
+      ],
+      "claims": [
+        {
+          "text": "The retrospective slide deck presents AND with false-first input rows and columns. Its one is at the lower right. The September manuscript uses true-first axes, placing the same AND output at the upper left. Both displays encode the same four assignments.",
+          "sources": [
+            {
+              "path": "docs/CM-Comparisons-Draft.pdf",
+              "pages": [
+                6,
+                8
+              ],
+              "label": "Retrospective slides, AND and operator transformations"
+            },
+            {
+              "path": "paper_program/05_manuscript/main.tex",
+              "lines": [
+                182,
+                209
+              ],
+              "label": "True-first manuscript axis definition"
+            },
+            {
+              "path": "docs/CM_COMPUTATION_DEEP_TECHNICAL_DOSSIER.md",
+              "lines": [
+                141,
+                145
+              ],
+              "label": "AND under x-first ordering"
+            }
+          ]
+        },
+        {
+          "text": "The dossier describes the slides as retrospective exposition. Use the typed manuscript when looking for proofs.",
+          "sources": [
+            {
+              "path": "docs/CM_COMPUTATION_DEEP_TECHNICAL_DOSSIER.md",
+              "lines": [
+                107,
+                109
+              ],
+              "label": "Dossier, status of the comparison slides"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compiler-contract-revision",
+      "title": "The September compiler contract revision",
+      "type": "Version",
+      "group": "Foundations",
+      "aliases": [
+        "revised compiler paper",
+        "September 26 compiler draft"
+      ],
+      "terms": [
+        "September 22",
+        "revised manuscript",
+        "minimal contract",
+        "token output",
+        "fallback"
+      ],
+      "claims": [
+        {
+          "text": "The September 22 revision refocused the combined CM/LM paper on compiler behavior. The September 26 draft distinguishes invalid inputs, unsuccessful token production and an executed dense fallback. It also states ownership and allocation costs. The public bundle retains the earlier edition.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/01_CURRENT_REVISED_COMPILER_AND_REVIEW_20260922/Operator_Level_CM_Compiler_Revision_Memo.md",
+              "lines": [
+                10,
+                22
+              ],
+              "label": "September 22 compiler revision memo",
+              "live": "results/2026-09-30/research-register/compiler/01_CURRENT_REVISED_COMPILER_AND_REVIEW_20260922/Operator_Level_CM_Compiler_Revision_Memo.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/02_CONTRACT_REVISION_20260926/README.md",
+              "lines": [
+                3,
+                7
+              ],
+              "label": "September 26 edition and changed contract",
+              "live": "results/2026-09-30/research-register/compiler/02_CONTRACT_REVISION_20260926/README.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf",
+              "pages": [
+                1,
+                2
+              ],
+              "label": "Revised draft, introduction and minimal contract",
+              "live": "results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf"
+            }
+          ]
+        },
+        {
+          "text": "The September 26 standalone PDF is the same file as the PDF in the bundle’s contract-revision directory. The bundle also contains the TeX used for that version.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip",
+              "member": "CM Computation/02_CONTRACT_REVISION_20260926/Operator_Level_CM_Compiler_Revised_Draft.pdf",
+              "label": "September 26 archived reading copy",
+              "live": "results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip",
+              "member": "CM Computation/02_CONTRACT_REVISION_20260926/Operator_Level_CM_Compiler_Revised_Draft.tex",
+              "label": "September 26 editable source",
+              "live": "results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf",
+              "pages": [
+                1,
+                2
+              ],
+              "label": "Revised draft, introduction and minimal contract",
+              "live": "results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synthetic-pair-token-trial",
+      "title": "The 64-formula pair-token utility test",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "protocol v4 synthetic trial"
+      ],
+      "terms": [
+        "direct packed",
+        "producer time",
+        "held-out formulas",
+        "two variables",
+        "token-only",
+        "negative result"
+      ],
+      "claims": [
+        {
+          "text": "The frozen study timed 64 held-out two-variable formulas with 1,023 occurrences and 1,023 distinct nodes apiece. Each formula had 30 repetitions. After imports, with caches reset and a token as output, the formula-median direct-packed/CM producer-time ratio was 0.2479 (95% hierarchical bootstrap interval 0.2462–0.2495). The direct producer was faster. The utility gate failed despite zero correctness disagreements.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md",
+              "lines": [
+                3,
+                5
+              ],
+              "label": "Frozen two-variable cohort and negative result",
+              "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip",
+              "member": "CM Computation/03_STUDY_DESIGN_20260926/run_v4_001/ANALYSIS.json",
+              "label": "Per-formula production times, hierarchical interval and decision",
+              "live": "results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip",
+              "member": "CM Computation/03_STUDY_DESIGN_20260926/run_v4_001/TIMING.jsonl",
+              "label": "Frozen synthetic timing rows",
+              "live": "results/2026-09-30/research-register/compiler/Compiler_Studies_20260926_Publication.zip"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf",
+              "pages": [
+                13,
+                13
+              ],
+              "label": "Revised manuscript, protocol v4 primary result",
+              "live": "results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf"
+            }
+          ]
+        },
+        {
+          "text": "The study narrowed protocol v3 to one synthetic cell. Startup, prepared reuse, shared expressions, full-table output and natural circuits fall outside this result.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/PROTOCOL_V4_SYNTHETIC_CONFIRMATION.md",
+              "lines": [
+                1,
+                6
+              ],
+              "label": "Narrower synthetic successor to protocol v3",
+              "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/PROTOCOL_V4_SYNTHETIC_CONFIRMATION.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md",
+              "lines": [
+                3,
+                5
+              ],
+              "label": "Frozen two-variable cohort and negative result",
+              "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "binary-operator-bijection",
+      "to": "correspondence-matrix",
+      "type": "uses",
+      "claim": "The correspondence pairs every two-input function with a matrix in the fixed axis order.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/appendix_proofs.tex",
+          "lines": [
+            12,
+            24
+          ],
+          "label": "Appendix, unique binary representation"
+        }
+      ]
+    },
+    {
+      "from": "matrix-unit-basis",
+      "to": "coefficient-linearity",
+      "type": "uses",
+      "claim": "Decomposition combines weighted one-cell basis matrices with entrywise XOR. Evaluating in a fixed position extracts that coefficient.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/appendix_proofs.tex",
+          "lines": [
+            50,
+            59
+          ],
+          "label": "Appendix, matrix-unit decomposition"
+        }
+      ]
+    },
+    {
+      "from": "ordered-truth-vector",
+      "to": "correspondence-matrix",
+      "type": "uses",
+      "claim": "The figure vectorizes the numeric CM in the manuscript’s true-first order.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            473,
+            487
+          ],
+          "label": "Related work, ordered truth vector and output encoding"
+        },
+        {
+          "path": "paper_program/04_figures/FIGURE_02_CAPTION.md",
+          "lines": [
+            18,
+            37
+          ],
+          "label": "Figure 2, truth vector and external representations"
+        }
+      ]
+    },
+    {
+      "from": "anf-coordinates",
+      "to": "ordered-truth-vector",
+      "type": "uses",
+      "claim": "The coefficients follow by an invertible coordinate transform of the truth values.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/appendix_proofs.tex",
+          "lines": [
+            187,
+            208
+          ],
+          "label": "Appendix, ANF conversion"
+        },
+        {
+          "path": "paper_program/04_figures/FIGURE_02_CAPTION.md",
+          "lines": [
+            18,
+            37
+          ],
+          "label": "Figure 2, truth vector and external representations"
+        }
+      ]
+    },
+    {
+      "from": "stp-structure-matrix",
+      "to": "ordered-truth-vector",
+      "type": "uses",
+      "claim": "Stacking the specified truth row and its complement gives the two output rows.",
+      "sources": [
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            483,
+            499
+          ],
+          "label": "Related work, binary-output structure matrix"
+        }
+      ]
+    },
+    {
+      "from": "lm-coefficient-extraction",
+      "to": "logical-pairing",
+      "type": "uses",
+      "claim": "Pairing with the matching polarity states selects one coefficient of the LM.",
+      "sources": [
+        {
+          "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+          "lines": [
+            321,
+            331
+          ],
+          "label": "Lemma 10, logical-state inner product"
+        },
+        {
+          "path": "paper_program/01_audit/FORMAL_PROOF_PACKAGE.md",
+          "lines": [
+            332,
+            343
+          ],
+          "label": "Theorem 11, coefficient extraction"
+        }
+      ]
+    },
+    {
+      "from": "representation-figures",
+      "to": "stp-structure-matrix",
+      "type": "illustrates",
+      "claim": "The numeric map includes the explicit two-row external structure matrix.",
+      "sources": [
+        {
+          "path": "paper_program/README.md",
+          "lines": [
+            26,
+            29
+          ],
+          "label": "Figure inventory and retained older map"
+        },
+        {
+          "path": "paper_program/04_figures/FIGURE_02_CAPTION.md",
+          "lines": [
+            18,
+            37
+          ],
+          "label": "Figure 2, truth vector and external representations"
+        }
+      ]
+    },
+    {
+      "from": "representation-figures",
+      "to": "logical-pairing",
+      "type": "illustrates",
+      "claim": "The symbolic diagram illustrates how a Boolean valuation acts on a pairing.",
+      "sources": [
+        {
+          "path": "paper_program/04_figures/FIGURE_04_CAPTION.md",
+          "lines": [
+            14,
+            21
+          ],
+          "label": "Figure 4, valuation of the symbolic pairing"
+        },
+        {
+          "path": "paper_program/README.md",
+          "lines": [
+            26,
+            29
+          ],
+          "label": "Figure inventory and retained older map"
+        }
+      ]
+    },
+    {
+      "from": "short-cm-manuscript",
+      "to": "historical-cm-paper",
+      "type": "revises",
+      "claim": "The source manifest identifies the shorter text as a later revision found beside the historical manuscript.",
+      "sources": [
+        {
+          "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+          "lines": [
+            13,
+            18
+          ],
+          "label": "Historical archival record"
+        },
+        {
+          "path": "paper_program/00_sources/SOURCE_MANIFEST.md",
+          "lines": [
+            27,
+            32
+          ],
+          "label": "Later short revision"
+        }
+      ]
+    },
+    {
+      "from": "comparisons-slide-deck",
+      "to": "correspondence-matrix",
+      "type": "illustrates",
+      "claim": "The false-first AND slide and the true-first paper use different axis orders for the same connective.",
+      "sources": [
+        {
+          "path": "docs/CM-Comparisons-Draft.pdf",
+          "pages": [
+            6,
+            8
+          ],
+          "label": "Retrospective slides, AND and operator transformations"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            182,
+            209
+          ],
+          "label": "True-first manuscript axis definition"
+        }
+      ]
+    },
+    {
+      "from": "compiler-contract-revision",
+      "to": "september-manuscript",
+      "type": "revises",
+      "claim": "The compiler revision recasts the earlier combined CM/LM manuscript around typed admission and explicit output contracts.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/01_CURRENT_REVISED_COMPILER_AND_REVIEW_20260922/Operator_Level_CM_Compiler_Revision_Memo.md",
+          "lines": [
+            10,
+            22
+          ],
+          "label": "September 22 compiler revision memo",
+          "live": "results/2026-09-30/research-register/compiler/01_CURRENT_REVISED_COMPILER_AND_REVIEW_20260922/Operator_Level_CM_Compiler_Revision_Memo.md"
+        },
+        {
+          "path": "paper_program/05_manuscript/main.tex",
+          "lines": [
+            60,
+            74
+          ],
+          "label": "September 15 combined mathematical and empirical scope"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/02_CONTRACT_REVISION_20260926/README.md",
+          "lines": [
+            3,
+            7
+          ],
+          "label": "September 26 edition and changed contract",
+          "live": "results/2026-09-30/research-register/compiler/02_CONTRACT_REVISION_20260926/README.md"
+        }
+      ]
+    },
+    {
+      "from": "compiler-contract-revision",
+      "to": "synthetic-pair-token-trial",
+      "type": "documents",
+      "claim": "The revised paper reports the synthetic study as a separately frozen measurement with a failed utility gate.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md",
+          "lines": [
+            3,
+            5
+          ],
+          "label": "Frozen two-variable cohort and negative result",
+          "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf",
+          "pages": [
+            13,
+            13
+          ],
+          "label": "Revised draft, synthetic result",
+          "live": "results/2026-09-30/research-register/compiler/Operator_Level_CM_Compiler_Revised_Draft.pdf"
+        }
+      ]
+    },
+    {
+      "from": "synthetic-pair-token-trial",
+      "to": "operator-token",
+      "type": "uses",
+      "claim": "The two timed producers return the same four-bit token under a shared output contract.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/PROTOCOL_V4_SYNTHETIC_CONFIRMATION.md",
+          "lines": [
+            1,
+            6
+          ],
+          "label": "Narrower synthetic successor to protocol v3",
+          "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/PROTOCOL_V4_SYNTHETIC_CONFIRMATION.md"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md",
+          "lines": [
+            3,
+            5
+          ],
+          "label": "Frozen two-variable cohort and negative result",
+          "live": "results/2026-09-30/research-register/compiler/03_STUDY_DESIGN_20260926/README.md"
+        }
+      ]
+    }
+  ]
+}

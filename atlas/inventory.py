@@ -8,6 +8,7 @@ python3 atlas/inventory.py --check          # offline, fail on ledger drift
 import argparse
 import concurrent.futures
 import json
+from hashlib import sha256
 import os
 import re
 import shutil
@@ -16,6 +17,9 @@ import sys
 import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
+from functools import lru_cache
+from io import BytesIO
+from zipfile import ZipFile
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -30,6 +34,8 @@ BASE = "https://relative0.github.io/Correspondence_Matrices/"
 # Only add a public URL family after reviewing its publication rule and purpose.
 PAGES = {
     "index.html": "Orientation and routes",
+    "results/atlas/index.html": "Previous Atlas edition",
+    "results/atlas/maintenance.html": "Atlas maintenance and evidence conventions",
     "layperson.html": "Introductory reading",
     "expert.html": "Technical reading",
     "usecases.html": "Applications",
@@ -59,6 +65,7 @@ DATA_GROUPS = (
     "2026-10-14/cpu-pilots/",
     "2026-10-14/packed-crossover/",
     "2026-12-29/cm-performance/",
+    "atlas/",
 )
 DECOMPOSITION = "results/2026-09-16/exact-count-and-decomposition/"
 DECOMPOSITION_FILES = (
@@ -197,13 +204,52 @@ def take_citations():
     return references, live
 
 
+@lru_cache(None)
+def pass_paths():
+    return json.loads((HERE / "reviewed-sources.json").read_bytes())
+
+
+@lru_cache(None)
+def reviewed_paths():
+    return set(pass_paths()["reviewed_paths"])
+
+
+# Match only source snapshots of the reviewed forward-evaluation campaigns.
+# Repeated copies inside a source package do not supply independent timings.
+SNAPSHOT_FAMILY = re.compile(
+    r"docs/audits/2026-08-25-cm-deep-performance/"
+    r"(?:reruns/campaign-20260826-132038/)?"
+    r"(?:memo|baseline|post_memo|profiled|symmetric_v3|selector_replay)"
+    r"[a-z0-9_]*_source_snapshot/(.+)"
+    r"|docs/research/verification/(?:session-contract-v1|session-known-change-v1|"
+    r"measurement-contract-v[23]|native-contract-v1(?:-final)?)-2026-08-28/source_snapshot/(.+)"
+    r"|deliverables_n22_24/corrections_2026_08_25/(?:[^/]+/)*[a-zA-Z0-9_-]+_source_snapshot/(.+)"
+)
+SNAPSHOT_FILES = {
+    "bitset_backend.py", "cm_ir.py", "cm_bench.py", "cm_exprlib.py",
+    "cmbench/cli.py", "cmbench/backends/bitset_engine.py", "cmbench/output_budget.py",
+    "cmbench/reporting/provenance.py", "cmbench/reporting/summary_tables.py",
+}
+
+
+def snapshot_target(path):
+    match = SNAPSHOT_FAMILY.fullmatch(path)
+    if match:
+        target = next(name for name in match.groups() if name)
+        if target in SNAPSHOT_FILES:
+            return target
+    return None
+
+
 def route_map(files, citations):
     routes = {route: SITE + route for route in PAGES}
     for path in files:
         if not path.startswith(SITE + "results/"):
             continue
         route = path[len(SITE):]
-        if route in DATA_EXACT or route.startswith(tuple("results/" + group for group in DATA_GROUPS)):
+        if EXCLUDED.search(path):
+            continue
+        if route in DATA_EXACT or path in reviewed_paths() or route.startswith(tuple("results/" + group for group in DATA_GROUPS)):
             routes[route] = path
         # Some public source downloads are immutable copies of the corresponding
         # implementation. Only include originals within the reviewed path scope.
@@ -270,6 +316,13 @@ def render_page(browser, route, body):
         page.close()
 
 
+def download_paths(routes, aliases, files):
+    public_paths = {**routes, **{route: path for path, route in aliases.items()}}
+    return {route: path for route, path in public_paths.items()
+            if path in reviewed_paths() and Path(path).suffix.lower() in {".md", ".pdf", ".json", ".csv", ".py"}
+            and int(git("cat-file", "-s", files[path])) <= 2_000_000}
+
+
 def crawl(routes, files, citations):
     from playwright.sync_api import sync_playwright
 
@@ -285,11 +338,26 @@ def crawl(routes, files, citations):
         copies = {name.removeprefix("evidence/"): "neural/" + name for name in names if name.startswith("evidence/")}
     named_copies = {
         p: r for p, r in copies.items() if p in files and not EXCLUDED.search(p)
-        and (p in DOC_SET or SOURCE_FILE.fullmatch(p))
+        and (p in DOC_SET or p in reviewed_paths() or SOURCE_FILE.fullmatch(p))
     }
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         fetched.update(pool.map(file_request, named_copies.values()))
+    for path, route in named_copies.items():
+        record = names[route.removeprefix("neural/")]
+        source_bytes = git("cat-file", "blob", files[path])
+        if len(source_bytes) != record["bytes"] or sha256(source_bytes).hexdigest() != record["sha256"]:
+            raise ValueError("Neural manifest differs from its pinned publication source: " + path)
     all_routes = sorted(fetched)
+    # Compare the actual served bytes for new, individually selected small
+    # documents, including the standalone paper and the neural file mirrors.
+    verify = download_paths(routes, named_copies, files)
+
+    def check_download(route):
+        path = verify[route]
+        status, content = fetch(route, "GET")
+        return route, {"http": status, "matches_pinned_bytes": status == 200 and content == git("cat-file", "blob", files[path])}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        checked_downloads = dict(pool.map(check_download, sorted(verify)))
 
     inbound = defaultdict(set)
     repository_targets = set()
@@ -329,7 +397,7 @@ def crawl(routes, files, citations):
             browser.close()
 
     # Record only metadata for the positive scope; never serialize unseen hrefs.
-    repo_links = sorted(p for p in repository_targets if not EXCLUDED.search(p) and (p in DOC_SET or SOURCE_FILE.fullmatch(p)))
+    repo_links = sorted(p for p in repository_targets if not EXCLUDED.search(p) and (p in DOC_SET or p in reviewed_paths() or SOURCE_FILE.fullmatch(p)))
     homepage_status, homepage_body = fetch("", "GET")
     reachable = {"index.html"}
     while True:
@@ -343,6 +411,7 @@ def crawl(routes, files, citations):
             "matches_index_html": homepage_status == 200 and homepage_body == fetched["index.html"][1],
         },
         "pages": pages,
+        "download_byte_checks": checked_downloads,
         "status": {r: fetched[r][0] for r in all_routes if r not in pages},
         "discovery": {
             r: ("homepage" if r == "index.html" else "reachable from homepage" if r in reachable
@@ -354,8 +423,9 @@ def crawl(routes, files, citations):
             "file_aliases": len(copies),
             "original_paths_present_at_pin": sum(p in files for p in copies),
             "enumerated_aliases": named_copies,
+            "verified_source_digests": len(named_copies),
             "path_rule": "neural/evidence/<original repository path>",
-            "verification": "All aliases were checked for manifest membership and matching original path. The enumerated subset also received HTTP HEAD requests.",
+            "verification": "All aliases were checked for manifest membership and matching original path. For the enumerated subset, the original blob was checked against the exported manifest size and SHA-256; its public route received an HTTP HEAD check.",
         },
         "selected_repo_links_seen": repo_links,
     }
@@ -365,17 +435,47 @@ def domain(path):
     return next((label for prefix, label in DOMAINS if path.startswith(prefix)), "Root and project support")
 
 
+def group_copies(canonical):
+    groups = defaultdict(list)
+    for copy, original in canonical.items():
+        groups[original].append(copy)
+    return groups
+
+
 def inventory(files, routes, live, cited, citations):
     absent = cited.keys() - files.keys()
     if absent:
         raise ValueError(f"{len(absent)} cited repository paths absent from evidence revision")
     by_path = {p: url for url, p in routes.items()}
     by_path.update(live["neural_manifest_evidence"]["enumerated_aliases"])
+    reviewed = reviewed_paths()
+    # Five manuscript illustrations and their raster previews have a reviewed
+    # edition history. Include only those individually named art files.
+    figure_asset = re.compile(r"paper_program/04_figures/figure_(?:01_boolean_operator_contraction|02_numeric_representation_map|02_representation_map|03_operand_alignment_and_fusion|04_lm_valuation_and_pairing)(?:\.svg|_preview\.png)\Z")
+    if reviewed - files.keys() or any(EXCLUDED.search(p) and not figure_asset.fullmatch(p) for p in reviewed):
+        raise ValueError("Second-pass path is absent from its pin or outside the reviewed scope")
     selected = {p for p in files if not EXCLUDED.search(p) and (p in DOC_SET or SOURCE_FILE.fullmatch(p))} | set(cited) | set(by_path)
+    snapshots = {p: target for p in files if not EXCLUDED.search(p) and (target := snapshot_target(p))}
+    selected.update(reviewed | snapshots.keys() | set(snapshots.values()))
+    # Group Atlas assets copied verbatim by the original generator as well.
+    selected.update(p for p in ("atlas/coverage.json", "atlas/maintenance.html",
+                    "docs/atlas/atlas-ui.js", "docs/atlas/atlas-ui.css") if p in files)
     # Preserve the original experiment path alongside exact public-download copies.
     downloaded = {files[p] for p in by_path if p.startswith(SITE + "results/") and not p.endswith(".html")}
     originals = {p for p, blob in files.items() if blob in downloaded and p.startswith("docs/audits/") and not EXCLUDED.search(p)}
     selected.update(originals)
+    for family in pass_paths()["related_sources"]:
+        paths = family["paths"]
+        if len(set(paths)) < 2 or set(paths) - selected:
+            raise ValueError("Related source family lacks two distinct inventoried paths: " + family["title"])
+    archive_matches = pass_paths()["archive_matches"]
+    for match in archive_matches:
+        if {match["archive"], match["matches"]} - selected:
+            raise ValueError("Archive copy is missing an inventoried source")
+        with ZipFile(BytesIO(git("cat-file", "blob", files[match["archive"]]))) as archive:
+            member = archive.read(match["member"])
+        if member != git("cat-file", "blob", files[match["matches"]]):
+            raise ValueError("Archived member differs from its declared standalone copy")
     # Detect literal copies by Git blob identity. Choose the expressly cited
     # source, then the repository's non-publication copy and shortest path.
     equivalent = defaultdict(list)
@@ -383,7 +483,7 @@ def inventory(files, routes, live, cited, citations):
         equivalent[files[path]].append(path)
     canonical = {}
     for paths in equivalent.values():
-        winner = min(paths, key=lambda p: (p not in cited, p in by_path, len(p), p))
+        winner = min(paths, key=lambda p: (p in snapshots, p not in cited, p in by_path, len(p), p))
         for path in paths:
             if path != winner:
                 canonical[path] = winner
@@ -407,6 +507,12 @@ def inventory(files, routes, live, cited, citations):
             detail["discovery"] = "repository target in rendered page"
         else:
             detail["discovery"] = "repository inventory"
+        if path in snapshots:
+            target = snapshots[path]
+            detail["snapshot_of_path"] = target
+            detail["matches_maintained_bytes"] = files[path] == files[target]
+        if path in reviewed:
+            detail["pass_2_observation"] = pass_paths()["reviewed_paths"][path]
         if path in canonical:
             detail["same_bytes_as"] = canonical[path]
         if path in cited:
@@ -419,13 +525,34 @@ def inventory(files, routes, live, cited, citations):
     result_files = sum(p.startswith(SITE + "results/") for p in files)
     neural_files = live["neural_manifest_evidence"]["manifest_files"]
     site_file_count = public_root_pages + result_files + 3 + neural_files + 1 if neural_files is not None else None
+    # The edition we reviewed is itself in the evidence tree. The comparison
+    # remains reproducible in CI with only that single commit fetched.
+    previous = json.loads(git("show", PIN + ":atlas/coverage.json"))
+    old_paths = {row["path"] for row in previous["paths"]}
+    old_routes = set(previous["live"]["discovery"])
     return {
-        "version": 1,
+        "version": 2,
+        "change_from_previous": {
+            "previous_evidence_pin": previous["revision"],
+            "previous_edition_at": PIN,
+            "newly_named_paths": len(selected - old_paths),
+            "previously_named_paths_retained": len(selected & old_paths),
+            "newly_checked_routes": sorted(live["discovery"].keys() - old_routes),
+            "previously_checked_routes_retained": len(live["discovery"].keys() & old_routes),
+            "method": "Compared with the previous public ledger, by repository path and Pages route. New paths may include material first created by the previous release."
+        },
+        "edition": EDITION["edition"],
+        "duplicate_groups": [
+            {"canonical": winner, "copies": sorted(others), "git_blob": files[winner]}
+            for winner, others in sorted(group_copies(canonical).items())
+        ],
+        "related_sources": pass_paths()["related_sources"],
+        "archive_matches": archive_matches,
         "revision": PIN,
         "base_url": BASE,
         "scope": [
             "Repository census counts every pinned blob once. Included means enumerated within this Atlas scope. Only registry_references identify cited claim or relationship evidence.",
-            "Live snapshot uses anonymous HTTPS. The 13 main pages and four selected dated result pages are compared byte-for-byte to their Git source; the two neural pages use rewritten evidence routing. HTML anchors come from Chromium executing the fetched document. Downloads use HEAD only.",
+            "Live snapshot uses anonymous HTTPS. The main pages, previous Atlas pages and selected dated result pages are compared byte-for-byte with the evidence pin. The two neural pages use rewritten evidence routes. Chromium inventories rendered HTML, with subrequests disabled. Downloads receive HEAD checks; cited papers and experimental records have separate source checks.",
             "Discovery traverses the selected rendered page links starting at index.html. Tree or manifest only means no inbound link from a selected page was seen. Repository links are sampled from those pages, so absence does not establish a file has never been linked.",
             "Equal Git blobs identify literal duplicates. Templates, dated runs, operating systems, controls and phases remain distinct unless their bytes match. Archive membership or file names alone establish no scientific claim.",
             "Not-reviewed counts pinned files that have no individual entry in this edition and do not match a scope exclusion. Out-of-scope counts recognized excluded topics, operational directions, vendored files and presentation/build assets. Neither category is evidence of a scientific result. Their filenames and URLs are withheld. Other branches and unpublished work are outside the pinned-tree denominator.",
@@ -457,9 +584,11 @@ def inventory(files, routes, live, cited, citations):
                 "other_root_files": ["og.png", ".nojekyll", "website-release-manifest.json"],
                 "neural_manifest_entries": neural_files,
                 "neural_manifest_itself": 1,
-                "inferred_file_routes_before_atlas": site_file_count,
+                "inferred_file_routes_at_evidence_pin": site_file_count,
                 "note": "File-route count derives from the pinned workflow and the live neural manifest. The directory homepage aliases an index.html file. Only the separately enumerated live URLs received HTTP checks.",
             },
+            "exact_copy_groups": len(set(canonical.values())),
+            "reviewed_snapshot_paths": len(snapshots),
             "distinct_cited_live_targets": sum(len(items) for items in citations.values()),
         },
         "live": live,
@@ -484,6 +613,12 @@ def main():
     expected.update(live["neural_manifest_evidence"]["enumerated_aliases"].values())
     if expected != set(live["discovery"]):
         sys.exit("URL scope changed; run python3 atlas/inventory.py --refresh-live")
+    byte_checked = live["download_byte_checks"]
+    expected_checks = download_paths(routes, live["neural_manifest_evidence"]["enumerated_aliases"], files)
+    if byte_checked.keys() != expected_checks.keys():
+        sys.exit("Download verification scope changed; refresh the live inventory")
+    if not all(row["http"] == 200 and row["matches_pinned_bytes"] for row in byte_checked.values()):
+        sys.exit("Published reviewed document differs from the evidence pin; reconcile the live source")
     for route, fragments in citations.items():
         observation = live["pages"].get(route, {})
         status = observation.get("http", live["status"].get(route))

@@ -1,0 +1,977 @@
+{
+  "nodes": [
+    {
+      "id": "bra-ket-rendering-lab",
+      "title": "Read four selector calculations",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "CM rendering exercise",
+        "bra ket demo"
+      ],
+      "terms": [
+        "MathJax",
+        "AND row",
+        "OR column",
+        "XOR",
+        "implication",
+        "basis",
+        "semiring",
+        "cm_render.py"
+      ],
+      "claims": [
+        {
+          "text": "With x=1, y=0, true-first vectors and Boolean arithmetic, the renderer selects the AND row [1, 0] and the OR column [1, 0]. Its two scalar steps return 1 for XOR and 0 for implication.",
+          "sources": [
+            {
+              "path": "cm_render.py",
+              "lines": [
+                188,
+                205
+              ],
+              "label": "Four examples, basis and command-line switches"
+            },
+            {
+              "path": "cm_lm.py",
+              "lines": [
+                20,
+                47
+              ],
+              "label": "Truth-value basis for row and column vectors"
+            },
+            {
+              "path": "cm_render.py",
+              "lines": [
+                105,
+                125
+              ],
+              "label": "Apply the Boolean row, operator and column"
+            }
+          ]
+        },
+        {
+          "text": "Run from the checkout root with Python, NumPy and SymPy. The command writes four TeX steps to a local file and prints “Wrote cm-example.html.” Opening the file with typeset mathematics uses the renderer’s external MathJax script.",
+          "sources": [
+            {
+              "path": "cm_render.py",
+              "lines": [
+                188,
+                205
+              ],
+              "label": "Four examples, basis and command-line switches"
+            },
+            {
+              "path": "cm_render.py",
+              "lines": [
+                16,
+                28
+              ],
+              "label": "NumPy, SymPy and selector imports"
+            },
+            {
+              "path": "cm_render.py",
+              "lines": [
+                168,
+                185
+              ],
+              "label": "HTML, external MathJax reference and TeX source"
+            }
+          ]
+        },
+        {
+          "text": "python cm_render.py --basis x_first --semiring bool -o cm-example.html",
+          "sources": [
+            {
+              "path": "cm_render.py",
+              "lines": [
+                188,
+                205
+              ],
+              "label": "Four examples, basis and command-line switches"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "operator-difference-lab",
+      "title": "Compare two binary operators in both directions",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "Directional quotient exercise",
+        "OR minus AND"
+      ],
+      "terms": [
+        "operator table",
+        "XOR",
+        "FALSE",
+        "containment",
+        "transpose",
+        "implication",
+        "reverse implication"
+      ],
+      "claims": [
+        {
+          "text": "On aligned Boolean matrices, the directional quotient keeps each entry that is true in the first operator and false in the second. OR minus AND is XOR. AND minus OR is always false. The shipped ordered-pair table records both answers on the same row.",
+          "sources": [
+            {
+              "path": "cm_operator_difference.py",
+              "lines": [
+                80,
+                98
+              ],
+              "label": "Aligned directional and symmetric difference"
+            },
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                36,
+                44
+              ],
+              "label": "Both directions of the OR and AND example"
+            },
+            {
+              "path": "operator_quotient_2x2_table.csv",
+              "lines": [
+                166,
+                166
+              ],
+              "label": "Ordered pair OR, AND and its named results"
+            }
+          ]
+        },
+        {
+          "text": "A separate fixture swaps the input operands of each of the sixteen binary operators. Implication becomes reverse implication. AND and OR keep their names. The implication row of the transformation table records the swap.",
+          "sources": [
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                93,
+                98
+              ],
+              "label": "Swapped operands for implication, OR and AND"
+            },
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                27,
+                34
+              ],
+              "label": "Sixteen unique operator matrices"
+            },
+            {
+              "path": "cm_transform_2x2_table.csv",
+              "lines": [
+                10,
+                10
+              ],
+              "label": "Implication transformation row"
+            }
+          ]
+        },
+        {
+          "text": "Run the following command from the checkout root with the development requirements installed. The two selected tests pass.",
+          "sources": [
+            {
+              "path": "requirements-dev.txt",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Development dependencies and pytest runner"
+            },
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                36,
+                44
+              ],
+              "label": "Both directions of the OR and AND example"
+            },
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                93,
+                98
+              ],
+              "label": "Swapped operands for implication, OR and AND"
+            }
+          ]
+        },
+        {
+          "text": "python -m pytest -q tests/test_operator_quotient.py -k 'paper_or_quotient_and_example or transpose_transformation_matches_swapped_operands'",
+          "sources": [
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                36,
+                44
+              ],
+              "label": "Both directions of the OR and AND example"
+            },
+            {
+              "path": "tests/test_operator_quotient.py",
+              "lines": [
+                93,
+                98
+              ],
+              "label": "Swapped operands for implication, OR and AND"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "truth-layout-conversion-lab",
+      "title": "Restore assignment order after changing matrix axes",
+      "type": "Teaching material",
+      "group": "Implementation",
+      "aliases": [
+        "Padding and permutation exercise"
+      ],
+      "terms": [
+        "truth vector",
+        "matrix to truth table",
+        "row variables",
+        "column variables",
+        "__pad0",
+        "cm_matrix_to_tt"
+      ],
+      "claims": [
+        {
+          "text": "Three fixtures return [0, 0, 0, 1] for ordered axes, [0, 0, 1, 0] for a different matrix with swapped axes, and [0, 1, 1, 1] after ignoring a padding axis. The converter takes the zero slice of each padding axis before permuting the actual variables into x0, x1, … order.",
+          "sources": [
+            {
+              "path": "tests/test_truth_table_conversion.py",
+              "lines": [
+                6,
+                30
+              ],
+              "label": "Three tiny matrices and their expected flat rows"
+            },
+            {
+              "path": "cm_bench.py",
+              "lines": [
+                1507,
+                1521
+              ],
+              "label": "Project padding and restore x0 … xn ordering"
+            }
+          ]
+        },
+        {
+          "text": "Run from the checkout root with the development requirements installed. Expected result: three passing tests.",
+          "sources": [
+            {
+              "path": "requirements-dev.txt",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Development dependencies and pytest runner"
+            },
+            {
+              "path": "tests/test_truth_table_conversion.py",
+              "lines": [
+                6,
+                30
+              ],
+              "label": "Three tiny matrices and their expected flat rows"
+            }
+          ]
+        },
+        {
+          "text": "python -m pytest -q tests/test_truth_table_conversion.py",
+          "sources": [
+            {
+              "path": "tests/test_truth_table_conversion.py",
+              "lines": [
+                6,
+                30
+              ],
+              "label": "Three tiny matrices and their expected flat rows"
+            }
+          ],
+          "format": "command"
+        },
+        {
+          "text": "For a separate hands-on construction, materialize the course’s four-variable fixture. With A,B on rows and C,D on columns, the result has three rows [0, 1, 1, 1] and a final row [1, 0, 0, 0].",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+              "lines": [
+                3,
+                11
+              ],
+              "label": "Four-variable conceptual fixture and axis order"
+            },
+            {
+              "path": "cm_build.py",
+              "lines": [
+                26,
+                54
+              ],
+              "label": "Named axes, fixed inputs and dense return"
+            }
+          ]
+        },
+        {
+          "text": "python -c \"from cm_exprlib import Var, And, Or, Xor; from cm_build import compile_expr_to_cm; a,b,c,d = map(Var,range(4)); print(compile_expr_to_cm(Xor(And(a,b),Or(c,d)), ['x0','x1'], ['x2','x3'], {}).astype(int).tolist())\"",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+              "lines": [
+                3,
+                11
+              ],
+              "label": "Four-variable conceptual fixture and axis order"
+            },
+            {
+              "path": "cm_build.py",
+              "lines": [
+                26,
+                54
+              ],
+              "label": "Named axes, fixed inputs and dense return"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "vector-truth-table-evaluator",
+      "title": "Vectorized truth-table reference",
+      "type": "Implementation",
+      "group": "Implementation",
+      "aliases": [
+        "eval_expr_tt",
+        "all_assignments_tt"
+      ],
+      "terms": [
+        "MSB first",
+        "all assignments",
+        "reference",
+        "expression tree",
+        "bit vector",
+        "truth table"
+      ],
+      "claims": [
+        {
+          "text": "The reference enumerates all assignments in most-significant-bit-first variable order and evaluates each expression operation over the resulting columns. A table for n variables contains 2ⁿ rows.",
+          "sources": [
+            {
+              "path": "cm_exprlib.py",
+              "lines": [
+                69,
+                98
+              ],
+              "label": "MSB-first assignments and vectorized expression evaluation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shared-course-expression",
+      "title": "Count the outputs of a shared Boolean expression",
+      "type": "Teaching material",
+      "group": "Foundations",
+      "aliases": [
+        "ex-repeated-subexpression",
+        "Shared Boolean expression exercise"
+      ],
+      "terms": [
+        "five-input rule",
+        "subexpression",
+        "truth table",
+        "CSE",
+        "five true rows"
+      ],
+      "claims": [
+        {
+          "text": "The course defines S = A AND B and uses S twice in F = (S AND C AND D) OR (S AND E). Fixing the input order to A,B,C,D,E gives 32 assignments. If A and B are both true, three of the remaining eight assignments have E false and fail the expression. The other five succeed.",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-repeated-subexpression.json",
+              "lines": [
+                3,
+                11
+              ],
+              "label": "Repeated subexpression, input order and teaching purpose"
+            },
+            {
+              "path": "cm_exprlib.py",
+              "lines": [
+                69,
+                98
+              ],
+              "label": "MSB-first assignments and vectorized expression evaluation"
+            }
+          ]
+        },
+        {
+          "text": "Run the following finite exercise from the checkout root. The first output counts all rows and the second counts true rows. The expected output is 32 5.",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-repeated-subexpression.json",
+              "lines": [
+                3,
+                11
+              ],
+              "label": "Repeated subexpression, input order and teaching purpose"
+            },
+            {
+              "path": "cm_exprlib.py",
+              "lines": [
+                69,
+                98
+              ],
+              "label": "MSB-first assignments and vectorized expression evaluation"
+            },
+            {
+              "path": "requirements.txt",
+              "lines": [
+                1,
+                6
+              ],
+              "label": "Runtime dependencies"
+            }
+          ]
+        },
+        {
+          "text": "python -c \"from cm_exprlib import Var, And, Or, eval_expr_tt; a,b,c,d,e=map(Var,range(5)); s=And(a,b); f=Or(And(And(s,c),d),And(s,e)); t=eval_expr_tt(f,5); print(t.size,int(t.sum()))\"",
+          "sources": [
+            {
+              "path": "docs/video_factory/deep_series/examples/ex-repeated-subexpression.json",
+              "lines": [
+                3,
+                11
+              ],
+              "label": "Repeated subexpression, input order and teaching purpose"
+            },
+            {
+              "path": "cm_exprlib.py",
+              "lines": [
+                69,
+                98
+              ],
+              "label": "MSB-first assignments and vectorized expression evaluation"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "shared-dag-roundtrip-lab",
+      "title": "Round-trip a shared expression through two JSON formats",
+      "type": "Teaching material",
+      "group": "Implementation",
+      "aliases": [
+        "DAG and tree round-trip exercise"
+      ],
+      "terms": [
+        "serialization",
+        "v1",
+        "v2",
+        "shared parity",
+        "JSON",
+        "node references",
+        "backward compatibility"
+      ],
+      "claims": [
+        {
+          "text": "The five-variable fixture uses the same parity term in two branches. After writing and reading v2, the truth table agrees on all 32 assignments and each stored definition corresponds to one restored object. The unversioned v1 document also restores the same truth values, but produces more expression objects than the original graph.",
+          "sources": [
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                33,
+                45
+              ],
+              "label": "Shared parity fixture and v2 round trip"
+            },
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                65,
+                72
+              ],
+              "label": "v1 truth equality and larger object count"
+            },
+            {
+              "path": "cm_expr_serde.py",
+              "lines": [
+                3,
+                22
+              ],
+              "label": "Nested-tree and node-reference formats"
+            },
+            {
+              "path": "cm_expr_serde.py",
+              "lines": [
+                152,
+                162
+              ],
+              "label": "Read v2 or unversioned v1"
+            }
+          ]
+        },
+        {
+          "text": "From the checkout root with the development requirements installed, run both fixtures. Expected result: two passing tests.",
+          "sources": [
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                33,
+                45
+              ],
+              "label": "Shared parity fixture and v2 round trip"
+            },
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                65,
+                72
+              ],
+              "label": "v1 truth equality and larger object count"
+            },
+            {
+              "path": "requirements-dev.txt",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Development dependencies and pytest runner"
+            }
+          ]
+        },
+        {
+          "text": "python -m pytest -q tests/test_expr_serde_v2.py -k 'dag_roundtrip_preserves_semantics_and_sharing or v1_tree_documents_still_parse_identically'",
+          "sources": [
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                33,
+                45
+              ],
+              "label": "Shared parity fixture and v2 round trip"
+            },
+            {
+              "path": "tests/test_expr_serde_v2.py",
+              "lines": [
+                65,
+                72
+              ],
+              "label": "v1 truth equality and larger object count"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "pair-fallback-lab",
+      "title": "Observe pair fusion and its four-assignment fallback",
+      "type": "Teaching material",
+      "group": "Implementation",
+      "aliases": [
+        "Pair compiler fallback exercise"
+      ],
+      "terms": [
+        "four-assignment fallback",
+        "pure_structural",
+        "full_retabulation",
+        "signed operands",
+        "token fusions"
+      ],
+      "claims": [
+        {
+          "text": "One fixture ORs two signed binary expressions, aligns two primitive tokens and records one fusion with zero direct retabulations. A second fixture computes (x0 AND x1) XOR x0 and records zero fusions and one direct retabulation. Both returned matrices equal the eager compiler’s matrix on the declared one-row-variable and one-column-variable layout.",
+          "sources": [
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                89,
+                109
+              ],
+              "label": "Aligned compound expression and fusion counters"
+            },
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                112,
+                127
+              ],
+              "label": "Counterexample to automatic fusion and fallback counters"
+            }
+          ]
+        },
+        {
+          "text": "From the checkout root with the development requirements installed, select these two cases. Expected result: two passing tests.",
+          "sources": [
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                89,
+                109
+              ],
+              "label": "Aligned compound expression and fusion counters"
+            },
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                112,
+                127
+              ],
+              "label": "Counterexample to automatic fusion and fallback counters"
+            },
+            {
+              "path": "requirements-dev.txt",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Development dependencies and pytest runner"
+            }
+          ]
+        },
+        {
+          "text": "python -m pytest -q tests/test_cm_pair_alignment.py -k 'fuses_aligned_compound_operators or retains_four_assignment_fallback'",
+          "sources": [
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                89,
+                109
+              ],
+              "label": "Aligned compound expression and fusion counters"
+            },
+            {
+              "path": "tests/test_cm_pair_alignment.py",
+              "lines": [
+                112,
+                127
+              ],
+              "label": "Counterexample to automatic fusion and fallback counters"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    },
+    {
+      "id": "lazy-truth-table-check",
+      "title": "Check 400 seeded formulas against their truth tables",
+      "type": "Teaching material",
+      "group": "Evidence",
+      "aliases": [
+        "Lazy compiler property check"
+      ],
+      "terms": [
+        "seed 20260914",
+        "local implementation check",
+        "read-only check",
+        "400 formulas",
+        "finite enumeration",
+        "mutation check"
+      ],
+      "claims": [
+        {
+          "text": "This repository check generates 50 formulas for each input count from one through eight, passing max_depth=5 and using NumPy seed 20260914. For every sampled formula it checks every assignment against the reference truth table. The sampled formula set and fixed seed bound the result.",
+          "sources": [
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                35,
+                62
+              ],
+              "label": "Seeded generators, complete per-formula enumeration and reference comparison"
+            },
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                62,
+                85
+              ],
+              "label": "Failure list, mutation test and stated scope"
+            }
+          ]
+        },
+        {
+          "text": "From the checkout root, run the command below. In the Atlas review it reported random_expressions_checked = 400, truth_table_failures = [], all_random_checks_passed = true and combine_pointwise_mutates_first_argument = false. The final field concerns one separate pair of small input arrays.",
+          "sources": [
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                17,
+                32
+              ],
+              "label": "Read-only checkout selection and imports"
+            },
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                35,
+                62
+              ],
+              "label": "Seeded generators, complete per-formula enumeration and reference comparison"
+            },
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                62,
+                85
+              ],
+              "label": "Failure list, mutation test and stated scope"
+            }
+          ]
+        },
+        {
+          "text": "python paper_program/01_audit/check_local_implementation.py",
+          "sources": [
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                17,
+                32
+              ],
+              "label": "Read-only checkout selection and imports"
+            },
+            {
+              "path": "paper_program/01_audit/check_local_implementation.py",
+              "lines": [
+                62,
+                85
+              ],
+              "label": "Failure list, mutation test and stated scope"
+            }
+          ],
+          "format": "command"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "bra-ket-rendering-lab",
+      "type": "illustrates",
+      "to": "cm-selection",
+      "claim": "The scalar examples apply a row selector and a column selector to read XOR and implication at the same input pair.",
+      "sources": [
+        {
+          "path": "cm_render.py",
+          "lines": [
+            188,
+            205
+          ],
+          "label": "Four examples, basis and command-line switches"
+        },
+        {
+          "path": "cm_render.py",
+          "lines": [
+            105,
+            125
+          ],
+          "label": "Apply the Boolean row, operator and column"
+        }
+      ]
+    },
+    {
+      "from": "operator-difference-lab",
+      "type": "uses",
+      "to": "correspondence-matrix",
+      "claim": "The quotient exercise compares the entries of two named 2 × 2 Boolean operator matrices on the same basis.",
+      "sources": [
+        {
+          "path": "cm_operator_difference.py",
+          "lines": [
+            80,
+            98
+          ],
+          "label": "Aligned directional and symmetric difference"
+        },
+        {
+          "path": "tests/test_operator_quotient.py",
+          "lines": [
+            36,
+            44
+          ],
+          "label": "Both directions of the OR and AND example"
+        },
+        {
+          "path": "operator_quotient_2x2_table.csv",
+          "lines": [
+            166,
+            166
+          ],
+          "label": "Ordered pair OR, AND and its named results"
+        }
+      ]
+    },
+    {
+      "from": "truth-layout-conversion-lab",
+      "type": "illustrates",
+      "to": "four-variable-layout",
+      "claim": "The hands-on construction uses the exact formula and axis partition of the conceptual course fixture.",
+      "sources": [
+        {
+          "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+          "lines": [
+            3,
+            11
+          ],
+          "label": "Four-variable conceptual fixture and axis order"
+        },
+        {
+          "path": "cm_build.py",
+          "lines": [
+            26,
+            54
+          ],
+          "label": "Named axes, fixed inputs and dense return"
+        }
+      ]
+    },
+    {
+      "from": "truth-layout-conversion-lab",
+      "type": "uses",
+      "to": "dense-cm-builder",
+      "claim": "The four-variable construction supplies two row names and two column names to the dense builder.",
+      "sources": [
+        {
+          "path": "cm_build.py",
+          "lines": [
+            26,
+            54
+          ],
+          "label": "Named axes, fixed inputs and dense return"
+        },
+        {
+          "path": "docs/video_factory/deep_series/examples/ex-truth-layout-4.json",
+          "lines": [
+            3,
+            11
+          ],
+          "label": "Four-variable conceptual fixture and axis order"
+        }
+      ]
+    },
+    {
+      "from": "shared-course-expression",
+      "type": "uses",
+      "to": "vector-truth-table-evaluator",
+      "claim": "The exercise evaluates the course’s five-variable formula over every assignment using the vectorized reference.",
+      "sources": [
+        {
+          "path": "docs/video_factory/deep_series/examples/ex-repeated-subexpression.json",
+          "lines": [
+            3,
+            11
+          ],
+          "label": "Repeated subexpression, input order and teaching purpose"
+        },
+        {
+          "path": "cm_exprlib.py",
+          "lines": [
+            69,
+            98
+          ],
+          "label": "MSB-first assignments and vectorized expression evaluation"
+        }
+      ]
+    },
+    {
+      "from": "shared-dag-roundtrip-lab",
+      "type": "uses",
+      "to": "vector-truth-table-evaluator",
+      "claim": "Both round-trip tests compare complete truth tables returned by eval_expr_tt on five variables.",
+      "sources": [
+        {
+          "path": "tests/test_expr_serde_v2.py",
+          "lines": [
+            33,
+            45
+          ],
+          "label": "Shared parity fixture and v2 round trip"
+        },
+        {
+          "path": "tests/test_expr_serde_v2.py",
+          "lines": [
+            65,
+            72
+          ],
+          "label": "v1 truth equality and larger object count"
+        },
+        {
+          "path": "cm_exprlib.py",
+          "lines": [
+            69,
+            98
+          ],
+          "label": "MSB-first assignments and vectorized expression evaluation"
+        }
+      ]
+    },
+    {
+      "from": "pair-fallback-lab",
+      "type": "checks",
+      "to": "pair-compiler",
+      "claim": "Both cases call the pair compiler, compare with the eager matrix and assert the selected fusion or fallback counters.",
+      "sources": [
+        {
+          "path": "tests/test_cm_pair_alignment.py",
+          "lines": [
+            89,
+            109
+          ],
+          "label": "Aligned compound expression and fusion counters"
+        },
+        {
+          "path": "tests/test_cm_pair_alignment.py",
+          "lines": [
+            112,
+            127
+          ],
+          "label": "Counterexample to automatic fusion and fallback counters"
+        },
+        {
+          "path": "cm_build_pair.py",
+          "lines": [
+            564,
+            579
+          ],
+          "label": "Matrix-returning wrapper delegates to the token-only compiler"
+        }
+      ]
+    },
+    {
+      "from": "lazy-truth-table-check",
+      "type": "uses",
+      "to": "vector-truth-table-evaluator",
+      "claim": "The local checker constructs the reference truth table and compares it with values read from the lazy matrix.",
+      "sources": [
+        {
+          "path": "paper_program/01_audit/check_local_implementation.py",
+          "lines": [
+            35,
+            62
+          ],
+          "label": "Seeded generators, complete per-formula enumeration and reference comparison"
+        },
+        {
+          "path": "cm_exprlib.py",
+          "lines": [
+            69,
+            98
+          ],
+          "label": "MSB-first assignments and vectorized expression evaluation"
+        }
+      ]
+    }
+  ]
+}

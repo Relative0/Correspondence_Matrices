@@ -1,0 +1,215 @@
+{
+  "nodes": [
+    {
+      "id": "p13-timing-audit",
+      "title": "What the P13 source timer included",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "P13 timer audit"
+      ],
+      "terms": [
+        "outer timer",
+        "case-balanced",
+        "wrapper",
+        "Gate-P",
+        "source pipeline",
+        "36 cases"
+      ],
+      "claims": [
+        {
+          "text": "The outer timer included correctness and reporting. The audit reconstructed build-plus-compiler time by adding the two nanosecond measurements within each raw trial before taking medians. Across 36 Gate-P cases, the case-balanced P13/direct time ratio was 1.016459 on the outer timer and 1.052094 on the reconstruction.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/statistics_audit.md",
+              "lines": [
+                25,
+                41
+              ],
+              "label": "P13 audit · timers, ratios and intervals",
+              "live": "results/2026-09-30/research-register/p-series/statistics_audit.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P1_P13_source_results_and_audit.zip",
+              "member": "audit_p1_p13_20260918/CM_P1_P13_AUDIT_DELIVERABLES_2026-09-18/audit_p1_p13_20260918/statistics_case_medians.csv",
+              "label": "P11–P13 per-case medians",
+              "live": "results/2026-09-30/research-register/p-series/P1_P13_source_results_and_audit.zip"
+            }
+          ]
+        },
+        {
+          "text": "The reconstructed 95% case-bootstrap interval was 0.962738–1.121505. The result missed the frozen improvement gate. This was a reanalysis of saved observations; it did not time a new production endpoint.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/statistics_audit.md",
+              "lines": [
+                9,
+                23
+              ],
+              "label": "Scope of the saved-row audit",
+              "live": "results/2026-09-30/research-register/p-series/statistics_audit.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/statistics_audit.md",
+              "lines": [
+                25,
+                41
+              ],
+              "label": "P13 audit · timers, ratios and intervals",
+              "live": "results/2026-09-30/research-register/p-series/statistics_audit.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p14-recipe-gate",
+      "title": "P14 dispatch missed the direct baseline",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "P14-PY0",
+        "P14 recipe gate"
+      ],
+      "terms": [
+        "observer",
+        "direct lowering",
+        "natural cones",
+        "held-out",
+        "simultaneous intervals",
+        "aggregation"
+      ],
+      "claims": [
+        {
+          "text": "Three sequential workers tested 384 synthetic cases and 107 natural circuit cones from 14 design families. All seven implementations passed the correctness gate. On the recipe endpoint, exact dispatch divided by direct lowering had case-balanced geometric mean time ratios of 1.0508 (synthetic) and 1.0607 (natural). The production gate failed.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md",
+              "lines": [
+                3,
+                20
+              ],
+              "label": "P14 execution · decision, recipe cases and workers",
+              "live": "results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md",
+              "lines": [
+                24,
+                35
+              ],
+              "label": "Paired recipe comparisons and simultaneous intervals",
+              "live": "results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_frozen_trial.zip",
+              "member": "audit_p1_p13_20260918/p14_py0/P14_RESULTS.json",
+              "label": "Frozen P14 comparison rows",
+              "live": "results/2026-09-30/research-register/p-series/P14_frozen_trial.zip"
+            }
+          ]
+        },
+        {
+          "text": "Against the minimal observer, the natural estimate was 0.9610, with a simultaneous 98.75% interval of 0.9411–1.0001. In the synthetic comparison with direct lowering, an aggregate-time ratio of 0.9899 favored dispatch while the preregistered case-balanced ratio favored direct lowering.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md",
+              "lines": [
+                24,
+                35
+              ],
+              "label": "Paired recipe comparisons and simultaneous intervals",
+              "live": "results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md"
+            },
+            {
+              "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_frozen_trial.zip",
+              "member": "audit_p1_p13_20260918/p14_py0/P14_RESULTS.json",
+              "label": "Frozen P14 comparison rows",
+              "live": "results/2026-09-30/research-register/p-series/P14_frozen_trial.zip"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "p-series-guide",
+      "to": "p13-timing-audit",
+      "type": "documents",
+      "claim": "The phase guide identifies the P11–P13 case-balanced gate. The timing audit recovers the P13 comparison from its saved measurements.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/cm_p_series_study_guide_template.html",
+          "lines": [
+            72,
+            83
+          ],
+          "label": "Phase guide · timing boundaries",
+          "live": "p-series-study-guide.html#how"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/statistics_audit.md",
+          "lines": [
+            25,
+            41
+          ],
+          "label": "P13 audit · timers, ratios and intervals",
+          "live": "results/2026-09-30/research-register/p-series/statistics_audit.md"
+        }
+      ]
+    },
+    {
+      "from": "timing-boundaries",
+      "to": "p13-timing-audit",
+      "type": "illustrates with",
+      "claim": "Including shared verification and reporting work changes the ratio even when both arms pay that cost.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/statistics_audit.md",
+          "lines": [
+            25,
+            41
+          ],
+          "label": "P13 audit · timers, ratios and intervals",
+          "live": "results/2026-09-30/research-register/p-series/statistics_audit.md"
+        }
+      ]
+    },
+    {
+      "from": "p-series-guide",
+      "to": "p14-recipe-gate",
+      "type": "documents",
+      "claim": "The guide records the P14 no-go. The execution report gives the simultaneous intervals for the recipe comparison.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/cm_p_series_study_guide_template.html",
+          "lines": [
+            75,
+            81
+          ],
+          "label": "P14 decision in the phase guide",
+          "live": "p-series-study-guide.html#how"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md",
+          "lines": [
+            24,
+            35
+          ],
+          "label": "Paired recipe comparisons and simultaneous intervals",
+          "live": "results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md"
+        },
+        {
+          "path": "deliverables_n22_24/master_explainer_2026_08_03/results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md",
+          "lines": [
+            3,
+            20
+          ],
+          "label": "P14 execution · decision, recipe cases and workers",
+          "live": "results/2026-09-30/research-register/p-series/P14_EXECUTION_REPORT.md"
+        }
+      ]
+    }
+  ]
+}

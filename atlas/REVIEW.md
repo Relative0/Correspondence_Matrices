@@ -1,3 +1,26 @@
+# Atlas edition 2026-12-29.2
+
+The second edition uses public main `487bf9d4f48c7e2f371e1699e0fdef74d495e7c6` as its evidence pin. The 48 paths cited by the first edition have identical Git blobs at both pins. The homepage, original studies and release workflow are outside this change.
+
+## Second-pass coverage
+
+The Atlas adds **34 entries, 61 claims and 38 directional relationships**, bringing the totals to 94 entries, 136 claims and 101 edges. The new shards cover 11 paper and mathematics records, eight runnable learning or implementation records, and 15 experimental or measurement records. Each relationship has a source and a directional statement.
+
+- **Repository.** Of the 258 newly named paths, 239 were individually unreviewed at the old pin, ten are manuscript illustrations or previews previously counted among excluded art assets, and nine arrived with the first Atlas release. The ledger now names 685 of 22,359 paths. It distinguishes 506 canonical included paths, 179 duplicate paths, 2,948 scope exclusions and 18,726 paths without individual review. The graph cites 114 source files.
+- **Pages.** The signed-out crawl checked all 127 prior file routes and 34 additional ones, plus the homepage directory alias. The 161 file routes all returned HTTP 200. There were 459 inferred published files at the evidence pin. The crawl additionally compared 27 small reviewed downloads with the pinned source bytes and verified 44 neural-export entries against their manifest sizes and digests. Coverage describes the site as it stood at the evidence pin, before this edition added the source groups page.
+- **Copies and editions.** The duplicate ledger groups 227 paths into 48 sets sharing Git blob identity. It also verifies the September 26 compiler PDF byte-for-byte against its named archive member. Raster previews, editable sources and versions with changed behavior are labelled separately. The [source groups page](../deliverables_n22_24/master_explainer_2026_08_03/results/atlas/sources.html) provides ordinary text links to each reviewed group.
+- **Omissions.** Three older reports named original CSVs absent from the evidence pin. The new graph omits quantitative assertions relying on those missing rows. Several related storyboards specify conceptual fixtures or how to assemble media. Those are recorded separately from executable evidence.
+
+## Evidence and behavior checks
+
+- Read the cited mathematical and paper passages. Validated all three PDFs against their physical page counts and content digests. Compared the September 22 and September 26 compiler revisions and their format companions. Recomputed the 64-formula token-output ratio from the archived 3,840 timing rows.
+- Executed the eight published example commands locally. The renderer produced four selection steps. Nine selected pytest cases passed. The separate seeded check passed 400 ordinary Boolean formulas. Each exercise gives the input, expected result and executable command.
+- Independently checked the new benchmark claims against the cited saved raw rows and summaries, keeping repetitions, hosts and timing boundaries separate. For P13 the 36-case outer ratio is 1.016459 and the reconstructed ratio is 1.052094. For the P14 synthetic recipe comparison, the case-balanced ratio is 1.050843 and the summed-median ratio is 0.989905. These are reanalyses of the published runs.
+- Rebuild using `python3 -B atlas/inventory.py --check`, `python3 -B atlas/build.py`, `python3 -B atlas/build.py --check`, and `python3 -B atlas/test_registry.py`. The offline checks verify the archive-member comparison, PDF ranges, pinned sources, asset list and generated outputs. The existing homepage browser suite now visits each new reading path, the published paper link, a runnable command, a qualified benchmark and the source groups page.
+- To revert this edition, revert its release commit on main through the ordinary Pages workflow. Recheck the prior edition’s homepage link, graph and citations. The first edition’s original review follows.
+
+---
+
 # Atlas edition 2026-12-29.1
 
 ## Release basis

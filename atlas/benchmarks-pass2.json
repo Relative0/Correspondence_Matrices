@@ -1,0 +1,1086 @@
+{
+  "nodes": [
+    {
+      "id": "paper-exact-forward-run",
+      "title": "Historical exact forward-evaluation run",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "paper_exact"
+      ],
+      "terms": [
+        "ordinary expressions",
+        "balanced layout",
+        "truth-table extraction"
+      ],
+      "claims": [
+        {
+          "text": "The paper benchmark driver requests five ordinary expressions at each of 4, 8, 12 and 16 variables. It sets depth 4, seed 123, balanced layout, threshold 7 and 50 repeated evaluations. The archived table contains the requested 20 rows.",
+          "sources": [
+            {
+              "path": "run_paper_benchmarks.ps1",
+              "lines": [
+                8,
+                16
+              ],
+              "label": "Exact benchmark invocation and disabled comparison arms"
+            },
+            {
+              "path": "paper_exact_summary.csv",
+              "lines": [
+                2,
+                5
+              ],
+              "label": "One summary row per width · medians in seconds"
+            }
+          ]
+        },
+        {
+          "text": "At 16 variables the reported median evaluation was 86.50 μs for the CM no-reinflate path and 32.80 μs for BitSet. Both timing columns exclude truth-table extraction. Each median summarizes five expressions in this stratum.",
+          "sources": [
+            {
+              "path": "paper_exact_raw.csv",
+              "lines": [
+                17,
+                21
+              ],
+              "label": "All five 16-variable rows · timings in seconds"
+            },
+            {
+              "path": "paper_exact_summary.csv",
+              "lines": [
+                2,
+                5
+              ],
+              "label": "One summary row per width · medians in seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper-exact-cache-window",
+      "title": "Repeated evaluation of a compiled expression",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "paper exact cached execution"
+      ],
+      "terms": [
+        "compile once",
+        "steady state",
+        "repeated evaluations",
+        "microseconds"
+      ],
+      "claims": [
+        {
+          "text": "The separate execution-only columns time repeated use of each compiled expression. At 16 variables, the five per-expression measurements yielded medians of 51.25 μs for CM no-reinflate and 20.79 μs for BitSet. The run requested 50 evaluations per expression.",
+          "sources": [
+            {
+              "path": "CM_persistent_cache_report.md",
+              "lines": [
+                43,
+                49
+              ],
+              "label": "Per-evaluation reporting contract"
+            },
+            {
+              "path": "paper_exact_raw.csv",
+              "lines": [
+                17,
+                21
+              ],
+              "label": "All five 16-variable rows · timings in seconds"
+            },
+            {
+              "path": "paper_exact_summary.csv",
+              "lines": [
+                2,
+                5
+              ],
+              "label": "One summary row per width · medians in seconds"
+            },
+            {
+              "path": "run_paper_benchmarks.ps1",
+              "lines": [
+                8,
+                16
+              ],
+              "label": "Exact benchmark invocation and disabled comparison arms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper-exact-materialization",
+      "title": "Dense output versus packed return",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "paper exact materialization flags"
+      ],
+      "terms": [
+        "materialization",
+        "packed return",
+        "output contract",
+        "dense matrix"
+      ],
+      "claims": [
+        {
+          "text": "All 20 exact-run rows mark final CM materialization for the ordinary CM evaluator and clear that flag for the no-reinflate evaluator. All 20 no-reinflate rows recorded the packed return representation. A caller requiring a dense matrix has a different output requirement.",
+          "sources": [
+            {
+              "path": "CM_no_reinflation_report.md",
+              "lines": [
+                27,
+                40
+              ],
+              "label": "Packed return path and final-output bypass"
+            },
+            {
+              "path": "paper_exact_raw.csv",
+              "lines": [
+                2,
+                21
+              ],
+              "label": "Final materialization diagnostics for all 20 expressions"
+            },
+            {
+              "path": "paper_exact_summary.csv",
+              "lines": [
+                2,
+                5
+              ],
+              "label": "One summary row per width · medians in seconds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-b1-replay",
+      "title": "B1 frozen expression replay",
+      "type": "Reproduced experiment",
+      "group": "Experiments",
+      "aliases": [
+        "B1 corrected E3 replay"
+      ],
+      "terms": [
+        "synthetic formulas",
+        "blocked schedule",
+        "round robin",
+        "common subexpression elimination"
+      ],
+      "claims": [
+        {
+          "text": "The B1 replay ran 192 synthetic formulas on one Windows machine. In the blocked schedule the geometric mean of CM/plain-CSE kernel time was 0.8876. The round-robin summary for the same formulas was 0.9336. Each ratio uses its own schedule.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_B1_E3_REPLAY_REPORT_2026-08-03.md",
+              "lines": [
+                7,
+                19
+              ],
+              "label": "Frozen corpus, four execution arms and independent reaggregation"
+            },
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_gap_e3_corrected_summary_2026_08_02.csv",
+              "lines": [
+                31,
+                31
+              ],
+              "label": "Blocked schedule · all 192 formulas"
+            },
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_gap_e3_corrected_summary_2026_08_02.csv",
+              "lines": [
+                61,
+                61
+              ],
+              "label": "Round-robin schedule · all 192 formulas"
+            },
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_B1_E3_REPLAY_REPORT_2026-08-03.md",
+              "lines": [
+                3,
+                5
+              ],
+              "label": "Source revision and execution platform"
+            }
+          ]
+        },
+        {
+          "text": "The stronger sharing-aware CSE-flat control gave a CM/CSE-flat kernel ratio of 1.0038 on this replay. The archived comparison had favored CM slightly. The authors classify the change in sign as consistent with parity on this workload.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/b1_acceptance_check_results_2026_08_03.json",
+              "lines": [
+                15,
+                23
+              ],
+              "label": "Archive comparison and sharing-aware flat-control result"
+            },
+            {
+              "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_B1_E3_REPLAY_REPORT_2026-08-03.md",
+              "lines": [
+                25,
+                37
+              ],
+              "label": "Comparator, change in sign and single-machine scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-b2-wrapper",
+      "title": "B2 public-wrapper timing boundary",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "B2 wrapper benchmark"
+      ],
+      "terms": [
+        "public wrapper",
+        "warm process",
+        "cached",
+        "bare BitSet"
+      ],
+      "claims": [
+        {
+          "text": "B2 compared the public CM wrapper with bare BitSet on 192 exact-support formulas in six live-width groups. Seven paired rounds alternated the arm order. At 16 live variables, median CM/BitSet was 1.40 with programs prebuilt and 3.79 when both sides compiled on each warm-process call.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+              "lines": [
+                3,
+                17
+              ],
+              "label": "Cohort, paired schedule, warm process and fallback"
+            },
+            {
+              "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_b2_wrapper_summary_2026_08_03.csv",
+              "lines": [
+                11,
+                12
+              ],
+              "label": "16 live variables · cached and uncached paths"
+            },
+            {
+              "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+              "lines": [
+                19,
+                28
+              ],
+              "label": "Wrapper and bare BitSet by live width"
+            }
+          ]
+        },
+        {
+          "text": "At four live variables the BitSet path falls back to bigint. The authors skipped uncached comparison there because a separate per-call compile cost could not be measured. That stratum has only the cached result.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+              "lines": [
+                3,
+                17
+              ],
+              "label": "Cohort, paired schedule, warm process and fallback"
+            },
+            {
+              "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_b2_wrapper_summary_2026_08_03.csv",
+              "lines": [
+                2,
+                4
+              ],
+              "label": "k=4 cached row and the following k=6 regimes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-b4-output-guard",
+      "title": "B4 reduced-output guard sweep",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "B4 guard and decline sweep"
+      ],
+      "terms": [
+        "live variables",
+        "nominal width",
+        "declined evaluations",
+        "oversized output"
+      ],
+      "claims": [
+        {
+          "text": "B4 combined five nominal widths (16 through 24, by twos) and three generation depths. Across 15 cells of 200 trials each, 779 requests were declined. The published cell records report zero wrong guard decisions and zero oversized outputs. The archive preserves the cell totals.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_B4_GUARD_FAMILY_SWEEP_REPORT_2026-08-03.md",
+              "lines": [
+                9,
+                22
+              ],
+              "label": "Guard grid and the separate controlled-width experiment"
+            },
+            {
+              "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_b4_guard_summary_2026_08_03.csv",
+              "lines": [
+                2,
+                16
+              ],
+              "label": "Complete 15-cell guard summary"
+            },
+            {
+              "path": "deliverables_n22_24/b4_sweep_2026_08_03/cm_b4_sweep_results_2026_08_03.json",
+              "lines": [
+                17,
+                212
+              ],
+              "label": "Recorded guard cells"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-b4-ambient-width",
+      "title": "B4 ambient-width timing panel",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "B4 controlled live width"
+      ],
+      "terms": [
+        "dead variables",
+        "ambient axes",
+        "symmetric BitSet",
+        "formula placement"
+      ],
+      "claims": [
+        {
+          "text": "A separate B4 panel placed 24 exact-support formulas at three ambient widths each. Seven paired rounds compared the wrapper with a BitSet evaluator using matching word engines. At live width 16 the geometric mean CM/BitSet times were 1.29, 1.33 and 1.33 for ambient widths 16, 20 and 24. Each cell contains eight formulas.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_B4_GUARD_FAMILY_SWEEP_REPORT_2026-08-03.md",
+              "lines": [
+                18,
+                35
+              ],
+              "label": "Matched engines, cohort and superseded interpretation"
+            },
+            {
+              "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_b4_headline_summary_2026_08_03.csv",
+              "lines": [
+                8,
+                10
+              ],
+              "label": "Live width 16 · three ambient widths"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-bx1-engines",
+      "title": "BX1 prebuilt kernel crossover",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "BX1 engine crossover"
+      ],
+      "terms": [
+        "recursive bigint",
+        "flat bigint",
+        "packed words",
+        "steady state",
+        "live width"
+      ],
+      "claims": [
+        {
+          "text": "BX1 timed three forward-evaluation engines with programs and environments already built. Eight formulas at each of ten live widths gave 80 formulas. Word-array versus flat-bigint geomean time was 2.75 at k=12 and 0.818 at k=16. Widths 13 through 15 were not sampled. The result is specific to this corpus and local machine.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_BX1_ENGINE_CROSSOVER_REPORT_2026-08-03.md",
+              "lines": [
+                3,
+                9
+              ],
+              "label": "Prebuilt kernels, cohort and local machine"
+            },
+            {
+              "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_bx1_crossover_summary_2026_08_03.csv",
+              "lines": [
+                10,
+                11
+              ],
+              "label": "k=12 and k=16 · words relative to flat bigint"
+            },
+            {
+              "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_BX1_ENGINE_CROSSOVER_REPORT_2026-08-03.md",
+              "lines": [
+                30,
+                43
+              ],
+              "label": "Crossover and workload dependence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-symmetric-successor",
+      "title": "Formula-balanced B2/B4 benchmark correction",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "audited v3 symmetric successor"
+      ],
+      "terms": [
+        "CSE-flat",
+        "formula cluster",
+        "denominator",
+        "geometric mean",
+        "public wrapper"
+      ],
+      "claims": [
+        {
+          "text": "The August V3 successor used 264 timed placements of 216 formulas. With each formula weighted equally, bare CM/CSE-flat kernel time was 0.891 (95% formula-cluster bootstrap interval 0.874–0.907). The public wrapper/CSE-flat time ratio was 3.094 (2.883–3.311). Both ratios use the same comparator. The intervals describe formula variation within this machine and run.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_inference.csv",
+              "lines": [
+                1,
+                3
+              ],
+              "label": "Formula-balanced bare-kernel and wrapper estimates and intervals"
+            },
+            {
+              "path": "deliverables_n22_24/corrections_2026_08_25/CM_BENCHMARK_AUDIT_CORRECTION_REPORT_2026-08-25.md",
+              "lines": [
+                97,
+                114
+              ],
+              "label": "Equal formula weights and scope of uncertainty"
+            },
+            {
+              "path": "deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_raw.csv",
+              "lines": [
+                242,
+                247
+              ],
+              "label": "B4 rows show repeated placements under the same formula ID"
+            }
+          ]
+        },
+        {
+          "text": "The 24 B4 formulas appear at three ambient widths each. Counting placements equally gives 0.897 for bare CM/CSE-flat. The report gives priority to the 0.891 formula-balanced estimate so these formulas each contribute one unit of weight.",
+          "sources": [
+            {
+              "path": "deliverables_n22_24/corrections_2026_08_25/CM_BENCHMARK_AUDIT_CORRECTION_REPORT_2026-08-25.md",
+              "lines": [
+                97,
+                114
+              ],
+              "label": "Equal formula weights and scope of uncertainty"
+            },
+            {
+              "path": "deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_inference.csv",
+              "lines": [
+                1,
+                3
+              ],
+              "label": "Formula-balanced bare-kernel and wrapper estimates and intervals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-compiler-memo",
+      "title": "Compiler identity-memo ablation",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "one-memo compile comparison"
+      ],
+      "terms": [
+        "structural UID",
+        "sharing-aware builder",
+        "compile time",
+        "memoization"
+      ],
+      "claims": [
+        {
+          "text": "In this paired compile experiment the candidate retains the structural UID memo and omits a redundant identity memo on the sharing-aware path. The geometric mean of candidate/baseline per-formula median time was 0.9601 on 272 stored BX1 and B2 formulas. All rows report matching canonical structures and packed outputs. The measured operation is compilation.",
+          "sources": [
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+              "lines": [
+                127,
+                145
+              ],
+              "label": "Identity memo and structural UID memo · paired compile comparison"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_bx1_b2_source_snapshot/scripts/cm_prepare_memo_ablation.py",
+              "lines": [
+                58,
+                92
+              ],
+              "label": "Frozen candidate compiler and paired timing routine"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_bx1_b2_raw.csv",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Raw paired compile schema and first three formula rows"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_bx1_b2_summary.json",
+              "lines": [
+                80,
+                96
+              ],
+              "label": "All 272 formulas · timing and equality summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-compiler-circuit-repeat",
+      "title": "Repeated memo ablation on circuit roots",
+      "type": "Reproduced experiment",
+      "group": "Experiments",
+      "aliases": [
+        "EPFL memo ablation repeat"
+      ],
+      "terms": [
+        "circuit roots",
+        "compile time",
+        "cluster bootstrap",
+        "external validation"
+      ],
+      "claims": [
+        {
+          "text": "The first EPFL run timed 129 roots from 19 circuits, with one warm-up per arm followed by five paired repetitions per root. Candidate/baseline compile time was 0.9768 by geometric mean, with 91 roots faster and 38 slower. The archived 95% circuit-cluster interval is 0.9547–0.9995. The source describes this as reused validation data.",
+          "sources": [
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_epfl_combined_summary.json",
+              "lines": [
+                13,
+                32
+              ],
+              "label": "Original 19-circuit aggregation and limitations"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_epfl_combined_summary.json",
+              "lines": [
+                3,
+                17
+              ],
+              "label": "Seven chunks, cluster unit and alternating schedule"
+            }
+          ]
+        },
+        {
+          "text": "The August 26 repeat on the same 129 root IDs recorded a ratio of 0.9746, with 111 faster and 18 slower. Both runs report zero canonical-structure or packed-output mismatches. The repeat uses the same circuits, so it adds another timing run rather than an independent workload.",
+          "sources": [
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_epfl_combined_summary.json",
+              "lines": [
+                13,
+                32
+              ],
+              "label": "Original 19-circuit aggregation and limitations"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/reruns/campaign-20260826-132038/memo_epfl_combined_summary.json",
+              "lines": [
+                39,
+                60
+              ],
+              "label": "Later repeat · overall summary for 129 roots"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/reruns/campaign-20260826-132038/memo_epfl_000_raw.csv",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "First repeated root IDs and paired median times"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-compile-allocation",
+      "title": "Peak allocation in the compiler smoke tests",
+      "type": "Qualified finding",
+      "group": "Experiments",
+      "aliases": [
+        "tracemalloc compiler smoke"
+      ],
+      "terms": [
+        "peak bytes",
+        "cold compile",
+        "Python allocations",
+        "resident memory"
+      ],
+      "claims": [
+        {
+          "text": "On 25 smoke records, candidate/baseline peak Python-traced bytes for a cold compile had a geometric mean of 0.8820. A second 25-row smoke comparison gave 0.8824. These figures measure traced allocation peaks during compilation. They do not estimate whole-process resident memory or memory retained after compilation.",
+          "sources": [
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+              "lines": [
+                147,
+                155
+              ],
+              "label": "Allocation measurement boundary and two smoke runs"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_smoke_summary.json",
+              "lines": [
+                81,
+                95
+              ],
+              "label": "All-record allocation summary"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_repro_smoke_raw.csv",
+              "lines": [
+                1,
+                4
+              ],
+              "label": "Explicit-arm smoke · paired peak-byte fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "august-instrumented-compile",
+      "title": "Instrumented B2 compile phases",
+      "type": "Published study",
+      "group": "Experiments",
+      "aliases": [
+        "B2 profiled smoke"
+      ],
+      "terms": [
+        "interning",
+        "rewrite",
+        "lowering",
+        "nanoseconds"
+      ],
+      "claims": [
+        {
+          "text": "For the six B2 inputs in the profiled smoke CSV, median interning time was 170,350 ns and median rewrite time was 110,750 ns. Lowering the CM program had a median of 83,500 ns. These are individual phase medians from an instrumented diagnostic sample.",
+          "sources": [
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/profiled_smoke_phases.csv",
+              "lines": [
+                3,
+                7
+              ],
+              "label": "B2 phase summary · nanoseconds"
+            },
+            {
+              "path": "docs/audits/2026-08-25-cm-deep-performance/profiled_smoke_raw.csv",
+              "lines": [
+                12,
+                17
+              ],
+              "label": "Six B2 records with separate phase timers"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "paper-exact-forward-run",
+      "to": "paper-exact-cache-window",
+      "type": "includes",
+      "claim": "The same 20 trial records carry both evaluation and cached execution-only columns. The driver enables repeat timing explicitly.",
+      "sources": [
+        {
+          "path": "run_paper_benchmarks.ps1",
+          "lines": [
+            8,
+            16
+          ],
+          "label": "Exact benchmark invocation and disabled comparison arms"
+        },
+        {
+          "path": "paper_exact_raw.csv",
+          "lines": [
+            17,
+            21
+          ],
+          "label": "All five 16-variable rows · timings in seconds"
+        }
+      ]
+    },
+    {
+      "from": "paper-exact-forward-run",
+      "to": "paper-exact-materialization",
+      "type": "includes",
+      "claim": "The archived exact-run table records final output-materialization flags alongside the two timing windows.",
+      "sources": [
+        {
+          "path": "paper_exact_raw.csv",
+          "lines": [
+            17,
+            21
+          ],
+          "label": "All five 16-variable rows · timings in seconds"
+        },
+        {
+          "path": "paper_exact_summary.csv",
+          "lines": [
+            2,
+            5
+          ],
+          "label": "One summary row per width · medians in seconds"
+        }
+      ]
+    },
+    {
+      "from": "paper-exact-materialization",
+      "to": "paper-exact-cache-window",
+      "type": "qualifies",
+      "claim": "The cached CM time comes from the path that bypasses final dense materialization. A timing comparison needs the requested output representation.",
+      "sources": [
+        {
+          "path": "CM_no_reinflation_report.md",
+          "lines": [
+            27,
+            40
+          ],
+          "label": "Packed return path and final-output bypass"
+        },
+        {
+          "path": "paper_exact_raw.csv",
+          "lines": [
+            17,
+            21
+          ],
+          "label": "All five 16-variable rows · timings in seconds"
+        }
+      ]
+    },
+    {
+      "from": "august-b1-replay",
+      "to": "timing-boundaries",
+      "type": "illustrates",
+      "claim": "The same frozen workload has separate blocked and round-robin estimates, with further dependence on the chosen comparison arm.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_gap_e3_corrected_summary_2026_08_02.csv",
+          "lines": [
+            31,
+            31
+          ],
+          "label": "Blocked schedule · all 192 formulas"
+        },
+        {
+          "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/CM_gap_e3_corrected_summary_2026_08_02.csv",
+          "lines": [
+            61,
+            61
+          ],
+          "label": "Round-robin result"
+        },
+        {
+          "path": "deliverables_n22_24/b1_e3_replay_2026_08_03/b1_acceptance_check_results_2026_08_03.json",
+          "lines": [
+            15,
+            23
+          ],
+          "label": "Archive comparison and sharing-aware flat-control result"
+        }
+      ]
+    },
+    {
+      "from": "august-b2-wrapper",
+      "to": "timing-boundaries",
+      "type": "illustrates",
+      "claim": "B2 times the public wrapper and bare evaluator under distinct cached and fresh-per-call regimes within a warm process.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+          "lines": [
+            3,
+            17
+          ],
+          "label": "Cohort, paired schedule, warm process and fallback"
+        },
+        {
+          "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_b2_wrapper_summary_2026_08_03.csv",
+          "lines": [
+            11,
+            12
+          ],
+          "label": "16 live variables · cached and uncached paths"
+        }
+      ]
+    },
+    {
+      "from": "august-b4-output-guard",
+      "to": "august-b4-ambient-width",
+      "type": "distinguishes",
+      "claim": "The B4 report separates its 3,000 guard trials from a timing panel built from 24 controlled-support formulas.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_B4_GUARD_FAMILY_SWEEP_REPORT_2026-08-03.md",
+          "lines": [
+            9,
+            22
+          ],
+          "label": "Guard grid and the separate controlled-width experiment"
+        },
+        {
+          "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_b4_headline_summary_2026_08_03.csv",
+          "lines": [
+            1,
+            4
+          ],
+          "label": "Controlled timing table schema and first cells"
+        }
+      ]
+    },
+    {
+      "from": "august-b4-ambient-width",
+      "to": "august-b2-wrapper",
+      "type": "illustrates with",
+      "claim": "Both reports measure the public wrapper relative to the BitSet engine. The B4 authors compare the direction of the results while keeping the two corpora distinct.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_B4_GUARD_FAMILY_SWEEP_REPORT_2026-08-03.md",
+          "lines": [
+            30,
+            35
+          ],
+          "label": "B4 interpretation and comparison with B2"
+        },
+        {
+          "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_b2_wrapper_summary_2026_08_03.csv",
+          "lines": [
+            11,
+            12
+          ],
+          "label": "16 live variables · cached and uncached paths"
+        }
+      ]
+    },
+    {
+      "from": "august-bx1-engines",
+      "to": "august-b2-wrapper",
+      "type": "distinguishes",
+      "claim": "BX1 isolates prebuilt kernels. B2 includes the public wrapper and uses matching word engines for widths of at least six. The reports therefore give different timing boundaries.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_BX1_ENGINE_CROSSOVER_REPORT_2026-08-03.md",
+          "lines": [
+            3,
+            9
+          ],
+          "label": "Prebuilt kernels, cohort and local machine"
+        },
+        {
+          "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_BX1_ENGINE_CROSSOVER_REPORT_2026-08-03.md",
+          "lines": [
+            44,
+            47
+          ],
+          "label": "Relation to B2 and B4 measurement choices"
+        },
+        {
+          "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+          "lines": [
+            3,
+            17
+          ],
+          "label": "Cohort, paired schedule, warm process and fallback"
+        }
+      ]
+    },
+    {
+      "from": "august-symmetric-successor",
+      "to": "august-b4-ambient-width",
+      "type": "qualifies",
+      "claim": "The V3 aggregation accounts for the three ambient placements of each B4 formula when comparing kernel time against sharing-aware CSE-flat.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/corrections_2026_08_25/CM_BENCHMARK_AUDIT_CORRECTION_REPORT_2026-08-25.md",
+          "lines": [
+            97,
+            114
+          ],
+          "label": "Equal formula weights and scope of uncertainty"
+        },
+        {
+          "path": "deliverables_n22_24/b4_sweep_2026_08_03/CM_B4_GUARD_FAMILY_SWEEP_REPORT_2026-08-03.md",
+          "lines": [
+            18,
+            22
+          ],
+          "label": "B4 design"
+        }
+      ]
+    },
+    {
+      "from": "august-symmetric-successor",
+      "to": "august-b2-wrapper",
+      "type": "qualifies",
+      "claim": "The symmetric successor reports the public wrapper against a stronger control, CSE-flat. B2 originally used bare BitSet as its comparator.",
+      "sources": [
+        {
+          "path": "deliverables_n22_24/corrections_2026_08_25/CM_BENCHMARK_AUDIT_CORRECTION_REPORT_2026-08-25.md",
+          "lines": [
+            79,
+            89
+          ],
+          "label": "Revised comparison arms and wrapper boundary"
+        },
+        {
+          "path": "deliverables_n22_24/corrections_2026_08_25/symmetric/audited_v3_inference.csv",
+          "lines": [
+            1,
+            3
+          ],
+          "label": "Formula-balanced bare-kernel and wrapper estimates and intervals"
+        },
+        {
+          "path": "deliverables_n22_24/b2_wrapper_2026_08_03/CM_B2_WRAPPER_BOUNDARY_REPORT_2026-08-03.md",
+          "lines": [
+            3,
+            17
+          ],
+          "label": "Cohort, paired schedule, warm process and fallback"
+        }
+      ]
+    },
+    {
+      "from": "august-compiler-memo",
+      "to": "august-bx1-engines",
+      "type": "uses",
+      "claim": "The compile study reuses 80 BX1 formula records. It times a compiler change, while the BX1 engine study times prebuilt evaluation kernels.",
+      "sources": [
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_bx1_b2_summary.json",
+          "lines": [
+            112,
+            127
+          ],
+          "label": "BX1 subset of compiler comparison"
+        },
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+          "lines": [
+            127,
+            145
+          ],
+          "label": "Identity memo and structural UID memo · paired compile comparison"
+        },
+        {
+          "path": "deliverables_n22_24/bx1_crossover_2026_08_03/CM_BX1_ENGINE_CROSSOVER_REPORT_2026-08-03.md",
+          "lines": [
+            3,
+            9
+          ],
+          "label": "Prebuilt kernels, cohort and local machine"
+        }
+      ]
+    },
+    {
+      "from": "august-compiler-circuit-repeat",
+      "to": "august-compiler-memo",
+      "type": "checks",
+      "claim": "The EPFL runs check the same one-memo compiler candidate against its baseline on a separate collection of circuit roots.",
+      "sources": [
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+          "lines": [
+            127,
+            145
+          ],
+          "label": "Identity memo and structural UID memo · paired compile comparison"
+        },
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/memo_ablation_epfl_combined_summary.json",
+          "lines": [
+            13,
+            32
+          ],
+          "label": "Original 19-circuit aggregation and limitations"
+        },
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/reruns/campaign-20260826-132038/memo_epfl_combined_summary.json",
+          "lines": [
+            39,
+            60
+          ],
+          "label": "Later repeat · overall summary for 129 roots"
+        }
+      ]
+    },
+    {
+      "from": "august-compile-allocation",
+      "to": "august-compiler-memo",
+      "type": "qualifies",
+      "claim": "The paired allocation smokes measure a different property of the compiler change than the untraced compile timing series.",
+      "sources": [
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+          "lines": [
+            147,
+            155
+          ],
+          "label": "Allocation measurement boundary and two smoke runs"
+        },
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/CM-BENCHMARK-RESULTS.md",
+          "lines": [
+            127,
+            145
+          ],
+          "label": "Identity memo and structural UID memo · paired compile comparison"
+        }
+      ]
+    },
+    {
+      "from": "august-instrumented-compile",
+      "to": "timing-boundaries",
+      "type": "illustrates",
+      "claim": "The phase table records component timers separately from the wrapper and end-to-end measurements on the same B2 records.",
+      "sources": [
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/profiled_smoke_phases.csv",
+          "lines": [
+            2,
+            9
+          ],
+          "label": "Eight B2 timing fields"
+        },
+        {
+          "path": "docs/audits/2026-08-25-cm-deep-performance/profiled_smoke_raw.csv",
+          "lines": [
+            12,
+            17
+          ],
+          "label": "Six source records"
+        }
+      ]
+    }
+  ]
+}
