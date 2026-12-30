@@ -107,6 +107,61 @@ class WebsiteNavigationTests(unittest.TestCase):
                 with self.subTest(page=doc.path.name, image=attrs.get("src")):
                     self.assertIn("alt", attrs)
 
+    def test_september_audit_fragments_and_sources_are_stable(self):
+        page = Document(SITE / "september-audits.html")
+        home = self.documents[0]
+        self.assertIn('"september-audits.html"', home.text)
+        self.assertIn("index.html", page.links)
+        for fragment in (
+            "bounded-screen", "successor-screen", "attribution-audit", "biology-pilot", "sympy-gate",
+            "time-attribution", "overnight-replay", "family-repair", "speedup-census", "c40-memory", "sources",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertEqual(page.ids.count(fragment), 1)
+                self.assertIn("#" + fragment, page.links)
+        self.assertEqual(local_link_issues([page])[1], [])
+        # Every evidence link is pinned to one commit and names a tracked file.
+        prefix = "https://github.com/Relative0/Correspondence_Matrices/blob/"
+        pinned = [link for link in page.links if link.startswith(prefix)]
+        self.assertGreaterEqual(len(pinned), 25)
+        revisions = {link[len(prefix):].split("/", 1)[0] for link in pinned}
+        self.assertEqual(len(revisions), 1)
+        self.assertRegex(revisions.pop(), r"^[0-9a-f]{40}$")
+        for link in pinned:
+            with self.subTest(link=link):
+                self.assertTrue((ROOT / unquote(link[len(prefix):].split("/", 1)[1])).is_file())
+
+    def test_september_audit_figures_match_their_reports(self):
+        text = (SITE / "september-audits.html").read_text(encoding="utf-8")
+        audits = ROOT / "docs/audits"
+        note = ROOT / "docs/research/c16_c21_exact_decomposition_software_note_2026_09_16"
+        quoted = {
+            audits / "2026-09-13-cm-benchmark-campaign/results-analysis-001/REPORT.md": ("1.365", "1.728", "53.604", "71.501"),
+            audits / "2026-09-13-cm-benchmark-campaign/successor-results-analysis-001/REPORT.md": ("0.531170", "0.427506", "1.883", "0.834794", "2.236917"),
+            audits / "2026-09-14-cm-benchmark-attribution/REPORT.md": ("41-entry", "22 closed and 190 open"),
+            audits / "2026-09-15-cm-biology-sessions/REPORT.md": ("288 sessions", "189.50", "1.0025", "1.0132", "6,086", "5,253", "0.9867", "1.0247"),
+            audits / "2026-09-15-cm-sympy-development-gate/NO_GO.md": ("1.0384", "0.6923", "0.7043", "0.9383", "0.9076", "0.9942", "0.9843", "0.9129", "1.0073", "186"),
+            audits / "2026-09-15-cm-time-attribution-deep-dive/TASK_FINDINGS.md": ("70/70", "44.120", "0.439/0.575", "1.153/1.136", "0.757/0.890", "22.107", "68.9%", "28.4%"),
+            audits / "2026-09-15-cm-overnight-local-portfolio/REPORT.md": ("271 of 271", "1912 total", "1819 passed", "45 failed", "39 errored", "9 skipped"),
+            audits / "2026-09-15-cm-family-repair/OPPORTUNITIES.md": ("9–11%", "8–14 us"),
+            audits / "2026-09-16-cm-mathematical-speedups/REPORT.md": ("2,310", "1,821", "61/64", "0/18"),
+            audits / "2026-09-16-cm-cut-fusion-phase2/ADJUDICATION.md": ("0.4932x", "1.10x", "all seven paired rounds"),
+            note / "C40_CONFIRMATION_MEMORY_AND_CONTRACT_ADAPTER.md": ("33,587,200", "19,165,184", "33,497,088", "18,653,184", "13,631,488", "7,663,616", "10,052,031", "4,671,751", "1.75", "1.80", "1.78", "2.15"),
+        }
+        for path, figures in quoted.items():
+            report = path.read_text(encoding="utf-8")
+            for figure in figures:
+                with self.subTest(report=path.name, figure=figure):
+                    self.assertIn(figure, report)
+                    digits = figure.split()[0].rstrip("x%").replace("-entry", "")
+                    if "/" in digits:
+                        for part in digits.split("/"):
+                            self.assertIn(part, text)
+                    elif digits.isdigit() and len(digits) == 4:
+                        self.assertIn(f"{int(digits):,}", text)
+                    else:
+                        self.assertIn(digits, text)
+
     def test_applied_study_fragments_are_stable_in_static_html(self):
         page = Document(SITE / "applied-benchmarks.html")
         home = self.documents[0]

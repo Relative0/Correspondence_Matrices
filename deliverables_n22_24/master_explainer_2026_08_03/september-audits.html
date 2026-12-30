@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en" class="applied-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>September audits and controls · Correspondence Matrices</title>
+<meta name="description" content="Nine September 2026 audits: benchmark screens, attribution controls, matched pilots, a full test replay and two no-go decisions, each with its report and raw data.">
+<meta property="og:title" content="September audits and controls · Correspondence Matrices">
+<meta property="og:description" content="What the September 2026 controls found: exact agreement throughout, engineering gains that are real, and no performance effect that is specific to Correspondence Matrices.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="og.png">
+<style>
+/* CM master knowledge base — shared stylesheet.
+   Injected into every page by cm_master_build_2026_08_03.py at /*__CM_CSS__*​/.
+   Light/dark aware: OS preference plus an explicit data-theme override that
+   must win in both directions. */
+
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f4f4f0;
+  --plane: #f9f9f7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --border-strong: rgba(11, 11, 11, 0.22);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #8a63d2;
+  --ref: #898781;
+  --good: #0ca30c;
+  --critical: #d03b3b;
+  --warning: #b07d05;
+  --lay-tint: rgba(42, 120, 214, 0.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #222221;
+    --plane: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --muted: #898781;
+    --grid: #2c2c2a;
+    --axis: #383835;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #9b7ae0;
+    --warning: #fab219;
+    --lay-tint: rgba(57, 135, 229, 0.10);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --surface-2: #222221;
+  --plane: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #9b7ae0;
+  --warning: #fab219;
+  --lay-tint: rgba(57, 135, 229, 0.10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--text-primary);
+  font: 15.5px/1.62 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 28px 20px 120px; }
+a { color: var(--series-1); }
+
+/* ---------------------------------------------------------- top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--plane) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .inner {
+  max-width: 1000px; margin: 0 auto; padding: 9px 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.topbar .brand { font-weight: 660; font-size: 14px; white-space: nowrap; }
+.topbar .brand span { color: var(--muted); font-weight: 400; }
+.topbar nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 12.5px; margin-left: auto; }
+.topbar nav a { color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+.topbar nav a:hover, .topbar nav a:focus-visible { color: var(--text-primary); text-decoration: underline; }
+.menutog { display: none; }
+.menutog, .themetog {
+  background: var(--surface-1); border: 1px solid var(--border); color: var(--text-secondary);
+  border-radius: 6px; padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.menutog:hover, .menutog:focus-visible,
+.themetog:hover, .themetog:focus-visible { border-color: var(--border-strong); color: var(--text-primary); }
+
+/* ---------------------------------------------------------- headings */
+header.page { padding: 22px 0 26px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+h1 { font-size: 31px; line-height: 1.18; margin: 0 0 10px; font-weight: 660; letter-spacing: -0.01em; }
+.lede { color: var(--text-secondary); font-size: 17px; margin: 0 0 12px; max-width: none; }
+.meta { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; max-width: none; }
+.meta code { font-size: 11.5px; }
+
+h2 { font-size: 21px; margin: 0 0 8px; font-weight: 640; letter-spacing: -0.005em; }
+h3 { font-size: 16.5px; margin: 30px 0 8px; font-weight: 620; }
+h4 { font-size: 14px; margin: 20px 0 6px; font-weight: 620; color: var(--text-secondary); }
+
+section.sec { padding: 40px 0 10px; border-top: 1px solid var(--border); margin-top: 26px; }
+section.sec > .eyebrow {
+  color: var(--muted); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.09em; margin: 0 0 8px; font-weight: 600;
+}
+section.sec > .sectionlede { color: var(--text-secondary); font-size: 16px; margin: 0 0 6px; max-width: none; }
+section.sec > p:not(.eyebrow), .lay > p, .tech > p, .banner > p { max-width: none; }
+
+/* ------------------------------------------------- layered depth blocks */
+.lay {
+  background: var(--lay-tint);
+  border-left: 3px solid var(--series-1);
+  border-radius: 0 8px 8px 0;
+  padding: 13px 17px;
+  margin: 16px 0 14px;
+}
+.lay > .tag, .tech > .tag {
+  display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); font-weight: 650; margin: 0 0 5px;
+}
+.lay p { margin: 0 0 8px; }
+.lay p:last-child { margin-bottom: 0; }
+.tech { margin: 14px 0; }
+.tech > p:last-child { margin-bottom: 0; }
+p { margin: 0 0 12px; max-width: 74ch; }
+ul, ol { max-width: 74ch; }
+li { margin: 0 0 5px; }
+
+/* ---------------------------------------------------------- cards */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 20px 22px 16px;
+  margin: 20px 0 24px;
+}
+.card > .scope {
+  color: var(--muted); font-size: 11.5px; margin: 0 0 3px;
+  text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;
+}
+.card > h2 { font-size: 17px; }
+.card > .caption { color: var(--text-secondary); font-size: 14px; margin: 5px 0 14px; max-width: none; }
+.card > .caption-preview {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.card > .claim { color: var(--text-secondary); font-size: 13px; margin: 10px 0 0; max-width: none; }
+.figwrap { overflow-x: auto; margin: 4px 0 0; }
+svg { display: block; }
+svg text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tick { fill: var(--muted); font-variant-numeric: tabular-nums; }
+.lab { fill: var(--text-secondary); }
+.val { fill: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.axtitle { fill: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); }
+.legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+details { margin: 12px 0 0; }
+details > summary {
+  cursor: pointer; color: var(--muted); font-size: 12.5px; list-style: none; padding: 4px 0;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; }
+details[open] > summary::before { content: "▾ "; }
+.card-more { margin-top: 10px; border-top: 1px solid var(--grid); }
+.card-more > summary {
+  min-height: 44px; padding: 11px 0 8px; display: flex; align-items: center;
+  color: var(--series-1); font-weight: 650; font-size: 12.5px;
+}
+.card-more > summary::before { margin-right: 3px; }
+.more-body { padding: 0 0 4px; }
+.more-body > p:last-child, .more-body dl:last-child { margin-bottom: 0; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 12.5px; margin-top: 6px; min-width: 100%; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+table.wrap td, table.wrap th { white-space: normal; text-align: left; vertical-align: top; }
+table.wrap { font-size: 13px; }
+
+.prov { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.prov ul { margin: 4px 0 0; padding-left: 18px; }
+.prov code { font-size: 11.5px; word-break: break-all; }
+
+/* ---------------------------------------------------------- tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(184px, 1fr)); gap: 13px; margin: 18px 0 24px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px; }
+.tile .k { color: var(--muted); font-size: 12px; }
+.tile .v { font-size: 27px; font-weight: 650; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.tile .n { color: var(--text-secondary); font-size: 12.5px; }
+
+/* ---------------------------------------------------------- banners */
+.banner {
+  border-left: 3px solid var(--critical); background: var(--surface-1);
+  border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 18px 0 22px;
+  border-top: 1px solid var(--border); border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.banner h2, .banner h3 { color: var(--critical); font-size: 15.5px; margin: 0 0 6px; }
+.banner p:last-child { margin-bottom: 0; }
+.banner.warn { border-left-color: var(--warning); }
+.banner.warn h2, .banner.warn h3 { color: var(--warning); }
+.banner.ok { border-left-color: var(--good); }
+.banner.ok h2, .banner.ok h3 { color: var(--good); }
+.banner.note { border-left-color: var(--series-1); }
+.banner.note h2, .banner.note h3 { color: var(--series-1); }
+.banner table td, .banner table th { white-space: normal; }
+
+/* ---------------------------------------------------------- grids */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 16px 0 20px; }
+
+.dom {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 17px; align-self: start;
+}
+.dom h4 { margin: 0 0 4px; font-size: 14.5px; color: var(--text-primary); }
+.dom .q { color: var(--text-primary); font-size: 13.5px; margin: 0 0 7px; font-style: italic; }
+.dom .t { color: var(--text-secondary); font-size: 12.8px; margin: 0; }
+.dom .why { color: var(--muted); font-size: 12.3px; margin: 7px 0 0; }
+
+.toolcard {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; align-self: start;
+}
+.toolcard.subject-tool {
+  border-color: color-mix(in srgb, var(--series-1) 55%, var(--border));
+  box-shadow: inset 3px 0 0 var(--series-1);
+}
+.toolcard.subject-tool::before {
+  content: "SUBJECT OF THIS SITE"; color: var(--series-1); font-size: 10.5px;
+  letter-spacing: .07em; font-weight: 700; margin-bottom: 7px;
+}
+.toolcard h4 { margin: 0 0 2px; font-size: 15.5px; color: var(--text-primary); }
+.toolcard .role { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 9px; font-weight: 600; }
+.toolcard dl { margin: 0; font-size: 13px; }
+.toolcard dt { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; margin: 9px 0 2px; font-weight: 600; }
+.toolcard dt:first-child { margin-top: 0; }
+.toolcard dd { margin: 0; color: var(--text-secondary); }
+.toolcard dd.analogy { color: var(--text-primary); font-style: italic; }
+
+/* ------------------------------------------ project state / opportunities */
+.project-state {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin: 18px 0 16px;
+}
+.state-item {
+  background: var(--surface-1); border: 1px solid var(--border); border-top: 3px solid var(--series-1);
+  border-radius: 10px; padding: 14px 16px; min-width: 0;
+}
+.state-item.implemented { border-top-color: var(--series-2); }
+.state-item.open { border-top-color: var(--warning); }
+.state-item .state-label {
+  color: var(--muted); font-size: 10.5px; line-height: 1.2; letter-spacing: .07em;
+  text-transform: uppercase; font-weight: 700; margin: 0 0 5px; max-width: none;
+}
+.state-item h2 { font-size: 15px; margin: 0 0 5px; }
+.state-item > p:last-child { color: var(--text-secondary); font-size: 12.7px; margin: 0; max-width: none; }
+.evidence-update-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 13px; margin: 18px 0;
+}
+.evidence-update-card {
+  min-width: 0; padding: 16px 18px; background: var(--surface-1);
+  border: 1px solid var(--border); border-top: 3px solid var(--series-2); border-radius: 10px;
+}
+.evidence-update-card h3 { font-size: 15px; margin: 0 0 7px; }
+.evidence-update-card > p { color: var(--text-secondary); font-size: 13px; margin: 0; }
+.evidence-update-card .card-more { margin-top: 10px; }
+.boundary-strip {
+  background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--warning);
+  border-radius: 8px; padding: 12px 16px; margin: 16px 0 20px;
+}
+.boundary-strip h2 { font-size: 13px; margin: 0 0 7px; }
+.boundary-strip ul {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; max-width: none; padding: 0; margin: 0; list-style: none;
+}
+.boundary-strip li { color: var(--text-secondary); font-size: 11.8px; margin: 0; flex: 1 1 280px; }
+.boundary-strip li::before { content: "•"; color: var(--warning); margin-right: 7px; }
+.opportunity-map {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px;
+}
+.opportunity {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 15px 17px; align-self: start;
+}
+.opportunity.measured { border-top: 3px solid var(--good); }
+.opportunity.candidate { border-top: 3px solid var(--warning); }
+.opportunity-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.opportunity h4 { font-size: 14.5px; margin: 0; }
+.opportunity-problem { color: var(--text-secondary); font-size: 12.8px; margin: 9px 0 0; max-width: none; }
+.opportunity-arrow { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+.opportunity-detail { margin: 0; }
+.opportunity-detail dt { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; margin-top: 9px; font-weight: 700; }
+.opportunity-detail dd { color: var(--text-secondary); font-size: 12.3px; margin: 2px 0 0; }
+
+.usecase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 18px 0 24px; }
+.usecase { background: var(--surface-1); border: 1px solid var(--border); border-top: 3px solid var(--warning); border-radius: 12px; padding: 18px; }
+.usecase.measured { border-top-color: var(--good); }
+.usecase.research { border-top-color: var(--series-2); }
+.usecase-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.usecase-pills { display: flex; flex: 0 1 48%; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.usecase h3 { font-size: 17px; margin: 0; }
+.usecase-problem { color: var(--text-secondary); font-size: 13.5px; margin: 11px 0 15px; max-width: none; }
+.usecase-detail { margin: 0; }
+.usecase-detail dt { color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; margin-top: 12px; text-transform: uppercase; }
+.usecase-detail dd { color: var(--text-secondary); font-size: 12.8px; margin: 3px 0 0; }
+.pill.tier { color: var(--series-2); border-color: color-mix(in srgb, var(--series-2) 45%, transparent); }
+.usecase-benchmark { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 2px; }
+.usecase-benchmark > summary { color: var(--series-1); padding-top: 10px; }
+.usecase-benchmark-body { color: var(--text-secondary); font-size: 12.5px; padding: 3px 0 1px 18px; }
+.usecase-benchmark-body h4 { color: var(--text-primary); font-size: 12px; letter-spacing: .025em; margin: 15px 0 4px; text-transform: uppercase; }
+.usecase-benchmark-body p { font-size: 12.5px; margin: 4px 0; max-width: none; }
+.usecase-benchmark-body ul { margin: 5px 0 8px; padding-left: 18px; }
+.usecase-benchmark-body li { margin: 4px 0; }
+.benchmark-source-list a { overflow-wrap: anywhere; }
+.dominance-gate { border-left: 3px solid var(--good); padding-left: 10px; }
+.benchmark-downloads { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; }
+.benchmark-downloads a { font-size: 12.5px; font-weight: 640; }
+.benchmark-priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0; }
+.benchmark-priority { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+.benchmark-priority h3 { font-size: 14px; margin: 9px 0 5px; }
+.benchmark-priority p { color: var(--text-secondary); font-size: 12.5px; margin: 0; }
+.route-intro { margin-top: 22px; }
+.route-intro > p { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .06em; margin: 0; text-transform: uppercase; }
+.route-intro .pagenav { margin-top: 8px; }
+.risk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 16px 0 22px; }
+.risk-item { background: var(--surface-1); border: 1px solid var(--border); border-left: 3px solid var(--critical); border-radius: 9px; padding: 14px 16px; align-self: start; }
+.risk-num { color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+.risk-item h4 { margin: 2px 0 5px; font-size: 14px; }
+.risk-item > p { margin: 0; color: var(--text-secondary); font-size: 12.7px; max-width: none; }
+
+/* ------------------------------------------ graph explanation dialog */
+.graph-click { cursor: pointer; border-radius: 7px; }
+.graph-click:hover { outline: 1px solid color-mix(in srgb, var(--series-1) 42%, transparent); outline-offset: 3px; }
+.explain-graph, .analysis-close {
+  min-height: 44px; border: 1px solid var(--border-strong); border-radius: 7px;
+  color: var(--series-1); background: var(--surface-2); padding: 8px 12px;
+  font: 650 12.5px system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer;
+}
+.explain-graph { margin-top: 10px; }
+.explain-graph:hover, .explain-graph:focus-visible, .analysis-close:hover, .analysis-close:focus-visible {
+  border-color: var(--series-1); outline: 2px solid color-mix(in srgb, var(--series-1) 30%, transparent); outline-offset: 2px;
+}
+.analysis-dialog {
+  width: min(920px, calc(100vw - 32px)); max-height: min(88vh, 900px); padding: 0;
+  color: var(--text-primary); background: var(--plane); border: 1px solid var(--border-strong);
+  border-radius: 13px; box-shadow: 0 18px 60px rgba(0, 0, 0, .28); overflow: auto;
+}
+.analysis-dialog::backdrop { background: rgba(16, 18, 22, .62); backdrop-filter: blur(2px); }
+.analysis-shell { padding: 22px 24px 26px; }
+.analysis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.analysis-head .scope { color: var(--muted); font-size: 10.8px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; max-width: none; }
+.analysis-head h2 { font-size: 19px; margin: 0; }
+.analysis-caption { color: var(--text-secondary); font-size: 14px; margin: 16px 0 0; max-width: none; }
+.analysis-note { background: var(--surface-1); border-left: 3px solid var(--series-1); border-radius: 0 8px 8px 0; padding: 12px 15px; margin-top: 15px; }
+.analysis-note h3 { margin: 0 0 5px; font-size: 13px; }
+.analysis-note p { margin: 0; max-width: none; color: var(--text-secondary); font-size: 13px; }
+.analysis-data { margin-top: 15px; }
+.analysis-data > summary { min-height: 44px; display: flex; align-items: center; color: var(--series-1); font-weight: 650; }
+
+/* ---------------------------------------------------------- scenario */
+.scenario { margin: 26px 0 8px; }
+.scenario > .q {
+  font-size: 18px; font-weight: 640; margin: 0 0 4px;
+  display: flex; gap: 10px; align-items: baseline;
+}
+.scenario > .q .idx {
+  color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums;
+  font-weight: 600; flex: none;
+}
+.verdict {
+  display: inline-block; background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 7px 13px; font-weight: 640; font-size: 14.5px; margin: 4px 0 12px;
+}
+.verdict .arrow { color: var(--muted); font-weight: 400; }
+
+/* --------------------------------------------- compact decision atlas */
+.decision-atlas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px; margin: 14px 0 4px;
+}
+.decision-mini {
+  position: relative; width: 100%; min-height: 188px; padding: 14px 14px 13px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: linear-gradient(145deg, var(--surface-1), var(--surface-2));
+  color: var(--text-primary); cursor: pointer; font: inherit; text-align: left;
+  appearance: none;
+}
+.decision-mini:hover, .decision-mini:focus-visible {
+  border-color: var(--series-1); outline: 2px solid color-mix(in srgb, var(--series-1) 28%, transparent); outline-offset: 2px;
+}
+.decision-mini .decision-num { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .07em; }
+.decision-mini .decision-question { display: block; margin: 8px 0 7px; font-size: 14px; font-weight: 650; line-height: 1.25; }
+.decision-mini .decision-answer { color: var(--series-1); font-size: 15px; font-weight: 680; line-height: 1.25; }
+.decision-mini p { color: var(--text-secondary); font-size: 11.8px; line-height: 1.45; margin: 9px 0 0; }
+.decision-mini .decision-open { display: block; color: var(--series-1); font-size: 11px; font-weight: 650; margin-top: 11px; }
+.decision-dialog { width: min(780px, calc(100vw - 32px)); }
+
+/* ----------------------------------------------- discrepancy summaries */
+.metric-comparisons {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px; margin: 17px 0 4px;
+}
+.metric-diff { border: 1px solid var(--border); border-radius: 9px; padding: 13px 14px; background: var(--surface-2); }
+.metric-diff h4 { margin: 0 0 9px; font-size: 13px; color: var(--text-secondary); }
+.metric-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.metric-pair > div:not(.metric-arrow) { display: flex; flex-direction: column; gap: 2px; }
+.metric-pair span { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+.metric-pair b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.metric-arrow { color: var(--series-1); font-size: 20px; }
+
+/* --------------------------------------------------- frontier map */
+.frontier-lanes { display: grid; gap: 8px; margin: 14px 0 3px; }
+.frontier-lane {
+  display: grid; grid-template-columns: minmax(150px, 210px) 1fr; gap: 12px; align-items: start;
+  border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; background: var(--surface-2);
+}
+.lane-head { display: flex; flex-direction: column; gap: 2px; }
+.lane-head b { font-size: 13px; }
+.lane-head span { color: var(--muted); font-size: 10.8px; line-height: 1.35; }
+.lane-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lane-chips span {
+  display: inline-block; border: 1px solid var(--border-strong); border-radius: 999px;
+  padding: 4px 9px; background: var(--surface-1); color: var(--text-secondary); font-size: 11.5px;
+}
+
+/* ---------------------------------------------------- audit ladder */
+.audit-ladder { position: relative; display: grid; gap: 5px; margin: 14px 0 3px; }
+.audit-ladder::before {
+  content: ""; position: absolute; left: 17px; top: 15px; bottom: 15px;
+  width: 1px; background: var(--border-strong);
+}
+.audit-step { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 11px; align-items: center; }
+.audit-mark {
+  position: relative; z-index: 1; width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--surface-1); border: 1px solid var(--series-1);
+  color: var(--series-1); font-size: 10.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.audit-copy { min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); }
+.audit-copy .audit-date { display: block; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.audit-copy b { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.3; }
+
+/* ---------------------------------------------------------- flowchart */
+.flow { margin: 18px 0 8px; }
+.flownode {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 16px; margin: 0 0 6px;
+}
+.flownode .ask { font-weight: 620; margin: 0 0 6px; font-size: 14.5px; }
+.flowarm { display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; margin: 0 0 4px; }
+.flowarm:last-child { margin-bottom: 0; }
+.flowarm .cond {
+  flex: none; min-width: 132px; color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.flowarm .then { color: var(--text-primary); }
+.flowarm .then b { font-weight: 640; }
+.flowarm .then em { color: var(--muted); font-style: normal; font-size: 12.5px; }
+
+/* ---------------------------------------------------------- glossary */
+.glosscontrols { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0 12px; }
+.glosscontrols input, .glosscontrols select {
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border-strong); border-radius: 7px; padding: 6px 10px; font: inherit; font-size: 13.5px;
+}
+.glosscontrols input { min-width: 220px; flex: 1 1 220px; }
+.gloss { margin: 0; }
+.gloss .gterm {
+  border-bottom: 1px solid var(--grid); padding: 11px 0;
+}
+.gloss .gterm .t { font-weight: 640; font-size: 14.5px; }
+.gloss .gterm .g { color: var(--muted); font-size: 11.5px; margin-left: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.gloss .gterm .l { color: var(--text-primary); font-size: 13.8px; margin: 4px 0 0; }
+.gloss .gterm .x { color: var(--text-secondary); font-size: 13px; margin: 5px 0 0; }
+.gloss .gterm .x::before { content: "Technically: "; color: var(--muted); }
+.empty { color: var(--muted); font-size: 13.5px; padding: 14px 0; }
+
+/* ---------------------------------------------------------- misc */
+.download-scroll { overflow-x: auto; max-width: 100%; margin: 14px 0; }
+.download-scroll:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+.download-table { min-width: 1180px; width: 100%; font-size: 12px; }
+.download-table th, .download-table td { white-space: normal; text-align: left; vertical-align: top; }
+.download-table td:first-child { min-width: 230px; }
+.download-table td span, .download-table td code { display: block; margin-bottom: 4px; }
+.download-table td:nth-child(2) { min-width: 190px; }
+.download-table code { display: block; margin-top: 6px; max-width: 290px; overflow-wrap: anywhere; white-space: normal; font-size: 10.5px; }
+.download-table a { font-weight: 650; white-space: nowrap; }
+
+.evidence-table-scroll { overflow-x: auto; max-width: 100%; margin: 14px 0; }
+.evidence-table-scroll table { min-width: 640px; width: 100%; }
+.evidence-table-scroll th, .evidence-table-scroll td { white-space: normal; overflow-wrap: anywhere; }
+.evidence-table-scroll:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; }
+
+/* Pills carry anything from "measured" to a sentence-length pipeline status, so
+   they must wrap rather than push the viewport wide. */
+.pill {
+  display: inline-block; font-size: 11px; font-weight: 640; letter-spacing: 0.03em;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong);
+  color: var(--text-secondary); background: var(--surface-2);
+  white-space: normal; max-width: 100%;
+}
+.pill.ok { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.pill.open { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+.pill.bad { color: var(--critical); border-color: color-mix(in srgb, var(--critical) 45%, transparent); }
+code {
+  background: var(--surface-2); border-radius: 4px; padding: 1px 5px;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 0.88em;
+  /* File paths and build commands are long unbreakable tokens; without this they
+     push the body wider than the viewport on a phone. */
+  overflow-wrap: anywhere;
+}
+.num { font-variant-numeric: tabular-nums; font-weight: 640; }
+.strike { text-decoration: line-through; color: var(--muted); }
+
+.pagenav { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 0; }
+.pagenav a {
+  display: block; flex: 1 1 200px; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 16px; text-decoration: none; color: inherit;
+}
+.pagenav a:hover { border-color: var(--border-strong); }
+.pagenav a b { display: block; font-size: 14.5px; margin-bottom: 3px; color: var(--series-1); }
+.pagenav a span { font-size: 12.8px; color: var(--text-secondary); }
+
+#tip {
+  position: fixed; pointer-events: none; opacity: 0; transition: opacity .08s;
+  background: var(--surface-1); border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18); border-radius: 8px;
+  padding: 8px 11px; font-size: 12.5px; color: var(--text-primary);
+  max-width: 330px; z-index: 60; line-height: 1.45;
+}
+#tip b { display: block; margin-bottom: 3px; }
+#tip .r { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.hit { fill: transparent; cursor: crosshair; }
+
+footer {
+  color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--border);
+  padding-top: 20px; margin-top: 48px;
+}
+footer p { max-width: none; }
+
+/* Learning/neural evidence page. */
+.ln-decision-grid, .ln-diagnostic-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;
+}
+.ln-answer {
+  padding: 20px; border: 1px solid color-mix(in srgb, var(--critical) 48%, var(--border));
+  border-radius: 13px; background: color-mix(in srgb, var(--critical) 6%, var(--surface-1));
+}
+.ln-answer-next {
+  border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
+  background: color-mix(in srgb, var(--warning) 5%, var(--surface-1));
+}
+.ln-answer h2 { margin: 10px 0 7px; font-size: 22px; }
+.ln-answer-line { color: var(--critical); font-weight: 680; }
+.ln-figure, .ln-gate-cascade, .ln-cost-ledger {
+  margin: 0; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1);
+}
+.ln-figure h3, .ln-gate-cascade h3, .ln-cost-ledger h3 { margin: 0 0 13px; }
+.ln-figure figcaption { color: var(--muted); font-size: 12px; margin-top: 12px; }
+.ln-bullet-row { margin: 15px 0; }
+.ln-bullet-head, .ln-agreement-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 7px;
+}
+.ln-bullet-head span, .ln-agreement-head span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ln-bullet-track {
+  position: relative; height: 16px; overflow: visible; border: 1px solid var(--border-strong);
+  border-radius: 999px; background: var(--surface-2);
+}
+.ln-bullet-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: 999px;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--series-1) 78%, transparent) 0 6px, color-mix(in srgb, var(--series-1) 38%, transparent) 6px 12px);
+}
+.ln-bullet-row-charged .ln-bullet-fill {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--critical) 76%, transparent) 0 6px, color-mix(in srgb, var(--critical) 34%, transparent) 6px 12px);
+}
+.ln-bullet-gate {
+  position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--warning); transform: translateX(-1px);
+}
+.ln-bullet-neutral {
+  position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--text-secondary); transform: translateX(-1px);
+}
+.ln-bullet-dot {
+  position: absolute; top: 50%; width: 11px; height: 11px; border: 2px solid var(--series-1);
+  border-radius: 50%; background: var(--surface-1); transform: translate(-50%, -50%);
+}
+.ln-bullet-row-charged .ln-bullet-dot { border-color: var(--critical); }
+.ln-bullet-axis {
+  position: relative; height: 20px; margin-top: 2px; color: var(--muted);
+  font-size: 10.5px; font-variant-numeric: tabular-nums;
+}
+.ln-bullet-axis span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+.ln-bullet-axis .ln-axis-min { left: 0; transform: none; }
+.ln-bullet-axis .ln-axis-neutral { color: var(--text-secondary); }
+.ln-bullet-axis .ln-axis-gate { color: var(--warning); }
+.ln-bullet-axis .ln-axis-max { right: 0; transform: none; }
+.ln-agreement { padding: 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); margin-bottom: 12px; }
+.ln-agreement-bar, .ln-split-bar { display: flex; height: 17px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
+.ln-agree { background: var(--series-1); }
+.ln-differ { background: var(--warning); min-width: 5px; }
+.ln-abstain { background: var(--warning); }
+.ln-agreement p { margin: 8px 0 0; color: var(--text-secondary); font-size: 12px; }
+.ln-gate { display: grid; grid-template-columns: 30px 1fr; gap: 10px; position: relative; padding: 7px 0; }
+.ln-gate:not(:last-of-type)::after {
+  content: ""; position: absolute; left: 14px; top: 37px; bottom: -7px; width: 1px; background: var(--border-strong);
+}
+.ln-gate-mark {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px;
+  border: 1px solid var(--border-strong); border-radius: 50%; background: var(--surface-1); color: var(--muted); font-weight: 720;
+}
+.ln-gate[data-state="measured"] .ln-gate-mark { color: var(--series-1); border-color: var(--series-1); }
+.ln-gate[data-state="blocked"] .ln-gate-mark, .ln-gate[data-state="missing"] .ln-gate-mark { color: var(--warning); border-color: var(--warning); }
+.ln-gate p { margin: 0; }
+.ln-gate p + p { margin-top: 4px; color: var(--text-secondary); font-size: 12.5px; }
+.ln-gate strong { margin-left: 7px; }
+.ln-gate-result {
+  margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--critical);
+  background: color-mix(in srgb, var(--critical) 6%, var(--surface-2)); font-weight: 680;
+}
+.ln-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ln-result { padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-1); }
+.ln-result .eyebrow { margin: 0 0 6px; }
+.ln-result h3 { margin: 0 0 9px; font-size: 17px; }
+.ln-result-value { color: var(--series-1); font-size: 23px; font-weight: 720; font-variant-numeric: tabular-nums; }
+.ln-c5-graphic { margin: 16px 0 12px; }
+.ln-c5-track { position: relative; height: 16px; border-radius: 999px; background: var(--surface-2); }
+.ln-c5-reference { position: absolute; top: -5px; bottom: -5px; width: 3px; background: var(--series-1); transform: translateX(-1px); }
+.ln-c5-range { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: var(--warning); min-width: 4px; }
+.ln-c5-axis { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; color: var(--text-secondary); font-size: 11px; }
+.ln-cost-ledger { margin: 14px 0; }
+.ln-cost-ledger > p { color: var(--text-secondary); }
+.ln-cost-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); text-transform: capitalize; }
+.ln-cost-row > span:first-child { display: grid; gap: 3px; }
+.ln-cost-row small { color: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; text-transform: none; }
+.ln-split-figure { margin: 0 0 16px; }
+.ln-split-bar { height: 28px; border-radius: 8px; }
+.ln-split-fit { background: var(--series-1); }
+.ln-split-validation { background: var(--series-2); }
+.ln-split-audit { background: var(--series-3); }
+.ln-split-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.ln-split-legend span { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+.ln-split-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+.ln-status {
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px;
+  padding: 22px; border: 1px solid var(--border-strong); border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--series-1) 9%, var(--surface-1)), var(--surface-1));
+}
+.ln-status h2 { margin-top: 0; }
+.ln-signal { border-left: 3px solid var(--series-1); padding-left: 16px; }
+.ln-task-grid, .ln-model-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ln-task, .ln-model {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 11px; padding: 15px;
+}
+.ln-task .eyebrow, .ln-model .eyebrow { margin: 0 0 6px; }
+.ln-task h3, .ln-model h3 { margin: 0 0 8px; font-size: 16px; }
+.ln-controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0;
+  padding: 13px; background: var(--surface-2); border-radius: 10px;
+}
+.ln-controls label { display: grid; gap: 4px; color: var(--text-secondary); font-size: 12px; font-weight: 650; }
+.ln-controls select, .ln-controls input {
+  min-width: 150px; border: 1px solid var(--border-strong); border-radius: 7px;
+  padding: 8px 10px; color: var(--text-primary); background: var(--surface-1); font: inherit;
+}
+.ln-count { margin-left: auto; align-self: center; color: var(--muted); font-size: 12px; }
+.ln-timeline { display: grid; gap: 10px; }
+.ln-event { border: 1px solid var(--border); border-left: 4px solid var(--border-strong); border-radius: 10px; background: var(--surface-1); }
+.ln-event[data-status="retained"] { border-left-color: var(--good); }
+.ln-event[data-status="negative"], .ln-event[data-status="blocked"] { border-left-color: var(--warning); }
+.ln-event summary { padding: 13px 15px; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.ln-event summary strong { min-width: 88px; }
+.ln-event-body { padding: 0 15px 15px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 18px; }
+.ln-event-body p { margin: 0; }
+.ln-event-body .wide { grid-column: 1 / -1; }
+.ln-k { color: var(--muted); display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.ln-matrix { width: 100%; border-collapse: collapse; min-width: 740px; }
+.ln-matrix th, .ln-matrix td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.ln-matrix th { position: sticky; top: 0; background: var(--surface-2); font-size: 12px; }
+.ln-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+.ln-economics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.ln-econ { padding: 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-1); }
+.ln-econ .v { font-size: 25px; font-weight: 720; color: var(--series-1); }
+.ln-identity code { display: block; margin-top: 5px; }
+#next-work pre { max-width: 100%; overflow: auto; }
+
+@media (max-width: 780px) {
+  .ln-status, .ln-economics, .ln-decision-grid, .ln-diagnostic-grid { grid-template-columns: 1fr; }
+  .ln-result-grid { grid-template-columns: 1fr; }
+  .ln-task-grid, .ln-model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 25px; }
+  main { padding: 20px 15px 90px; }
+  .topbar .inner { gap: 8px; padding: 8px 15px; }
+  .topbar .brand { margin-right: auto; white-space: normal; }
+  .topbar .brand span { display: none; }
+  .menutog { display: inline-block; }
+  .topbar nav {
+    display: none; order: 3; width: 100%; margin-left: 0; padding: 5px 0 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px;
+    max-height: min(60vh, 420px); overflow-y: auto;
+  }
+  .topbar nav[data-open="true"] { display: grid; }
+  .topbar nav a { padding: 7px 8px; border-radius: 5px; white-space: normal; }
+  .topbar nav a:hover, .topbar nav a:focus-visible { background: var(--surface-1); text-decoration: none; }
+  .frontier-lane { grid-template-columns: 1fr; gap: 8px; }
+  .decision-atlas { grid-template-columns: 1fr; }
+  .decision-mini { min-height: 0; }
+  .project-state, .opportunity-map, .usecase-grid { grid-template-columns: 1fr; }
+  .analysis-shell { padding: 17px 16px 20px; }
+  .analysis-head { gap: 10px; }
+  .analysis-close { flex: 0 0 auto; }
+  .flowarm { flex-direction: column; gap: 2px; }
+  .flowarm .cond { min-width: 0; }
+  .ln-task-grid, .ln-model-grid { grid-template-columns: 1fr; }
+  .ln-event-body { grid-template-columns: 1fr; }
+  .ln-event-body .wide { grid-column: auto; }
+  .ln-controls > * { flex: 1 1 140px; }
+  .ln-count { flex-basis: 100%; margin-left: 0; }
+  .ln-answer, .ln-figure, .ln-gate-cascade, .ln-cost-ledger { padding: 15px; }
+  .ln-bullet-head, .ln-agreement-head { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .ln-gate { grid-template-columns: 26px 1fr; }
+  .ln-gate-mark { width: 24px; height: 24px; }
+  .ln-gate:not(:last-of-type)::after { left: 12px; top: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+@media print {
+  .topbar, .explain-graph, .analysis-dialog { display: none !important; }
+  details > * { display: block !important; }
+  details > summary { display: none !important; }
+  .caption-preview { display: block !important; overflow: visible !important; }
+}
+.latest-controls { display:flex; flex-wrap:wrap; gap:16px; margin:20px 0; align-items:end; }
+.latest-controls label { display:flex; flex:1 1 180px; flex-direction:column; gap:6px; font-size:13px; font-weight:600; }
+.latest-controls select { width:100%; min-width:0; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-1); color:var(--text-primary); font:inherit; }
+.latest-jump-links { display:flex; flex-wrap:wrap; gap:10px 18px; padding-block:16px; }
+.latest-result-chart { min-width:0; }
+.latest-result-chart .card { margin-inline:0; }
+@media (max-width:600px) { .latest-controls { gap:12px; } .latest-controls label { flex-basis:100%; } }
+
+.latest-scroll-hint { display:none; }
+@media (max-width:600px) { .latest-scroll-hint { display:block; font-size:12px; color:var(--text-secondary); } }
+
+/* Practical findings guide; keep cards readable on screen and on paper. */
+.findings-hero { padding-top: 3rem; }
+.findings-links, .findings-filters { display: flex; flex-wrap: wrap; gap: .7rem 1.3rem; }
+.findings-choice-grid, .findings-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.findings-choice-grid > div, .finding-card { border: 1px solid var(--line, #c8ccc7); border-radius: .6rem; padding: 1.3rem; min-width: 0; }
+.findings-filters { margin: 1rem 0; }
+.findings-filters button { font: inherit; cursor: pointer; padding: .5rem .85rem; border: 1px solid currentColor; border-radius: 2rem; background: transparent; color: inherit; }
+.findings-filters button[aria-pressed="true"] { background: #1d5445; color: #fff; }
+.findings-filters button:focus-visible { outline: 3px solid #b07316; outline-offset: 3px; }
+.findings-count, .finding-scope { font-size: .88rem; }
+.finding-card[hidden] { display: none; }
+.finding-card { scroll-margin-top: 9rem; }
+.finding-card h3 { margin-top: 0; }
+.finding-use { font-weight: 600; }
+.finding-result { border-left: 3px solid #5a9273; padding-left: .8rem; }
+.finding-table-wrap { overflow-x: auto; }
+.finding-metrics { width: 100%; font-size: .8rem; }
+.finding-metrics caption { text-align: left; padding: .5rem 0; font-size: .8rem; }
+.finding-metrics th, .finding-metrics td { padding: .45rem; }
+.finding-metrics th { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.finding-metrics th:first-child { min-width: 7rem; }
+.finding-metrics td { white-space: nowrap; }
+.finding-limit { font-size: .92rem; }
+.finding-scope summary { cursor: pointer; padding: .5rem 0; }
+.finding-code { padding-left: 1.1rem; }
+.findings-footer { padding-bottom: 3rem; }
+@media (max-width: 800px) { .findings-choice-grid, .findings-grid { grid-template-columns: 1fr; } }
+@media print { .findings-filters, .findings-count { display: none; } .findings-grid { display:block; } .finding-card { break-inside: avoid; margin-bottom: 1rem; } .finding-card[hidden] { display:block; } }
+
+.applied-page {
+  --applied-link: color-mix(in srgb, var(--series-1) 75%, var(--text-primary));
+  scroll-padding-top: 0.75rem;
+}
+.applied-page a { color: var(--applied-link); text-underline-offset: 0.18em; }
+.applied-page :focus-visible { outline: 2px solid var(--applied-link); outline-offset: 4px; }
+.applied-page .skip-link {
+  position: absolute;
+  z-index: 50;
+  inset: 0.5rem auto auto 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-1);
+  transform: translateY(-160%);
+}
+.applied-page .skip-link:focus { transform: none; }
+.applied-page .topbar { position: static; }
+.applied-page .topbar nav {
+  display: flex;
+  position: static;
+  width: auto;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+.applied-page .topbar .inner { justify-content: space-between; }
+.applied-page .topbar .brand { color: var(--text-primary); }
+.applied-page .topbar nav a { padding: 0.25rem 0; }
+.applied-page header.page { padding-block: clamp(2rem, 5vw, 4rem) 1.5rem; }
+.applied-page h1 { font-size: clamp(2rem, 5vw, 3.15rem); text-wrap: balance; }
+.applied-page header .lede { max-width: 65ch; margin: 1rem 0 1.25rem; }
+.applied-page h2, .applied-page h3 { line-height: 1.25; }
+.applied-page h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); }
+.applied-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 1.5rem;
+}
+.applied-index h3 { margin-top: 0; font-size: 1.05rem; }
+.applied-index ul { margin: 0; padding-inline-start: 1.25rem; }
+.applied-index li + li { margin-top: 0.5rem; }
+.applied-index a { text-decoration: underline; }
+.applied-page section.sec { margin-top: 1.75rem; padding-top: 1.75rem; }
+.applied-page section.sec > p { max-width: 74ch; }
+.applied-page .applied-lead { border-top: 0; margin-top: 0; }
+.applied-page .applied-answer { font-size: 1.1rem; }
+.applied-card {
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.applied-card h3 { margin: 0 0 0.65rem; font-size: 1.2rem; }
+.applied-card h4 { margin: 1rem 0 0.25rem; font-size: 0.94rem; color: var(--text-primary); }
+.applied-card p:last-child { margin-bottom: 0; }
+.applied-card .applied-type { font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 0.45rem; }
+.study-benefit { margin: 0.5rem 0 0; }
+.study-benefit > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface-2);
+  border-inline-start: 3px solid var(--applied-link);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.study-benefit > summary::before { color: var(--applied-link); flex: none; }
+.study-benefit > p { max-width: 74ch; }
+.study-benefit[open] > summary { margin-bottom: 0.75rem; }
+@media print {
+  .study-benefit > summary { display: block !important; }
+  .study-benefit::details-content { content-visibility: visible; }
+  .study-benefit > summary::before { content: none; }
+}
+.applied-table { width: 100%; max-width: 76ch; border-collapse: collapse; margin: 1rem 0; }
+.applied-table caption { text-align: left; font-weight: 650; padding-bottom: 0.4rem; }
+.applied-table th, .applied-table td {
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.applied-table thead { background: var(--surface-2); }
+.applied-table th { color: var(--text-primary); }
+.applied-table tbody th { width: 35%; }
+.applied-sources li + li { margin-top: 0.75rem; }
+.applied-sources code { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .applied-page { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="index.html">Correspondence Matrices</a>
+    <nav aria-label="Site navigation">
+      <a href="latest-results.html">Latest results</a>
+      <a href="findings.html">Findings cheat sheet</a>
+      <a href="data-downloads.html">Data &amp; downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="app" tabindex="-1">
+  <header class="page">
+    <h1>September audits and controls</h1>
+    <p class="lede">Nine studies from 13 to 16 September 2026 that checked the benchmark results against stricter controls. Outputs agreed exactly throughout. Several engineering gains held up. No study isolated a performance effect that is specific to Correspondence Matrices, and two development gates closed as no-go.</p>
+    <h2 id="studies" tabindex="-1">Studies</h2>
+    <nav class="applied-index" aria-labelledby="studies">
+      <div>
+        <h3>Benchmark screens</h3>
+        <ul>
+          <li><a href="#bounded-screen">Bounded screen</a> — 90 of 192 cells succeeded with zero mismatches. CM packed affine counting had a 1.365× median ratio over the sparse-set control.</li>
+          <li><a href="#successor-screen">Focused successor screen</a> — 105 of 108 cells succeeded with zero mismatches. d4 was 1.883× faster than Ganak by geometric mean.</li>
+          <li><a href="#attribution-audit">Attribution and control audit</a> — None of 41 register entries isolates a CM-specific performance effect.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Matched comparisons</h3>
+        <ul>
+          <li><a href="#biology-pilot">Matched biology sessions</a> — 288 sessions, zero exact-output disagreements, and a CM to raw ratio of 1.0025 at 64 queries.</li>
+          <li><a href="#sympy-gate">SymPy development gate</a> — 186 cells, all exact. No comparison passed both the 5% gate and the attribution gate.</li>
+          <li><a href="#time-attribution">Time attribution</a> — 70 of 70 diagnostic cells exact. Where CM time goes depends on the answer requested.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Engineering and tests</h3>
+        <ul>
+          <li><a href="#overnight-replay">Overnight test replay</a> — 271 of 271 test modules ran. 1,819 of 1,912 test cases passed, and every failure matches the known baseline.</li>
+          <li><a href="#family-repair">CM-family repair</a> — Resident cache-miss time fell 9–11% after one duplicate analysis pass was removed.</li>
+          <li><a href="#speedup-census">Mathematical speedup census</a> — 2,310 candidate cut shells led to one experiment, which then stopped at 0.4932× against a 1.10× requirement.</li>
+          <li><a href="#c40-memory">C40 memory measurements</a> — C16 used 1.75× to 2.15× less memory than C15 on four measures.</li>
+        </ul>
+      </div>
+    </nav>
+    <p><a href="#sources">Sources and versions</a></p>
+  </header>
+
+  <section class="sec" aria-labelledby="bounded-screen">
+    <h2 id="bounded-screen" tabindex="-1">Bounded counting, biology and affine screen</h2>
+    <p class="applied-answer">The screen produced 90 successful measurements from 192 planned cells, with zero paired correctness mismatches.</p>
+    <p><strong>Affine solution counts.</strong> All 48 cells completed across eight cases. CM packed elimination and an independent sparse-set oracle agreed in every pair. Taking sparse-set time divided by CM-packed time, the median ratio was 1.365× and the geometric mean was 1.728×. Median times were 53.604 ms for CM packed and 71.501 ms for sparse-set elimination.</p>
+    <p><strong>What failed.</strong> The other 102 cells are recorded failures: 60 biology admission failures, 24 d4 aborts and 18 Ganak runs that reached the 60-second deadline. d4 aborted on all 24 exact-count cells, so no paired exact-counter comparison is valid from this screen. Only two of twelve selected biology files were admissible.</p>
+    <h4>Limits</h4>
+    <p>These are screen results on one RunPod host, not corpus-wide results. The projected Ganak lane has no CM arm and supports no CM speedup claim.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-13-cm-benchmark-campaign/results-analysis-001/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-13-cm-benchmark-campaign/results-analysis-001/RESULTS.json">Per-case results</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="successor-screen">
+    <h2 id="successor-screen" tabindex="-1">Focused successor screen</h2>
+    <p class="applied-answer">The 108-cell successor completed with 105 successful measurements, three adapter-deadline timeouts and no correctness mismatches.</p>
+    <p><strong>Exact model counting.</strong> Across 21 successful paired repetitions, the d4 to Ganak wall-time ratio had a geometric mean of 0.531170 and a median of 0.427506. d4 was therefore 1.883× faster by geometric mean. Ganak timed out in all three repetitions of the 2,701-variable case, which d4 completed each time.</p>
+    <p><strong>Closed biology fixed points.</strong> Across 30 paired repetitions, the AEON to scalar ratio had a geometric mean of 0.834794 and a median of 2.236917. The two summaries point in opposite directions, so results differ by model and no single winner follows.</p>
+    <h4>Limits</h4>
+    <p>This compares two exact counters with each other, and a symbolic solver with a brute-force oracle. Neither comparison measures a CM mechanism. All eight exact-count instances come from one benchmark family.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-13-cm-benchmark-campaign/successor-results-analysis-001/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-13-cm-benchmark-campaign/successor-results-analysis-001/RESULTS.json">Per-case results</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="attribution-audit">
+    <h2 id="attribution-audit" tabindex="-1">Attribution, corpus and control audit</h2>
+    <p class="applied-answer">None of the audited findings isolates a uniquely CM-specific performance effect.</p>
+    <p>A 41-entry register separates comparator results, correctness controls, general algorithms reached through CM work, negative results and open hypotheses. The observed engineering gains stand. What narrows is their cause: packed affine elimination, factorization and bucket arithmetic are general Boolean and algebraic methods that are also available without CM.</p>
+    <p><strong>Corpus.</strong> The biology source holds 212 valid models, of which 22 are closed and 190 are open. New fixed-point controls cover all 22 closed models. AEON, d4 and Ganak agree on exact counts, and all 88 checks finished without a mismatch or timeout.</p>
+    <h4>Gate for future claims</h4>
+    <p>A CM-specific claim now requires at least 5% lower total-session cost on a frozen held-out population, with a 95% interval wholly below parity and matched ablations. No historical result passes that gate through reanalysis alone.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-14-cm-benchmark-attribution/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-14-cm-benchmark-attribution/CLAIM_EVIDENCE_REGISTER.json">Claim register</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-14-cm-benchmark-attribution/STATISTICAL_REANALYSIS.json">Statistical reanalysis</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="biology-pilot">
+    <h2 id="biology-pilot" tabindex="-1">Matched biology session pilot</h2>
+    <p class="applied-answer">The pilot gave no gain signal: the CM to raw total-session ratio at 64 queries was 1.0025.</p>
+    <p>The development pilot completed 288 sessions in 189.50 seconds: 255 successful, three scalar-oracle timeouts and 30 explicit width refusals. There were zero exact-output disagreements. The successful sessions produced 6,086 exact query outputs and 5,253 validated witnesses.</p>
+    <table class="applied-table">
+      <caption>CM to raw total-session ratio. Below one favors CM.</caption>
+      <thead><tr><th scope="col">Variant</th><th scope="col">Queries</th><th scope="col">Equal-family ratio</th><th scope="col">Ratio of summed costs</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Matched, retained</th><td>1</td><td>1.0270</td><td>0.9880</td></tr>
+        <tr><th scope="row">Matched, retained</th><td>8</td><td>1.0279</td><td>1.0587</td></tr>
+        <tr><th scope="row">Matched, retained (primary)</th><td>64</td><td>1.0025</td><td>1.0132</td></tr>
+        <tr><th scope="row">Matched, rebuilt</th><td>64</td><td>1.0092</td><td>0.9867</td></tr>
+        <tr><th scope="row">Canonical CM, retained</th><td>64</td><td>1.0127</td><td>1.0247</td></tr>
+      </tbody>
+    </table>
+    <h4>Limits</h4>
+    <p>These are single-repetition development results on 11 paired models, with no confidence intervals. Every matched pair used an identical query plan, so the warm evaluation algorithm was the same in both arms. A 396-session replication was designed and deferred.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-biology-sessions/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-biology-sessions/SUMMARY.json">Summary data</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-biology-sessions/pilot-002/PLAN.json">Frozen plan</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="sympy-gate">
+    <h2 id="sympy-gate" tabindex="-1">SymPy development gate</h2>
+    <p class="applied-answer">No-go. No comparison showed a correctly attributed CM gain of at least 5% in total-session time.</p>
+    <p>All 186 cells completed and matched their exact oracle. Each ratio is candidate time divided by incumbent time, so below 0.95 passes the raw point gate.</p>
+    <table class="applied-table">
+      <caption>Total-session ratios by task</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Candidate against incumbent</th><th scope="col">Ratio</th><th scope="col">95% interval</th><th scope="col">Raw 5% gate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Complete relation</th><td>CM packed against SymPy truth table</td><td>1.0384</td><td>0.9203–1.1767</td><td>fail</td></tr>
+        <tr><th scope="row">Assignment batch</th><td>CM-IR batch against SymPy lambdify, CSE off</td><td>0.6923</td><td>0.6160–0.7744</td><td>pass</td></tr>
+        <tr><th scope="row">Assignment batch</th><td>CM-IR batch against SymPy lambdify, CSE on</td><td>0.7043</td><td>0.5526–0.8004</td><td>pass</td></tr>
+        <tr><th scope="row">SAT status</th><td>CM packed against SymPy satisfiable</td><td>0.9383</td><td>0.9204–0.9616</td><td>pass</td></tr>
+        <tr><th scope="row">SAT status</th><td>CM packed against PySAT Tseitin</td><td>0.9076</td><td>0.8443–0.9756</td><td>pass</td></tr>
+        <tr><th scope="row">Equivalence status</th><td>CM packed against SymPy difference SAT</td><td>0.9942</td><td>0.9743–1.0287</td><td>fail</td></tr>
+        <tr><th scope="row">Equivalence status</th><td>CM packed against PySAT Tseitin miter</td><td>0.9843</td><td>0.9107–1.0629</td><td>fail</td></tr>
+        <tr><th scope="row">Simplified expression</th><td>CM truth table with SymPy minimizer against SymPy simplify, default</td><td>0.9129</td><td>0.7540–1.0911</td><td>pass</td></tr>
+        <tr><th scope="row">Simplified expression</th><td>CM truth table with SymPy minimizer against SymPy simplify, forced</td><td>1.0073</td><td>0.9183–1.1187</td><td>fail</td></tr>
+      </tbody>
+    </table>
+    <h4>Why the passing rows are not CM gains</h4>
+    <p>Each candidate changes both the representation and the evaluator. The study has no arm that runs a raw or structural-CSE input through the same evaluator, so a faster result cannot be assigned to CM. The samples are four cases for each task except simplified expression, which has six. No confirmation corpus was frozen or timed.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-sympy-development-gate/NO_GO.md">No-go decision</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-sympy-development-gate/REVIEW.json">Review data</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="time-attribution">
+    <h2 id="time-attribution" tabindex="-1">Where CM execution time goes</h2>
+    <p class="applied-answer">CM execution has no single bottleneck. Cost depends on the answer requested, on building the CM representation, and on work charged to the caller.</p>
+    <p>All 70 diagnostic cells completed with exact outputs in 44.120 seconds.</p>
+    <ul>
+      <li><strong>Repeated restriction amortizes preparation.</strong> On an eight-variable case, one query took 0.439 ms with structural CSE and 0.575 ms with CM. At 64 queries the totals were 1.153 ms and 1.136 ms.</li>
+      <li><strong>Counting by enumeration is a different task.</strong> CSE and CM counts took 0.757 ms and 0.890 ms against 22.107 ms for SymPy's exhaustive count. That compares packed enumeration with a truth-table generator, not with a structural counter.</li>
+      <li><strong>Expression delivery is mostly checking.</strong> In the CM arm, exhaustive verification took 68.9% of the time and the shared SymPy minimizer 28.4%.</li>
+    </ul>
+    <h4>Limits</h4>
+    <p>These are diagnostic measurements on small disclosed inputs. They identify mechanisms and accounting boundaries and are not confirmation benchmarks.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-time-attribution-deep-dive/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-time-attribution-deep-dive/TASK_FINDINGS.md">Task findings</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-time-attribution-deep-dive/TASK_SUMMARY.json">Medians and phase shares</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="overnight-replay">
+    <h2 id="overnight-replay" tabindex="-1">Overnight local test replay</h2>
+    <p class="applied-answer">All 271 frozen test modules ran, and the replay found no new correctness disagreement.</p>
+    <table class="applied-table">
+      <caption>Test cases in the replay</caption>
+      <thead><tr><th scope="col">Outcome</th><th scope="col">Test cases</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Passed</th><td>1,819</td></tr>
+        <tr><th scope="row">Failed</th><td>45</td></tr>
+        <tr><th scope="row">Errored</th><td>39</td></tr>
+        <tr><th scope="row">Skipped</th><td>9</td></tr>
+        <tr><th scope="row">Total</th><td>1,912</td></tr>
+      </tbody>
+    </table>
+    <p>All 76 supported non-passing tests match the 14 September baseline by test and by kind, with none new and none resolved. They sit in hardware and historical-replay modules whose expected artifacts no longer match the current source. Every affine, biology, feature-model and lifecycle module passed.</p>
+    <h4>Limits</h4>
+    <p>The replay ran on one Windows host under a 2 GiB memory limit and a 300-second limit per module. Eight modules could not be collected because of missing dependencies or platform.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-overnight-local-portfolio/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-overnight-local-portfolio/TEST_RESULTS.md">Test results</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-overnight-local-portfolio/run-003/ledger.jsonl">Per-module ledger</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="family-repair">
+    <h2 id="family-repair" tabindex="-1">CM-family repair</h2>
+    <p class="applied-answer">Removing one duplicate analysis pass cut resident cache-miss time by 9–11%.</p>
+    <p>Four changes were kept: one sharing analysis per root miss in place of two, one shared budget decision on the fallback path, direct helper calls when tracing is off, and explicit accounting of oracle work. The shared budget decision saves 8–14 microseconds on the fallback path and costs packed fast calls about 1–2 microseconds.</p>
+    <p>Nine further ideas were deferred or rejected, including persistent digest caching and a second node-count cache, because no measured saving justified them.</p>
+    <h4>Limits</h4>
+    <p>These are local development diagnostics. The repairs preserve output guards, cache policy and the public result contract, and they changed no scientific conclusion.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-family-repair/REPORT.md">Report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-family-repair/OPPORTUNITIES.md">Decisions by mechanism</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-15-cm-family-repair/CHECKS.md">Checks</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="speedup-census">
+    <h2 id="speedup-census" tabindex="-1">Mathematical speedup census</h2>
+    <p class="applied-answer">A census selected one candidate, two-operand cut fusion, and the follow-up experiment stopped at its frozen gate.</p>
+    <p>A static census found 2,310 cut shells cheaper than their current CM lowering. Of those, 1,821 stayed cheaper after the existing rule pack and the better of CSE or CM lowering. All positive cases were in the EPFL set, 61 of 64 cases, against 0 of 18 in the C36 set. These are overlapping local opportunities and cannot be summed into a graph-wide saving.</p>
+    <p><strong>Outcome.</strong> The recognizer was exact and reduced kernel work on favorable cases. Its recognition and compilation cost was too large to repay. The locked confirmation gave 0.4932× whole-session speed against CSE at 64 queries, below the frozen 1.10× requirement, and lost all seven paired rounds. The default compiler is unchanged.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-16-cm-mathematical-speedups/REPORT.md">Census report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-16-cm-mathematical-speedups/probe-results-verified.json">Census data</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/audits/2026-09-16-cm-cut-fusion-phase2/ADJUDICATION.md">Cut-fusion adjudication</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="c40-memory">
+    <h2 id="c40-memory" tabindex="-1">C40 memory measurements</h2>
+    <p class="applied-answer">On the 20 C40 cases, the screened C16 path used less memory than the exhaustive C15 control on all four measures.</p>
+    <table class="applied-table">
+      <caption>Sum of per-case medians, in bytes</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">C15</th><th scope="col">C16</th><th scope="col">C15 over C16</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Process peak working-set delta</th><td>33,587,200</td><td>19,165,184</td><td>1.75</td></tr>
+        <tr><th scope="row">Sampled working-set delta</th><td>33,497,088</td><td>18,653,184</td><td>1.80</td></tr>
+        <tr><th scope="row">Private-use delta</th><td>13,631,488</td><td>7,663,616</td><td>1.78</td></tr>
+        <tr><th scope="row">Python allocation peak</th><td>10,052,031</td><td>4,671,751</td><td>2.15</td></tr>
+      </tbody>
+    </table>
+    <p>Each of three rounds launched one cold child process per method and case. The same selected artifact was preserved between C15 and C16 in every case.</p>
+    <p><strong>External comparison.</strong> The pinned Berkeley ABC wrapper ran validly on all 20 cases. Its output carries no complete C16 factor payload, so the exact contract adapter returned incompatible for all 20 and accepted none. A C16 against ABC comparison of artifacts, quality or speed remains ineligible.</p>
+    <h4>Limits</h4>
+    <p>These are observations for one implementation on one Windows host. They do not prove a memory bound or a general memory advantage. The timing result for the same cases is on <a href="latest-results.html">Latest results</a>.</p>
+    <p><a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/research/c16_c21_exact_decomposition_software_note_2026_09_16/C40_CONFIRMATION_MEMORY_AND_CONTRACT_ADAPTER.md">C40 report</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/recognition/runs/c40_gf2_development_blind_windows_20260916_001/memory_measurements.jsonl">Raw memory rows</a> · <a href="https://github.com/Relative0/Correspondence_Matrices/blob/7888cef269670475e100b23b176aaa36d20b87b1/docs/recognition/runs/c40_abc_acd_contract_probe_windows_20260916_001/results.json">Adapter results</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="sources">
+    <h2 id="sources" tabindex="-1">Sources and versions</h2>
+    <p>Every report and data link on this page targets commit <code>7888cef2</code> of the repository, so the files read exactly as they did when this page was written. More files from the same studies are listed on <a href="data-downloads.html#evidence-completion">Data &amp; downloads</a>.</p>
+    <p>All figures are quoted from the linked reports. This page adds no measurement of its own.</p>
+  </section>
+</main>
+</body>
+</html>
